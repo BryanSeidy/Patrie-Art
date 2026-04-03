@@ -2517,7 +2517,7 @@
                 <div class="gallery-grid">
                     <div class="moment-card">
                         <div class="project-img">
-                            <img src="../public_html/images/Debut.jpg" alt="Debut">
+                            <img src="./images/Debut.jpg" alt="Debut">
                         </div>
                         <div class="moment-content">
                             <h4 class="moment-title">Lancement du Projet</h4>
@@ -2531,7 +2531,7 @@
 
                     <div class="moment-card">
                         <div class="project-img">
-                            <img src="../public_html/images/Ateliers.jpg" alt="Atelier">
+                            <img src="./images/Ateliers.jpg" alt="Atelier">
                         </div>
                         <div class="moment-content">
                             <h4 class="moment-title">Ateliers Scolaires</h4>
@@ -2545,7 +2545,7 @@
 
                     <div class="moment-card">
                         <div class="project-img">
-                            <img src="../public_html/images/conference.jpg" alt="conference">
+                            <img src="./images/conference.jpg" alt="conference">
                         </div>
                         <div class="moment-content">
                             <h4 class="moment-title">Conférences Internationales</h4>
@@ -2558,7 +2558,7 @@
                     </div>
 
                     <div class="moment-card">
-                        <div class="project-img"> <img src="../public_html/images/Echange.jpg" alt="Echange">
+                        <div class="project-img"> <img src="./images/Echange.jpg" alt="Echange">
                         </div>
                         <div class="moment-content">
                             <h4 class="moment-title">Échanges Artistiques</h4>
@@ -2572,7 +2572,7 @@
 
                     <div class="moment-card">
                         <div class="project-img">
-                            <div class="project-img"> <img src="../public_html/images/Patrimoine.jpg" alt="Patrimoine">
+                            <div class="project-img"> <img src="./images/Patrimoine.jpg" alt="Patrimoine">
                             </div>
                             <div class="moment-content">
                                 <h4 class="moment-title">Festival "Patrimoine Commun"</h4>
@@ -2585,7 +2585,7 @@
                         </div>
 
                         <div class="moment-card">
-                            <div class="project-img"><img src="../public_html/images/Bilan.jpg" alt="Bilan"></div>
+                            <div class="project-img"><img src="./images/Bilan.jpg" alt="Bilan"></div>
                             <div class="moment-content">
                                 <h4 class="moment-title">Bilan et Perspectives</h4>
                                 <p class="moment-description">
