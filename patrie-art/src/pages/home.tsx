@@ -143,7 +143,7 @@ export default function Home() {
               <button
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
-                className="text-xs uppercase tracking-[0.2em] text-white/75 transition hover:text-(--metal)"
+                className="text-xs uppercase tracking-[0.2em] text-white/75 transition hover:text-metal"
               >
                 {item.label}
               </button>
