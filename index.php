@@ -3066,18 +3066,18 @@
         const counterSection = document.querySelector('.counter-section');
         const counterElements = document.querySelectorAll('.counter-item .number');
 
-        const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
-                counterElements.forEach(counter => {
-                    const target = parseInt(counter.textContent);
-                    counter.textContent = '0';
-                    animateCounter(counter, target, 1500);
-                });
-                observer.unobserve(counterSection);
-            }
-        }, {
-            threshold: 0.5
-        });
+        // const observer = new IntersectionObserver((entries) => {
+        //     if (entries[0].isIntersecting) {
+        //         counterElements.forEach(counter => {
+        //             const target = parseInt(counter.textContent);
+        //             counter.textContent = '0';
+        //             animateCounter(counter, target, 1500);
+        //         });
+        //         observer.unobserve(counterSection);
+        //     }
+        // }, {
+        //     threshold: 0.5
+        // });
 
         observer.observe(counterSection);
     </script>
