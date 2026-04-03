@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll, useTransform, type Variants } from "framer-motion";
 import {
   ArrowRight,
   ChevronDown,
@@ -20,12 +20,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 
-const sectionReveal = {
+const sectionReveal: Variants = {
   hidden: { opacity: 0, y: 40 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: "easeOut" },
+    transition: { duration: 0.8, ease: "easeOut" as const },
   },
 };
 
@@ -178,7 +178,7 @@ export default function Home() {
 
       <section className="hero-frame relative flex min-h-[100dvh] items-center overflow-hidden">
         <motion.div className="absolute inset-0" style={{ y: heroBgY }}>
-          <img src="/images/hero.png" alt="Danse patrimoniale" className="h-[120%] w-full object-cover" />
+          <Image src="/images/hero.png" alt="Danse patrimoniale" fill priority sizes="100vw" className="h-[120%] w-full object-cover" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(188,123,56,0.25),transparent_45%),linear-gradient(180deg,rgba(8,6,4,0.28),rgba(8,6,4,0.84))]" />
           <div className="african-pattern absolute inset-0" />
         </motion.div>
@@ -407,7 +407,13 @@ export default function Home() {
                 onClick={() => setLightboxImage(src)}
                 className="group relative block w-full overflow-hidden border border-white/10"
               >
-                <img src={src} alt="Galerie Patrie Art" className="w-full transition duration-700 group-hover:scale-105 group-hover:brightness-110" />
+                <Image
+                  src={src}
+                  alt="Galerie Patrie Art"
+                  width={1200}
+                  height={900}
+                  className="h-auto w-full transition duration-700 group-hover:scale-105 group-hover:brightness-110"
+                />
                 <span className="absolute bottom-3 right-3 flex items-center gap-2 bg-black/60 px-3 py-1 text-xs uppercase tracking-[0.16em] text-[var(--metal)]">
                   <Play size={12} /> voir
                 </span>
@@ -506,7 +512,14 @@ export default function Home() {
           onClick={() => setLightboxImage(null)}
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-6"
         >
-          <img src={lightboxImage} alt="Agrandissement galerie" className="max-h-[90vh] max-w-[90vw] object-contain" />
+          <Image
+            src={lightboxImage}
+            alt="Agrandissement galerie"
+            width={1800}
+            height={1200}
+            unoptimized
+            className="max-h-[90vh] max-w-[90vw] object-contain"
+          />
         </button>
       )}
     </div>

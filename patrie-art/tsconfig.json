@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,7 +23,18 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "class-variance-authority": [
+        "./src/lib/class-variance-authority"
+      ],
+      "clsx": [
+        "./src/lib/clsx"
+      ],
+      "tailwind-merge": [
+        "./src/lib/tailwind-merge"
+      ]
     }
   },
   "include": [
@@ -31,5 +46,10 @@
     "**/*.mts",
     "src/**/*"
   ],
-  "exclude": ["node_modules", "build", "dist", "**/*.test.ts"]
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist",
+    "**/*.test.ts"
+  ]
 }
