@@ -17,10 +17,12 @@ function Router() {
 }
 
 function App() {
+  const basePath = (process.env.NEXT_PUBLIC_BASE_URL ?? "").replace(/\/$/, "")
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <WouterRouter base={basePath}>
           <Router />
         </WouterRouter>
         <Toaster />
