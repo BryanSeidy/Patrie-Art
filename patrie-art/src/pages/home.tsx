@@ -120,7 +120,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-[var(--metal)] selection:text-black">
+    <div className="min-h-screen bg-background text-foreground selection:bg-(--metal) selection:text-black">
       <nav
         className={`fixed top-0 z-50 w-full transition-all duration-500 ${
           isScrolled
@@ -143,14 +143,14 @@ export default function Home() {
               <button
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
-                className="text-xs uppercase tracking-[0.2em] text-white/75 transition hover:text-[var(--metal)]"
+                className="text-xs uppercase tracking-[0.2em] text-white/75 transition hover:text-metal"
               >
                 {item.label}
               </button>
             ))}
             <Button
               onClick={() => scrollTo("cta")}
-              className="rounded-none border border-[var(--metal)] bg-[var(--metal)] px-6 text-xs font-bold uppercase tracking-[0.2em] text-black hover:bg-[#f1d9ac]"
+              className="rounded-none border border-(--metal) bg-(--metal) px-6 text-xs font-bold uppercase tracking-[0.2em] text-black hover:bg-[#f1d9ac]"
             >
               Participer
             </Button>
@@ -176,7 +176,7 @@ export default function Home() {
         )}
       </nav>
 
-      <section className="hero-frame relative flex min-h-[100dvh] items-center overflow-hidden">
+      <section className="hero-frame relative flex min-h-100dvh items-center overflow-hidden">
         <motion.div className="absolute inset-0" style={{ y: heroBgY }}>
           <Image src="/images/hero.png" alt="Danse patrimoniale" fill priority sizes="100vw" className="h-[120%] w-full object-cover" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(188,123,56,0.25),transparent_45%),linear-gradient(180deg,rgba(8,6,4,0.28),rgba(8,6,4,0.84))]" />
@@ -185,14 +185,14 @@ export default function Home() {
 
         <motion.div className="container relative z-10 mx-auto px-6 pt-24" style={{ y: heroTextY, opacity: heroOpacity }}>
           <div className="max-w-4xl space-y-8">
-            <div className="inline-flex items-center gap-3 border border-[var(--metal)]/40 bg-black/35 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-[var(--metal)]">
+            <div className="inline-flex items-center gap-3 border border-(--metal)/40 bg-black/35 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-(--metal)">
               <Sparkles size={14} />
               Depuis 2011 · Douala · Patrimoine vivant
             </div>
             <h1 className="font-display text-4xl leading-[1.05] text-white md:text-7xl lg:text-8xl">
               Construire
               <br />
-              <span className="text-[var(--metal)]">l’identité culturelle</span>
+              <span className="text-(--metal)">l’identité culturelle</span>
               <br />
               camerounaise
             </h1>
@@ -202,14 +202,14 @@ export default function Home() {
             <div className="flex flex-col gap-4 sm:flex-row">
               <Button
                 onClick={() => scrollTo("projets")}
-                className="h-14 rounded-none bg-[var(--metal)] px-8 text-xs font-black uppercase tracking-[0.22em] text-black hover:bg-white"
+                className="h-14 rounded-none bg-(--metal) px-8 text-xs font-black uppercase tracking-[0.22em] text-black hover:bg-white"
               >
                 Découvrir les projets <ArrowRight className="ml-2" size={16} />
               </Button>
               <Button
                 variant="outline"
                 onClick={() => scrollTo("contact")}
-                className="h-14 rounded-none border-[var(--metal)] bg-black/40 px-8 text-xs uppercase tracking-[0.22em] text-white hover:bg-[var(--metal)] hover:text-black"
+                className="h-14 rounded-none border-metal bg-black/40 px-8 text-xs uppercase tracking-[0.22em] text-white hover:bg-metal hover:text-black"
               >
                 Rejoindre le mouvement
               </Button>
@@ -219,16 +219,16 @@ export default function Home() {
 
         <button
           onClick={() => scrollTo("manifeste")}
-          className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 text-[var(--metal)]"
+          className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 text-metal"
         >
           <ChevronDown size={34} />
         </button>
       </section>
 
-      <ImmersiveSection id="manifeste" className="border-y border-white/10 bg-[var(--surface)] py-24">
+      <ImmersiveSection id="manifeste" className="border-y border-white/10 bg-surface py-24">
         <div className="container mx-auto grid gap-10 px-6 lg:grid-cols-[1fr_1.4fr] lg:items-end">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[var(--metal)]">Manifeste</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-metal">Manifeste</p>
             <h2 className="mt-4 font-display text-4xl text-white">Une mémoire à transmettre, une culture à vivre.</h2>
           </div>
           <p className="font-serif-display text-2xl italic leading-relaxed text-white/85 md:text-3xl">
@@ -237,18 +237,18 @@ export default function Home() {
         </div>
       </ImmersiveSection>
 
-      <ImmersiveSection id="histoire" className="bg-[var(--earth)] py-28">
+      <ImmersiveSection id="histoire" className="bg-earth py-28">
         <div className="container mx-auto px-6">
           <div className="mb-16 grid gap-12 lg:grid-cols-2 lg:items-center">
             <div className="space-y-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--metal)]">Histoire & mission</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-metal">Histoire & mission</p>
               <h2 className="font-display text-4xl text-white md:text-5xl">Depuis 2011, Patrie Art active les récits du Cameroun.</h2>
               <p className="text-lg leading-relaxed text-white/78">
                 L’association valorise le patrimoine culturel camerounais, sensibilise les jeunes à leurs traditions, et développe des coopérations artistiques internationales pour faire dialoguer les territoires.
               </p>
             </div>
-            <div className="relative border border-[var(--metal)]/30 p-2">
-              <Image src="/images/about.png" alt="Histoire Patrie Art" width={1200} height={900} className="aspect-[4/3] w-full object-cover" />
+            <div className="relative border border-metal/30 p-2">
+              <Image src="/images/about.png" alt="Histoire Patrie Art" width={1200} height={900} className="aspect-4/3 w-full object-cover" />
             </div>
           </div>
 
@@ -259,7 +259,7 @@ export default function Home() {
               { value: 3, label: "axes mission : patrimoine, jeunesse, coopération" },
             ].map((item, idx) => (
               <div key={idx} className="immersive-card p-8">
-                <div className="font-display text-5xl text-[var(--metal)]">
+                <div className="font-display text-5xl text-metal">
                   <Counter value={item.value} suffix={item.suffix} />
                 </div>
                 <p className="mt-3 text-xs uppercase tracking-[0.18em] text-white/70">{item.label}</p>
@@ -272,15 +272,15 @@ export default function Home() {
       <ImmersiveSection id="projets" className="bg-background py-28">
         <div className="container mx-auto space-y-16 px-6">
           <div className="text-center">
-            <p className="text-xs uppercase tracking-[0.2em] text-[var(--metal)]">Projets phares</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-metal">Projets phares</p>
             <h2 className="mt-4 font-display text-4xl text-white md:text-6xl">Scènes culturelles à fort impact</h2>
           </div>
 
-          <article className="project-cinematic grid gap-8 overflow-hidden border border-[var(--metal)]/30 lg:grid-cols-2">
-            <div className="relative min-h-[380px]">
+          <article className="project-cinematic grid gap-8 overflow-hidden border border-metal/30 lg:grid-cols-2">
+            <div className="relative min-h-380px">
               <Image src="/images/festival.png" alt="La Nuit du Patrimoine" fill className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-              <div className="absolute bottom-5 left-5 border border-[var(--metal)]/40 bg-black/45 px-4 py-2 text-xs uppercase tracking-[0.2em] text-[var(--metal)]">
+              <div className="absolute inset-0 bg-linear-to-t from-black/80 to-transparent" />
+              <div className="absolute bottom-5 left-5 border border-metal/40 bg-black/45 px-4 py-2 text-xs uppercase tracking-[0.2em] text-metal">
                 La Nuit du Patrimoine
               </div>
             </div>
@@ -304,7 +304,7 @@ export default function Home() {
 
           <article className="immersive-card grid gap-8 p-8 lg:grid-cols-[1.2fr_1fr] lg:p-12">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 text-[var(--metal)]">
+              <div className="inline-flex items-center gap-2 text-metal">
                 <Globe2 size={18} />
                 <p className="text-xs uppercase tracking-[0.2em]">Bâtir le Commun</p>
               </div>
@@ -319,7 +319,7 @@ export default function Home() {
                 <div className="border border-white/15 p-4 text-sm text-white/75">Co-création chorégraphique</div>
               </div>
             </div>
-            <div className="map-route rounded-sm border border-[var(--metal)]/30 p-6">
+            <div className="map-route rounded-sm border border-metal/30 p-6">
               <h4 className="text-sm uppercase tracking-[0.16em] text-white/70">Trajectoire culturelle</h4>
               <div className="mt-8 space-y-5 text-white">
                 <div className="flex items-center justify-between"><span>Douala</span><span>🇨🇲</span></div>
@@ -333,10 +333,10 @@ export default function Home() {
         </div>
       </ImmersiveSection>
 
-      <ImmersiveSection id="impact" className="bg-[var(--surface)] py-28">
+      <ImmersiveSection id="impact" className="bg-surface py-28">
         <div className="container mx-auto px-6">
           <div className="mb-14 text-center">
-            <p className="text-xs uppercase tracking-[0.2em] text-[var(--metal)]">Impact & communauté</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-metal">Impact & communauté</p>
             <h2 className="mt-4 font-display text-4xl text-white">Des résultats qui transforment les territoires</h2>
           </div>
 
@@ -348,7 +348,7 @@ export default function Home() {
               [13, "orphelinats accompagnés"],
             ].map(([n, label], idx) => (
               <div key={idx} className="immersive-card p-7 text-center">
-                <p className="font-display text-5xl text-[var(--metal)]">
+                <p className="font-display text-5xl text-metal">
                   <Counter value={Number(n)} />
                 </p>
                 <p className="mt-3 text-xs uppercase tracking-[0.18em] text-white/70">{String(label)}</p>
@@ -377,9 +377,9 @@ export default function Home() {
               <button
                 key={idx}
                 onClick={() => setActiveStory(idx)}
-                className={`immersive-card text-left transition ${activeStory === idx ? "ring-1 ring-[var(--metal)]" : "opacity-80"} p-6`}
+                className={`immersive-card text-left transition ${activeStory === idx ? "ring-1 ring-metal" : "opacity-80"} p-6`}
               >
-                <Quote className="text-[var(--metal)]" size={20} />
+                <Quote className="text-metal" size={20} />
                 <p className="mt-4 leading-relaxed text-white/80">{item.quote}</p>
                 <p className="mt-4 text-xs uppercase tracking-[0.16em] text-white/55">{item.author}</p>
               </button>
@@ -392,7 +392,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="mb-14 flex items-end justify-between gap-6">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--metal)]">Galerie immersive</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-metal">Galerie immersive</p>
               <h2 className="mt-4 font-display text-4xl text-white">Fragments visuels du patrimoine vivant</h2>
             </div>
             <p className="hidden max-w-sm text-sm text-white/65 md:block">
@@ -414,7 +414,7 @@ export default function Home() {
                   height={900}
                   className="h-auto w-full transition duration-700 group-hover:scale-105 group-hover:brightness-110"
                 />
-                <span className="absolute bottom-3 right-3 flex items-center gap-2 bg-black/60 px-3 py-1 text-xs uppercase tracking-[0.16em] text-[var(--metal)]">
+                <span className="absolute bottom-3 right-3 flex items-center gap-2 bg-black/60 px-3 py-1 text-xs uppercase tracking-[0.16em] text-metal">
                   <Play size={12} /> voir
                 </span>
               </button>
@@ -423,22 +423,22 @@ export default function Home() {
         </div>
       </ImmersiveSection>
 
-      <ImmersiveSection id="cta" className="border-y border-white/10 bg-[var(--earth)] py-24">
+      <ImmersiveSection id="cta" className="border-y border-white/10 bg-earth py-24">
         <div className="container mx-auto grid gap-8 px-6 lg:grid-cols-2 lg:items-center">
           <div className="space-y-5">
-            <p className="text-xs uppercase tracking-[0.2em] text-[var(--metal)]">Agir maintenant</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-metal">Agir maintenant</p>
             <h2 className="font-display text-4xl text-white">Soutenez la transmission culturelle camerounaise</h2>
             <p className="text-white/75">
               Contribuez à la création artistique, à la médiation culturelle et à la formation de la jeunesse.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Button className="h-14 rounded-none bg-[var(--metal)] text-xs font-black uppercase tracking-[0.2em] text-black hover:bg-white">
+            <Button className="h-14 rounded-none bg-metal text-xs font-black uppercase tracking-[0.2em] text-black hover:bg-white">
               <HandCoins className="mr-2" size={16} /> Faire un don
             </Button>
             <Button
               variant="outline"
-              className="h-14 rounded-none border-[var(--metal)] bg-black/35 text-xs uppercase tracking-[0.2em] text-white hover:bg-[var(--metal)] hover:text-black"
+              className="h-14 rounded-none border-metal bg-black/35 text-xs uppercase tracking-[0.2em] text-white hover:bg-metal hover:text-black"
             >
               Newsletter
             </Button>
@@ -450,7 +450,7 @@ export default function Home() {
         <div className="container mx-auto grid gap-12 px-6 lg:grid-cols-2">
           <div className="space-y-8">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--metal)]">Contact</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-metal">Contact</p>
               <h2 className="mt-4 font-display text-4xl text-white">Co-construisons la prochaine scène culturelle.</h2>
             </div>
             <div className="space-y-5">
@@ -488,7 +488,7 @@ export default function Home() {
               <label className="label">Message</label>
               <textarea required rows={5} className="input resize-none" />
             </div>
-            <Button className="h-14 w-full rounded-none bg-[var(--metal)] font-black uppercase tracking-[0.2em] text-black hover:bg-white">
+            <Button className="h-14 w-full rounded-none bg-metal font-black uppercase tracking-[0.2em] text-black hover:bg-white">
               Envoyer
             </Button>
           </form>
@@ -510,7 +510,7 @@ export default function Home() {
       {lightboxImage && (
         <button
           onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-6"
+          className="fixed inset-0 z-60 flex items-center justify-center bg-black/90 p-6"
         >
           <Image
             src={lightboxImage}
