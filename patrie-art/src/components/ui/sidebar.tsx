@@ -607,10 +607,12 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<"div"> & {
   showIcon?: boolean
 }) {
-  // Random width between 50 to 90%.
+  const skeletonId = React.useId()
   const width = React.useMemo(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`
-  }, [])
+    const widths = ["52%", "60%", "68%", "74%", "82%", "88%"]
+    const hash = skeletonId.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0)
+    return widths[hash % widths.length]
+  }, [skeletonId])
 
   return (
     <div
