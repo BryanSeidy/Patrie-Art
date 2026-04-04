@@ -29,9 +29,13 @@
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         html {
@@ -524,6 +528,8 @@
             display: grid;
             gap: .75rem;
         }
+    </style>
+</head>
 
         input,
         textarea {
