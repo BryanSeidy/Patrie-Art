@@ -4,27 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patrie Art — Construire l'identité culturelle camerounaise</title>
-    <meta name="description" content="Patrie Art valorise depuis 2011 le patrimoine culturel camerounais à travers la danse, la transmission et la médiation culturelle entre l'Afrique et l'Europe.">
+    <title>Patrie Art | Patrimoine culturel camerounais, danse & transmission</title>
+    <meta name="description" content="Depuis 2011, Patrie Art valorise le patrimoine culturel camerounais à travers la danse, la médiation culturelle, l'éducation artistique et la coopération Cameroun-France-Allemagne.">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
     <style>
         :root {
-            --bg: #080604;
-            --panel: #15100d;
-            --panel-soft: #201913;
-            --gold: #c69a55;
-            --gold-soft: #e0bc80;
-            --earth: #784b2a;
-            --sand: #d8bc8e;
-            --text: #f5efe4;
-            --muted: #b7a88f;
-            --radius: 1.1rem;
-            --container: min(1180px, 92vw);
+            --white: #ffffff;
+            --cream: #f9f7f2;
+            --ink: #1c1f24;
+            --muted: #5f6775;
+            --green: #0e8b56;
+            --red: #c6283e;
+            --gold: #d6af44;
+            --line: #e8e6df;
+            --shadow: 0 12px 40px rgba(24, 40, 30, .08);
+            --radius: 18px;
+            --container: min(1200px, 92vw);
         }
 
         * {
@@ -37,55 +38,52 @@
             scroll-behavior: smooth;
         }
 
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at 10% 0%, #241a11, var(--bg) 48%);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
+        html {
+            scroll-behavior: smooth;
         }
 
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0.1;
-            background-image: linear-gradient(45deg, rgba(198, 154, 85, 0.2) 25%, transparent 25%), linear-gradient(-45deg, rgba(198, 154, 85, 0.2) 25%, transparent 25%);
-            background-size: 22px 22px;
-            mask: linear-gradient(to bottom, transparent, #000 10% 90%, transparent);
-            z-index: 0;
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            background: var(--white);
+            line-height: 1.65;
         }
 
         .container {
             width: var(--container);
-            margin: auto;
-            position: relative;
-            z-index: 2;
+            margin: 0 auto;
         }
 
         h1,
         h2,
         h3,
         h4 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            letter-spacing: 0.02em;
-            line-height: 1.05;
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.15;
+            letter-spacing: .01em;
+        }
+
+        .kicker {
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--green);
         }
 
         .site-header {
             position: fixed;
-            inset: 0 0 auto 0;
-            z-index: 30;
-            backdrop-filter: blur(10px);
-            background: rgba(8, 6, 4, 0.68);
-            border-bottom: 1px solid rgba(198, 154, 85, 0.18);
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
         }
 
-        .nav-wrap {
-            width: var(--container);
-            margin: 0 auto;
-            min-height: 78px;
+        .nav {
+            min-height: 80px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -95,204 +93,206 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 0.8rem;
+            gap: .7rem;
             text-decoration: none;
-            color: var(--text);
+            color: var(--ink);
         }
 
         .brand img {
-            width: 50px;
-            height: 50px;
+            width: 54px;
+            height: 54px;
             object-fit: contain;
-            filter: drop-shadow(0 0 12px rgba(198, 154, 85, 0.25));
         }
 
         .brand strong {
-            font-size: 1.35rem;
+            font-size: 1.28rem;
         }
 
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 1.1rem;
-            align-items: center;
-            font-size: 0.95rem;
-        }
-
-        .nav-links a {
+        .brand small {
+            display: block;
             color: var(--muted);
-            text-decoration: none;
-            transition: color .2s ease;
+            font-size: .75rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
         }
 
-        .nav-links a:hover,
-        .nav-links a:focus-visible {
-            color: var(--gold-soft);
+        .menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 1rem;
+            font-size: .95rem;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #445063;
+            font-weight: 500;
+            transition: .2s ease;
+        }
+
+        .menu a:hover {
+            color: var(--green);
         }
 
         .btn,
-        .btn-ghost {
-            border-radius: 999px;
-            text-decoration: none;
-            padding: 0.76rem 1.4rem;
-            font-weight: 600;
+        .btn-outline {
             display: inline-flex;
             align-items: center;
-            gap: .5rem;
+            justify-content: center;
+            border-radius: 999px;
+            padding: .8rem 1.35rem;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: .2s ease;
         }
 
         .btn {
-            background: linear-gradient(130deg, var(--gold), #8e5f30);
-            color: #140d08;
-            box-shadow: 0 8px 35px rgba(198, 154, 85, .3);
+            background: linear-gradient(135deg, var(--green), #0b6c44);
+            color: var(--white);
+            box-shadow: 0 10px 26px rgba(14, 139, 86, .24);
         }
 
-        .btn-ghost {
-            border: 1px solid rgba(224, 188, 128, .45);
-            color: var(--text);
+        .btn:hover {
+            transform: translateY(-2px);
         }
 
-        main section {
-            padding: 6.2rem 0;
+        .btn-outline {
+            border-color: var(--line);
+            color: var(--ink);
+            background: var(--white);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        section {
+            padding: 5.7rem 0;
         }
 
         .hero {
-            position: relative;
             min-height: 100vh;
+            padding-top: 6.8rem;
+            position: relative;
             display: grid;
-            align-items: end;
-            padding: 8rem 0 4rem;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(255, 255, 255, .93), rgba(255, 255, 255, .72)), url('images/patrie-art-3.jpg') center/cover no-repeat;
         }
 
-        .hero video {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: -3;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(115deg, rgba(8, 6, 4, .95), rgba(8, 6, 4, .4) 40%, rgba(8, 6, 4, .9));
-            z-index: -2;
-        }
-
-        .hero-content {
+        .hero-grid {
             display: grid;
-            gap: 1.1rem;
-            max-width: 730px;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 1.2rem;
+            align-items: center;
         }
 
-        .kicker {
-            text-transform: uppercase;
-            letter-spacing: .2em;
-            color: var(--gold-soft);
-            font-size: .77rem;
-            font-weight: 600;
-        }
-
-        h1 {
-            font-size: clamp(2.5rem, 8vw, 5.4rem);
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4.6rem);
+            margin: .8rem 0 1rem;
+            max-width: 14ch;
         }
 
         .hero p {
-            color: #e5dac8;
-            max-width: 66ch;
-            font-size: 1.04rem;
+            color: #384253;
+            max-width: 57ch;
+            font-size: 1.05rem;
         }
 
         .hero-ctas {
             display: flex;
-            gap: .8rem;
             flex-wrap: wrap;
-            margin-top: .8rem;
+            gap: .7rem;
+            margin-top: 1.3rem;
+        }
+
+        .hero-media {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-media video {
+            display: block;
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+        }
+
+        .hero-note {
+            padding: 1rem 1.1rem;
+            font-size: .93rem;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            background: var(--cream);
         }
 
         .section-head {
+            max-width: 780px;
+            margin-bottom: 2.2rem;
             display: grid;
             gap: .7rem;
-            margin-bottom: 2.2rem;
-            max-width: 780px;
         }
 
         .section-head h2 {
-            font-size: clamp(2rem, 5.2vw, 3.2rem);
+            font-size: clamp(1.9rem, 4.7vw, 3rem);
         }
 
         .section-head p {
             color: var(--muted);
         }
 
-        .cards {
+        .soft {
+            background: var(--cream);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .values {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1rem;
         }
 
-        .card {
-            background: linear-gradient(155deg, rgba(32, 25, 19, .9), rgba(21, 16, 13, .9));
-            border: 1px solid rgba(198, 154, 85, .2);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::after {
-            content: "";
-            position: absolute;
-            inset: auto -30% -65% auto;
-            width: 180px;
-            height: 180px;
-            background: radial-gradient(circle, rgba(198, 154, 85, .2), transparent 70%);
-        }
-
-        .card h3 {
-            font-size: 1.75rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .stat {
-            background: #0f0b08;
-            border: 1px solid rgba(216, 188, 142, .24);
+        .value-card {
+            background: #fff;
+            border: 1px solid var(--line);
             border-radius: var(--radius);
             padding: 1.4rem;
-            text-align: center;
+            box-shadow: var(--shadow);
         }
 
-        .stat strong {
-            font-size: 2.1rem;
-            color: var(--gold-soft);
-            display: block;
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: .45rem;
         }
 
-        .project-showcase {
+        .value-card p {
+            color: var(--muted);
+        }
+
+        .story-grid {
             display: grid;
-            grid-template-columns: 1.15fr .85fr;
-            gap: 1.2rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
         }
 
         .panel {
             border-radius: var(--radius);
+            border: 1px solid var(--line);
+            background: #fff;
             overflow: hidden;
-            border: 1px solid rgba(198, 154, 85, .2);
-            background: var(--panel);
+            box-shadow: var(--shadow);
         }
 
         .panel img {
             width: 100%;
             height: 100%;
-            min-height: 260px;
+            min-height: 280px;
             object-fit: cover;
             display: block;
         }
@@ -304,30 +304,148 @@
         .timeline {
             list-style: none;
             display: grid;
-            gap: .65rem;
-            margin-top: 0.7rem;
+            gap: .6rem;
+            margin-top: .8rem;
         }
 
         .timeline li {
-            border-left: 2px solid rgba(224, 188, 128, .55);
-            padding-left: .8rem;
-            color: var(--muted);
+            border-left: 3px solid rgba(14, 139, 86, .35);
+            padding-left: .75rem;
+            color: #485466;
         }
 
-        .map-track {
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .stat {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            text-align: center;
+            padding: 1.3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--green);
+            line-height: 1;
+            margin-bottom: .35rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .project-card {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-card .body {
+            padding: 1.3rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.55rem;
+            margin: .4rem 0 .65rem;
+        }
+
+        .project-card p,
+        .project-card li {
+            color: #4d5767;
+            font-size: .95rem;
+        }
+
+        .project-card ul {
+            margin: .65rem 0 0 1rem;
+            display: grid;
+            gap: .35rem;
+        }
+
+        .projects-highlight {
             margin-top: 1rem;
-            display: flex;
-            gap: .6rem;
-            align-items: center;
-            flex-wrap: wrap;
+            border: 1px solid rgba(214, 175, 68, .35);
+            border-radius: var(--radius);
+            background: linear-gradient(120deg, #fffdf6, #fff);
+            padding: 1rem;
         }
 
-        .map-track span {
-            background: rgba(198, 154, 85, .14);
-            border: 1px solid rgba(198, 154, 85, .35);
-            padding: .48rem .9rem;
+        .route {
+            margin-top: .8rem;
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .route span {
+            background: #f2f5f7;
+            border: 1px solid var(--line);
             border-radius: 999px;
-            font-size: .9rem;
+            padding: .45rem .8rem;
+            font-size: .88rem;
+        }
+
+        .editions {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: .65rem;
+            margin-top: 1rem;
+        }
+
+        .edition {
+            text-align: center;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: .8rem .4rem;
+            background: #fff;
+        }
+
+        .edition strong {
+            color: var(--red);
+        }
+
+        .gallery {
+            columns: 3 220px;
+            column-gap: 1rem;
+        }
+
+        .gallery button {
+            width: 100%;
+            margin: 0 0 1rem;
+            border: 0;
+            background: transparent;
+            cursor: zoom-in;
+            break-inside: avoid;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .gallery img {
+            width: 100%;
+            display: block;
+            transition: transform .35s ease;
+        }
+
+        .gallery button:hover img {
+            transform: scale(1.04);
         }
 
         .testimonials {
@@ -337,69 +455,106 @@
         }
 
         blockquote {
-            border-left: 3px solid rgba(224, 188, 128, .6);
-            background: rgba(21, 16, 13, .75);
-            border-radius: .8rem;
-            padding: 1.3rem;
-            color: var(--muted);
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            color: #4a5668;
         }
 
         blockquote cite {
             display: block;
-            margin-top: .9rem;
-            color: var(--sand);
+            margin-top: .8rem;
             font-style: normal;
+            color: var(--green);
+            font-weight: 600;
         }
 
-        .gallery {
-            columns: 3 220px;
-            column-gap: 1rem;
+        .timeline-years {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: .8rem;
         }
 
-        .gallery button {
-            border: 0;
-            margin: 0 0 1rem;
-            width: 100%;
-            background: transparent;
-            border-radius: .9rem;
-            overflow: hidden;
-            cursor: zoom-in;
-            break-inside: avoid;
+        .year {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fff;
+            padding: .9rem;
+            box-shadow: var(--shadow);
         }
 
-        .gallery img {
-            width: 100%;
-            display: block;
-            border-radius: .9rem;
-            transition: transform .45s ease;
+        .year strong {
+            color: var(--green);
+            font-size: 1.2rem;
         }
 
-        .gallery button:hover img {
-            transform: scale(1.04);
-        }
-
-        .cta-band {
-            background: linear-gradient(120deg, #21160f, #342114);
-            border: 1px solid rgba(198, 154, 85, .23);
+        .cta {
             border-radius: var(--radius);
             padding: 2rem;
+            background: linear-gradient(125deg, #f0f8f4, #fff);
+            border: 1px solid #d9efe5;
             display: flex;
             justify-content: space-between;
+            align-items: center;
             gap: 1rem;
             flex-wrap: wrap;
-            align-items: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-list {
+            list-style: none;
+            display: grid;
+            gap: .7rem;
+            margin-top: .7rem;
+            color: #4f5867;
+        }
+
+        form {
+            display: grid;
+            gap: .75rem;
+        }
+    </style>
+</head>
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid #dce2e8;
+            border-radius: 10px;
+            padding: .85rem .9rem;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
         }
 
         .lightbox {
             position: fixed;
             inset: 0;
-            background: rgba(5, 3, 2, .92);
             display: grid;
             place-items: center;
+            background: rgba(24, 31, 36, .9);
             opacity: 0;
             pointer-events: none;
             transition: .2s ease;
-            z-index: 99;
+            z-index: 200;
         }
 
         .lightbox.is-open {
@@ -408,59 +563,79 @@
         }
 
         .lightbox img {
-            width: min(900px, 90vw);
-            max-height: 82vh;
-            object-fit: contain;
-            border-radius: .8rem;
-            border: 1px solid rgba(224, 188, 128, .3);
+            max-width: 92vw;
+            max-height: 84vh;
+            border-radius: 14px;
         }
 
         .lightbox button {
             position: absolute;
             top: 1rem;
             right: 1rem;
-            border: 0;
-            font-size: 1.5rem;
             background: transparent;
+            border: 0;
             color: #fff;
+            font-size: 1.7rem;
             cursor: pointer;
         }
 
         footer {
+            border-top: 1px solid var(--line);
             padding: 2rem 0 3rem;
-            color: #a79779;
+            color: #6a7380;
             text-align: center;
-            font-size: .95rem;
+            font-size: .93rem;
+            background: #fff;
         }
 
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(24px);
         }
 
-        @media (max-width: 960px) {
-            .project-showcase,
-            .cards,
+        @media (max-width: 1024px) {
+            .menu {
+                display: none;
+            }
+
+            .hero-grid,
+            .story-grid,
             .stats,
-            .testimonials {
+            .project-grid,
+            .contact-grid,
+            .testimonials,
+            .timeline-years {
                 grid-template-columns: 1fr 1fr;
+            }
+
+            .editions {
+                grid-template-columns: repeat(3, 1fr);
             }
         }
 
         @media (max-width: 760px) {
-            .nav-links {
-                display: none;
-            }
 
-            .project-showcase,
-            .cards,
+            .hero-grid,
+            .story-grid,
             .stats,
-            .testimonials {
+            .project-grid,
+            .contact-grid,
+            .testimonials,
+            .timeline-years,
+            .values {
                 grid-template-columns: 1fr;
             }
 
-            main section {
-                padding: 4.5rem 0;
+            .hero-media video {
+                height: 320px;
+            }
+
+            .editions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 4.6rem 0;
             }
         }
     </style>
@@ -468,159 +643,257 @@
 
 <body>
     <header class="site-header">
-        <div class="nav-wrap">
-            <a class="brand" href="#top">
+        <nav class="nav container">
+            <a href="#top" class="brand">
                 <img src="images/patrieart_logo.png" alt="Logo Patrie Art">
-                <strong>Patrie Art</strong>
+                <span><strong>Patrie Art</strong><small>Association culturelle</small></span>
             </a>
-            <ul class="nav-links" aria-label="Navigation principale">
+            <ul class="menu">
                 <li><a href="#mission">Mission</a></li>
                 <li><a href="#projets">Projets phares</a></li>
                 <li><a href="#impact">Impact</a></li>
+                <li><a href="#parcours">Parcours</a></li>
                 <li><a href="#galerie">Galerie</a></li>
-                <li><a href="#agir" class="btn">Participer</a></li>
+                <li><a href="#contact" class="btn">Participer</a></li>
             </ul>
-        </div>
+        </nav>
     </header>
 
     <main id="top">
         <section class="hero">
-            <video autoplay muted loop playsinline aria-label="Danse traditionnelle camerounaise">
-                <source src="videos/background_dance1.mp4" type="video/mp4">
-            </video>
-            <div class="container hero-content reveal">
-                <p class="kicker">Patrimoine vivant depuis 2011</p>
-                <h1>Construire l'identité culturelle camerounaise.</h1>
-                <p>Patrie Art crée des expériences artistiques où la danse, la mémoire collective et la transmission deviennent un langage commun entre le Cameroun et l'Europe.</p>
-                <div class="hero-ctas">
-                    <a class="btn" href="#projets">Découvrir nos projets</a>
-                    <a class="btn-ghost" href="#agir">Faire un don / Rejoindre</a>
+            <div class="container hero-grid">
+                <div class="reveal">
+                    <p class="kicker">Depuis 2011 · Patrimoine vivant</p>
+                    <h1>Construire l'identité culturelle camerounaise par la danse et la transmission.</h1>
+                    <p>Patrie Art est une association culturelle engagée qui valorise les savoir-faire artistiques camerounais, sensibilise les jeunes à leurs racines et crée des passerelles concrètes entre l'Afrique et l'Europe à travers des projets éducatifs, citoyens et internationaux.</p>
+                    <div class="hero-ctas">
+                        <a class="btn" href="#projets">Découvrir les projets</a>
+                        <a class="btn-outline" href="#contact">Faire un don / Rejoindre</a>
+                    </div>
                 </div>
+                <aside class="hero-media reveal">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/background_dance1.mp4" type="video/mp4">
+                    </video>
+                    <p class="hero-note">Une médiation culturelle incarnée : spectacles patrimoniaux, conférences-débats, ateliers scolaires et création contemporaine.</p>
+                </aside>
             </div>
         </section>
 
-        <section id="mission">
+        <section id="mission" class="soft">
             <div class="container">
-                <div class="section-head reveal">
-                    <p class="kicker">Notre vision</p>
-                    <h2>Un pont culturel entre héritage, jeunesse et création contemporaine.</h2>
-                    <p>Patrie Art valorise le patrimoine culturel camerounais, sensibilise les jeunes aux traditions et développe des coopérations culturelles Afrique–Europe à fort impact social et artistique.</p>
-                </div>
-                <div class="cards">
-                    <article class="card reveal">
-                        <h3>Valoriser</h3>
-                        <p>Réactivation des danses, récits et expressions artistiques des territoires camerounais dans des formats accessibles et exigeants.</p>
-                    </article>
-                    <article class="card reveal">
-                        <h3>Transmettre</h3>
-                        <p>Ateliers intergénérationnels, médiation éducative et création d'espaces d'apprentissage vivants pour la jeunesse.</p>
-                    </article>
-                    <article class="card reveal">
-                        <h3>Relier</h3>
-                        <p>Programmes de coopération entre artistes, institutions et publics au Cameroun, en France et en Allemagne.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
+                <header class="section-head reveal">
+                    <p class="kicker">Mission, vision, différence</p>
+                    <h2>Un projet culturel structuré pour transmettre, relier et transformer.</h2>
+                    <p>Nous portons une approche complète de la culture : création artistique, pédagogie, mémoire collective et coopération internationale. Notre objectif est de faire de la culture un levier de cohésion sociale, d'éducation et de rayonnement.</p>
+                </header>
 
-        <section id="impact">
-            <div class="container">
-                <div class="section-head reveal">
-                    <p class="kicker">Storytelling d'impact</p>
-                    <h2>Une mémoire collective en mouvement.</h2>
-                </div>
-                <div class="stats">
-                    <div class="stat reveal"><strong data-target="15">0</strong><span>Années d'engagement</span></div>
-                    <div class="stat reveal"><strong data-target="120">0</strong><span>Actions culturelles & pédagogiques</span></div>
-                    <div class="stat reveal"><strong data-target="3500">0</strong><span>Jeunes sensibilisés</span></div>
-                    <div class="stat reveal"><strong data-target="3">0</strong><span>Pays connectés en réseau</span></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projets">
-            <div class="container">
-                <div class="section-head reveal">
-                    <p class="kicker">Projets phares</p>
-                    <h2>Deux récits emblématiques de la diplomatie culturelle Patrie Art.</h2>
-                </div>
-
-                <div class="project-showcase">
-                    <article class="panel reveal">
-                        <img src="images/Nuit_du_patrimoine_8.webp" alt="Scène de La Nuit du Patrimoine">
-                        <div class="panel-content">
-                            <p class="kicker">La Nuit du Patrimoine</p>
-                            <h3>Une scène immersive entre danse, débat et exposition.</h3>
-                            <ul class="timeline">
-                                <li>Ouverture performative : rythmes traditionnels & créations contemporaines.</li>
-                                <li>Conférences vivantes : patrimoines, transmission, citoyenneté culturelle.</li>
-                                <li>Parcours d'exposition : objets, costumes, archives et gestes de mémoire.</li>
-                            </ul>
-                        </div>
+                <div class="values">
+                    <article class="value-card reveal">
+                        <h3>Valoriser le patrimoine</h3>
+                        <p>Nous documentons, mettons en scène et diffusons les danses, récits et pratiques culturelles camerounaises avec exigence artistique et sens historique.</p>
                     </article>
-
-                    <article class="panel reveal">
-                        <img src="images/Bâtir le Commun.jpg" alt="Projet Bâtir le Commun">
-                        <div class="panel-content">
-                            <p class="kicker">Bâtir le Commun</p>
-                            <h3>Coopération artistique internationale.</h3>
-                            <p>Un laboratoire de co-création qui met en réseau artistes, acteurs éducatifs et institutions culturelles autour d'une vision commune.</p>
-                            <div class="map-track" aria-label="Trajectoire internationale">
-                                <span>🇨🇲 Cameroun</span>
-                                <span>→</span>
-                                <span>🇫🇷 France</span>
-                                <span>→</span>
-                                <span>🇩🇪 Allemagne</span>
-                            </div>
-                        </div>
+                    <article class="value-card reveal">
+                        <h3>Sensibiliser la jeunesse</h3>
+                        <p>Nos ateliers de danse, de percussion, de langue et d'histoire des peuples camerounais reconnectent les jeunes à leur héritage culturel.</p>
+                    </article>
+                    <article class="value-card reveal">
+                        <h3>Bâtir des ponts Afrique–Europe</h3>
+                        <p>Nous créons des collaborations entre le Cameroun, la France et l'Allemagne pour inventer des imaginaires communs et des projets pérennes.</p>
                     </article>
                 </div>
             </div>
         </section>
 
         <section>
+            <div class="container story-grid">
+                <article class="panel reveal">
+                    <img src="images/patrieart0.jpg" alt="Association Patrie Art en action">
+                    <div class="panel-content">
+                        <p class="kicker">Qui sommes-nous ?</p>
+                        <h3>Une association culturelle camerounaise engagée depuis 2011.</h3>
+                        <p>Patrie Art agit comme un espace de mémoire et d'innovation culturelle. Nous réunissons artistes, enseignants, institutions et citoyens pour faire vivre les traditions, encourager la création contemporaine et promouvoir un dialogue culturel inclusif.</p>
+                    </div>
+                </article>
+                <article class="panel reveal">
+                    <img src="images/conference.jpg" alt="Conférence culturelle Patrie Art">
+                    <div class="panel-content">
+                        <p class="kicker">Notre méthode</p>
+                        <h3>Créer des expériences culturelles qui laissent une empreinte.</h3>
+                        <ul class="timeline">
+                            <li>Programmation artistique immersive : spectacles, performances et expositions.</li>
+                            <li>Médiation culturelle en milieu scolaire : transmission des savoirs et pratiques.</li>
+                            <li>Concertation citoyenne : conférences, débats et rencontres intergénérationnelles.</li>
+                            <li>Coopérations internationales : coproductions et mobilité des artistes.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="impact" class="soft">
             <div class="container">
-                <div class="section-head reveal">
-                    <p class="kicker">Communauté</p>
-                    <h2>Des voix qui racontent la transformation.</h2>
+                <header class="section-head reveal">
+                    <p class="kicker">Impact</p>
+                    <h2>Des résultats concrets au service du patrimoine et de la jeunesse.</h2>
+                    <p>Au fil des éditions et des projets, Patrie Art mobilise des milliers de participants et renforce la place de la culture dans l'éducation, le dialogue social et la coopération internationale.</p>
+                </header>
+                <div class="stats">
+                    <article class="stat reveal"><strong data-target="15">0</strong><span>années d'engagement</span></article>
+                    <article class="stat reveal"><strong data-target="20000">0</strong><span>participants mobilisés (NDP Acte 9)</span></article>
+                    <article class="stat reveal"><strong data-target="120">0</strong><span>actions culturelles & éducatives</span></article>
+                    <article class="stat reveal"><strong data-target="3">0</strong><span>pays reliés dans le projet Bâtir le Commun</span></article>
                 </div>
-                <div class="testimonials">
-                    <blockquote class="reveal">"Patrie Art a redonné à nos élèves la fierté de leurs racines tout en les ouvrant au monde."<cite>— Enseignante partenaire</cite></blockquote>
-                    <blockquote class="reveal">"La Nuit du Patrimoine prouve que la tradition est un moteur de modernité."<cite>— Participant édition 2025</cite></blockquote>
-                    <blockquote class="reveal">"Bâtir le Commun nous a permis de créer un langage artistique transnational."<cite>— Chorégraphe associé</cite></blockquote>
+            </div>
+        </section>
+
+        <section id="projets">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="kicker">Projets phares</p>
+                    <h2>Des projets pensés comme des récits culturels à fort impact.</h2>
+                    <p>Chaque projet associe excellence artistique, transmission des savoirs et engagement citoyen. Les deux piliers stratégiques de l'association sont mis en avant ci-dessous.</p>
+                </header>
+
+                <div class="project-grid">
+                    <article class="project-card reveal">
+                        <img src="images/Nuit_du_patrimoine_8.webp" alt="La Nuit du Patrimoine">
+                        <div class="body">
+                            <p class="kicker">Projet phare 1</p>
+                            <h3>La Nuit du Patrimoine</h3>
+                            <p>Événement emblématique de Patrie Art, ce programme réunit spectacles de danses patrimoniales, expositions, conférences-débats et rencontres citoyennes autour des enjeux contemporains de la culture.</p>
+                            <ul>
+                                <li><strong>Format :</strong> éditions régulières, en soirée immersive.</li>
+                                <li><strong>Promesse :</strong> relier tradition et modernité sans folklorisation.</li>
+                                <li><strong>Objectif :</strong> sensibiliser le grand public et structurer un réseau culturel local et international.</li>
+                            </ul>
+                            <div class="editions">
+                                <div class="edition"><strong>NDP 5</strong><br>mémoire</div>
+                                <div class="edition"><strong>NDP 6</strong><br>transmission</div>
+                                <div class="edition"><strong>NDP 7</strong><br>création</div>
+                                <div class="edition"><strong>NDP 8</strong><br>dialogue</div>
+                                <div class="edition"><strong>NDP 9</strong><br>rayonnement</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <img src="images/Bâtir le Commun.jpg" alt="Bâtir le Commun">
+                        <div class="body">
+                            <p class="kicker">Projet phare 2</p>
+                            <h3>Bâtir le Commun</h3>
+                            <p>Un programme de coopération culturelle et artistique qui reconnecte le Cameroun, la France et l'Allemagne. Il vise à construire des imaginaires communs à travers l'art, l'éducation et le dialogue interculturel.</p>
+                            <ul>
+                                <li><strong>Pôle éducation :</strong> ateliers de médiation culturelle en milieu scolaire.</li>
+                                <li><strong>Pôle artistique :</strong> création, résidences et circulation des œuvres.</li>
+                                <li><strong>Pôle citoyen :</strong> conférences et initiatives pour la paix et le vivre-ensemble.</li>
+                            </ul>
+                            <div class="route" aria-label="Trajectoire internationale">
+                                <span>🇨🇲 Cameroun</span><span>→</span><span>🇫🇷 France</span><span>→</span><span>🇩🇪 Allemagne</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <aside class="projects-highlight reveal">
+                    <h3>Autres programmes structurants</h3>
+                    <p><strong>Notre Culture à l'École</strong>, <strong>Sessions de Danse</strong>, <strong>Retour aux Sources</strong> et actions sociales (rentrée scolaire, accompagnement jeunesse) complètent l'écosystème d'impact de Patrie Art.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="parcours" class="soft">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="kicker">Notre parcours</p>
+                    <h2>Une trajectoire continue de 2011 à aujourd'hui.</h2>
+                </header>
+                <div class="timeline-years">
+                    <article class="year reveal"><strong>2011</strong>
+                        <p>Création de l'association avec la mission de valoriser le patrimoine culturel camerounais.</p>
+                    </article>
+                    <article class="year reveal"><strong>2017</strong>
+                        <p>Reconnaissance comme meilleur projet culturel dans l'entrepreneuriat jeune.</p>
+                    </article>
+                    <article class="year reveal"><strong>2020</strong>
+                        <p>Renforcement des programmes de transmission culturelle auprès des jeunes.</p>
+                    </article>
+                    <article class="year reveal"><strong>2021</strong>
+                        <p>Montée en puissance des éditions de La Nuit du Patrimoine.</p>
+                    </article>
+                    <article class="year reveal"><strong>2024–2025</strong>
+                        <p>Lancement de Bâtir le Commun : coopération Cameroun–France–Allemagne.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
         <section id="galerie">
             <div class="container">
-                <div class="section-head reveal">
+                <header class="section-head reveal">
                     <p class="kicker">Galerie immersive</p>
-                    <h2>Fragments visuels d'un patrimoine vivant.</h2>
-                </div>
+                    <h2>Danse, transmission, médiation : l'expérience en images.</h2>
+                </header>
                 <div class="gallery">
-                    <button class="reveal"><img src="images/dance-festival-1.jpg" alt="Danse de groupe"></button>
-                    <button class="reveal"><img src="images/Patrimoine.jpg" alt="Visuel patrimoine"></button>
-                    <button class="reveal"><img src="images/Sessions de dance.jpg" alt="Session de danse"></button>
-                    <button class="reveal"><img src="images/conference.jpg" alt="Conférence culturelle"></button>
-                    <button class="reveal"><img src="images/Ateliers.jpg" alt="Ateliers de transmission"></button>
-                    <button class="reveal"><img src="images/Echange.jpg" alt="Echanges interculturels"></button>
+                    <button class="reveal"><img src="images/dance-festival-1.jpg" alt="Danse patrimoniale en groupe"></button>
+                    <button class="reveal"><img src="images/Patrimoine.jpg" alt="Scène de patrimoine culturel"></button>
+                    <button class="reveal"><img src="images/Sessions de dance.jpg" alt="Session de danse avec la jeunesse"></button>
+                    <button class="reveal"><img src="images/Ateliers.jpg" alt="Ateliers culturels"></button>
+                    <button class="reveal"><img src="images/Echange.jpg" alt="Échange artistique interculturel"></button>
+                    <button class="reveal"><img src="images/Bilan.jpg" alt="Restitution et bilan culturel"></button>
                 </div>
             </div>
         </section>
 
-        <section id="agir">
+        <section>
             <div class="container">
-                <div class="cta-band reveal">
+                <header class="section-head reveal">
+                    <p class="kicker">Témoignages</p>
+                    <h2>Ce que nos actions changent sur le terrain.</h2>
+                </header>
+                <div class="testimonials">
+                    <blockquote class="reveal">"Patrie Art a ravivé la fierté culturelle de nos élèves. Les ateliers ont un impact éducatif réel et durable."<cite>Marie Ndjeng · Enseignante</cite></blockquote>
+                    <blockquote class="reveal">"La Nuit du Patrimoine est devenue un rendez-vous culturel incontournable : exigeant, vivant et profondément utile."<cite>Paul Mbarga · Acteur culturel</cite></blockquote>
+                    <blockquote class="reveal">"Bâtir le Commun montre qu'une coopération Afrique–Europe peut être équilibrée, créative et tournée vers l'avenir."<cite>Sophie Eteme · Partenaire de projet</cite></blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="soft">
+            <div class="container">
+                <div class="cta reveal" style="margin-bottom:1rem;">
                     <div>
                         <p class="kicker">Passer à l'action</p>
-                        <h3>Rejoignez le mouvement culturel Patrie Art.</h3>
-                        <p>Soutenez les programmes, contribuez aux événements et recevez nos actualités sur les prochaines actions.</p>
+                        <h3 style="font-size:2rem; margin-top:.25rem;">Rejoignez la mission Patrie Art.</h3>
+                        <p style="max-width:56ch; color:#516070;">Faites un don, devenez partenaire, participez à un atelier ou soutenez nos programmes de transmission culturelle.</p>
                     </div>
                     <div class="hero-ctas">
                         <a class="btn" href="mailto:associationpatrieart@gmail.com?subject=Je%20souhaite%20faire%20un%20don">Faire un don</a>
-                        <a class="btn-ghost" href="mailto:associationpatrieart@gmail.com?subject=Je%20souhaite%20participer">Participer</a>
+                        <a class="btn-outline" href="mailto:associationpatrieart@gmail.com?subject=Je%20souhaite%20devenir%20partenaire">Devenir partenaire</a>
                     </div>
+                </div>
+
+                <div class="contact-grid">
+                    <article class="contact-card reveal">
+                        <p class="kicker">Contact direct</p>
+                        <h3 style="font-size:1.8rem; margin:.35rem 0 .3rem;">Restons en contact</h3>
+                        <p>Nous répondons aux demandes liées aux projets artistiques, aux partenariats institutionnels et aux interventions en milieu scolaire.</p>
+                        <ul class="contact-list">
+                            <li><strong>Email :</strong> associationpatrieart@gmail.com</li>
+                            <li><strong>Téléphone :</strong> +237 693 06 08 66 / +33 6 95 57 50 56</li>
+                            <li><strong>Zones d'intervention :</strong> Cameroun · France · Allemagne</li>
+                        </ul>
+                    </article>
+                    <article class="contact-card reveal">
+                        <p class="kicker">Écrire à l'équipe</p>
+                        <form action="mailto:associationpatrieart@gmail.com" method="post" enctype="text/plain">
+                            <input type="text" name="nom" placeholder="Votre nom" required>
+                            <input type="email" name="email" placeholder="Votre email" required>
+                            <input type="text" name="sujet" placeholder="Sujet (don, partenariat, atelier...)" required>
+                            <textarea name="message" placeholder="Décrivez votre besoin..."></textarea>
+                            <button class="btn" type="submit">Envoyer la demande</button>
+                        </form>
+                    </article>
                 </div>
             </div>
         </section>
@@ -628,62 +901,59 @@
 
     <div class="lightbox" id="lightbox" aria-hidden="true">
         <button type="button" id="close-lightbox" aria-label="Fermer">✕</button>
-        <img src="" alt="Aperçu de la galerie" id="lightbox-image">
+        <img src="" alt="Aperçu galerie" id="lightbox-image">
     </div>
 
     <footer>
-        <p>© <?php echo date('Y'); ?> Patrie Art — Danse, transmission et médiation culturelle depuis 2011.</p>
+        <p>© <?php echo date('Y'); ?> Patrie Art — Association engagée pour la valorisation du patrimoine culturel camerounais.</p>
     </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const counters = document.querySelectorAll('[data-target]');
-            const animateCounter = (el) => {
-                const target = +el.dataset.target;
-                const duration = 1300;
+            const count = (el) => {
+                const target = Number(el.dataset.target || 0);
                 const start = performance.now();
-                const tick = (t) => {
-                    const progress = Math.min((t - start) / duration, 1);
-                    el.textContent = Math.floor(progress * target).toLocaleString('fr-FR');
-                    if (progress < 1) requestAnimationFrame(tick);
+                const duration = 1300;
+                const step = (t) => {
+                    const p = Math.min((t - start) / duration, 1);
+                    el.textContent = Math.floor(target * p).toLocaleString('fr-FR');
+                    if (p < 1) requestAnimationFrame(step);
                 };
-                requestAnimationFrame(tick);
+                requestAnimationFrame(step);
             };
 
-            const observer = new IntersectionObserver((entries) => {
+            const io = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting && entry.target.dataset.target && !entry.target.dataset.done) {
-                        entry.target.dataset.done = 'true';
-                        animateCounter(entry.target);
+                        entry.target.dataset.done = '1';
+                        count(entry.target);
                     }
                 });
             }, {
-                threshold: 0.5
+                threshold: .5
             });
+            counters.forEach(c => io.observe(c));
 
-            counters.forEach(counter => observer.observe(counter));
-
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImage = document.getElementById('lightbox-image');
-            const closeBtn = document.getElementById('close-lightbox');
+            const box = document.getElementById('lightbox');
+            const image = document.getElementById('lightbox-image');
+            const close = document.getElementById('close-lightbox');
             document.querySelectorAll('.gallery button').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const img = btn.querySelector('img');
-                    lightboxImage.src = img.src;
-                    lightboxImage.alt = img.alt;
-                    lightbox.classList.add('is-open');
-                    lightbox.setAttribute('aria-hidden', 'false');
+                    image.src = img.src;
+                    image.alt = img.alt;
+                    box.classList.add('is-open');
+                    box.setAttribute('aria-hidden', 'false');
                 });
             });
-
             const closeLightbox = () => {
-                lightbox.classList.remove('is-open');
-                lightbox.setAttribute('aria-hidden', 'true');
+                box.classList.remove('is-open');
+                box.setAttribute('aria-hidden', 'true');
             };
-
-            closeBtn.addEventListener('click', closeLightbox);
-            lightbox.addEventListener('click', (e) => {
-                if (e.target === lightbox) closeLightbox();
+            close.addEventListener('click', closeLightbox);
+            box.addEventListener('click', (e) => {
+                if (e.target === box) closeLightbox();
             });
 
             if (window.gsap && window.ScrollTrigger) {
@@ -692,7 +962,7 @@
                     gsap.to(el, {
                         opacity: 1,
                         y: 0,
-                        duration: 0.9,
+                        duration: .85,
                         ease: 'power2.out',
                         scrollTrigger: {
                             trigger: el,
