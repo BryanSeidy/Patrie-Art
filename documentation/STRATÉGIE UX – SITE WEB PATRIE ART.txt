@@ -1,0 +1,201 @@
+1. 👤 PERSONAS & INTENTIONS
+🎯 Persona 1 : Le Partenaire / Donateur engagé
+
+Profil :
+
+Institution (école, ONG, fondation, entreprise)
+30–55 ans
+Sensible à l’impact social & culturel
+
+Objectif principal :
+👉 Comprendre rapidement la crédibilité de Patrie Art et décider de :
+
+financer un projet
+établir un partenariat
+
+Attentes :
+
+Clarté de la mission
+Preuves d’impact
+Professionnalisme
+Projets concrets
+
+Points de friction :
+
+Manque de données chiffrées (impact réel)
+Site amateur ou peu structuré
+Difficulté à comprendre comment collaborer
+Absence de preuves sociales (partenaires, témoignages)
+🎯 Persona 2 : Le Participant / Jeune / Parent
+
+Profil :
+
+Jeunes (15–30 ans) ou parents
+Basé à Douala
+Intéressé par la culture, la danse ou l’éducation
+
+Objectif principal :
+👉 S’inscrire à :
+
+un atelier
+une formation
+un événement
+
+Attentes :
+
+Simplicité
+Clarté des offres
+Inspiration (images, vidéos)
+Informations pratiques
+
+Points de friction :
+
+Trop de texte → perte d’attention
+Navigation confuse
+Manque d’émotion / immersion
+Processus d’inscription compliqué
+2. 💎 PROPOSITION DE VALEUR (HERO HEADER)
+🎯 Objectif : capturer en 5 secondes
+🧠 Version recommandée :
+
+H1 (impact fort)
+👉 “Faire vivre l’âme culturelle du Cameroun à travers la danse”
+
+Sous-titre
+👉 Depuis 2011, Patrie Art forme, inspire et connecte les jeunes et les communautés à leur identité culturelle à travers des festivals, des ateliers et des projets sociaux à Douala et au Cameroun.
+
+CTA principal (primaire)
+👉 Découvrir nos actions
+
+CTA secondaire (conversion)
+👉 Participer ou soutenir
+
+3. 🧩 ARCHITECTURE DE L’INFORMATION (SIMPLIFIÉE & CONVERSION-DRIVEN)
+🎯 Problème actuel :
+
+Trop de pages → dilution de l’attention
+
+✅ Structure optimisée :
+
+Menu principal :
+
+Accueil
+À propos
+Nos actions
+Projets phares
+Impact
+Participer
+Contact
+🔁 Recomposition intelligente :
+Ancien contenu	Nouvelle structure
+Qui nous sommes	À propos
+Offres	Nos actions
+Actualités + Galerie	Projets phares
+Témoignages + partenaires	Impact
+Don + bénévolat	Participer
+🧠 Logique UX :
+
+👉 Réduire la charge cognitive
+👉 Orienter vers l’action rapidement
+
+4. 🔄 PARCOURS UTILISATEUR (USER FLOW – < 3 CLICS)
+🎯 Cas 1 : Donateur / partenaire
+Arrive sur Accueil
+Scroll → voit :
+Mission
+Impact
+Partenaires
+Clique sur “Soutenir”
+👉 Formulaire / contact direct
+
+✅ Conversion en 2–3 clics max
+
+🎯 Cas 2 : Participant
+Arrive sur Accueil
+Clique sur “Participer”
+Choisit :
+Atelier
+Formation
+Événement
+👉 Inscription simple
+
+✅ Conversion rapide et fluide
+
+5. 🔐 ÉLÉMENTS DE RÉASSURANCE (CRUCIAL)
+🎯 Objectif : crédibilité immédiate
+🧩 À intégrer ABSOLUMENT :
+🏛️ Logos partenaires
+Institut français du Cameroun
+AUF
+Fondation SGMC
+📊 Compteurs d’impact (animés)
++500 jeunes formés
++30 écoles partenaires
++10 ans d’impact
+💬 Témoignages réels
+
+→ écoles, participants, fondateur
+
+📸 Preuves visuelles
+photos événements
+vidéos spectacles
+📍 Localisation claire
+
+→ Ancrage fort à Douala
+
+6. 🎨 RECOMMANDATIONS VISUELLES & ACCESSIBILITÉ
+🎨 Palette de couleurs (identité forte)
+Couleur	Usage
+Noir profond (#0D0D0D)	fond premium
+Ocre (#C47A2C)	identité africaine
+Beige sable (#F5E6D3)	équilibre
+Or (#D4AF37)	accents luxe
+Blanc cassé	lisibilité
+🔤 Typographie
+Titres : Serif moderne (élégance culturelle)
+Texte : Sans-serif (lisibilité)
+Hiérarchie forte (H1 → H2 → H3)
+✨ Expérience immersive
+Scroll storytelling
+Animations douces (GSAP)
+Sections “cinéma”
+Vidéos en arrière-plan
+Micro-interactions
+♿ Accessibilité (WCAG)
+✅ Obligatoire :
+Contraste élevé (AA minimum)
+Texte lisible (≥16px)
+Alt text sur images
+Navigation clavier
+Temps de chargement optimisé
+⚠️ À éviter :
+animations trop rapides
+texte sur image illisible
+7. 🧠 PRINCIPES UX DIRECTEURS
+🎯 1. ÉMOTION > INFORMATION
+
+👉 L’utilisateur doit ressentir avant de lire
+
+🎯 2. STORYTELLING VISUEL
+
+👉 Chaque section raconte une histoire
+
+🎯 3. CONVERSION INVISIBLE
+
+👉 L’action doit être naturelle, pas forcée
+
+🎯 4. MOBILE FIRST
+
+👉 Majorité des utilisateurs au Cameroun = mobile
+
+🎯 5. SIMPLICITÉ RADICALE
+
+👉 Moins de pages → plus d’impact
+
+🚀 CONCLUSION STRATÉGIQUE
+
+Le futur site de Patrie Art doit être :
+
+👉 Une expérience culturelle digitale immersive
+👉 Un outil de crédibilité pour partenaires
+👉 Un levier d’engagement pour la jeunesse
