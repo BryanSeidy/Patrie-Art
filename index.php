@@ -531,114 +531,115 @@
     </style>
 </head>
 
-        input,
-        textarea {
-            width: 100%;
-            border: 1px solid #dce2e8;
-            border-radius: 10px;
-            padding: .85rem .9rem;
-            font: inherit;
+<style>
+    input,
+    textarea {
+        width: 100%;
+        border: 1px solid #dce2e8;
+        border-radius: 10px;
+        padding: .85rem .9rem;
+        font: inherit;
+    }
+
+    textarea {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(24, 31, 36, .9);
+        opacity: 0;
+        pointer-events: none;
+        transition: .2s ease;
+        z-index: 200;
+    }
+
+    .lightbox.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .lightbox img {
+        max-width: 92vw;
+        max-height: 84vh;
+        border-radius: 14px;
+    }
+
+    .lightbox button {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: transparent;
+        border: 0;
+        color: #fff;
+        font-size: 1.7rem;
+        cursor: pointer;
+    }
+
+    footer {
+        border-top: 1px solid var(--line);
+        padding: 2rem 0 3rem;
+        color: #6a7380;
+        text-align: center;
+        font-size: .93rem;
+        background: #fff;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    @media (max-width: 1024px) {
+        .menu {
+            display: none;
         }
 
-        textarea {
-            min-height: 130px;
-            resize: vertical;
+        .hero-grid,
+        .story-grid,
+        .stats,
+        .project-grid,
+        .contact-grid,
+        .testimonials,
+        .timeline-years {
+            grid-template-columns: 1fr 1fr;
         }
 
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            background: rgba(24, 31, 36, .9);
-            opacity: 0;
-            pointer-events: none;
-            transition: .2s ease;
-            z-index: 200;
+        .editions {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 760px) {
+
+        .hero-grid,
+        .story-grid,
+        .stats,
+        .project-grid,
+        .contact-grid,
+        .testimonials,
+        .timeline-years,
+        .values {
+            grid-template-columns: 1fr;
         }
 
-        .lightbox.is-open {
-            opacity: 1;
-            pointer-events: auto;
+        .hero-media video {
+            height: 320px;
         }
 
-        .lightbox img {
-            max-width: 92vw;
-            max-height: 84vh;
-            border-radius: 14px;
+        .editions {
+            grid-template-columns: repeat(2, 1fr);
         }
 
-        .lightbox button {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: transparent;
-            border: 0;
-            color: #fff;
-            font-size: 1.7rem;
-            cursor: pointer;
+        section {
+            padding: 4.6rem 0;
         }
-
-        footer {
-            border-top: 1px solid var(--line);
-            padding: 2rem 0 3rem;
-            color: #6a7380;
-            text-align: center;
-            font-size: .93rem;
-            background: #fff;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-        }
-
-        @media (max-width: 1024px) {
-            .menu {
-                display: none;
-            }
-
-            .hero-grid,
-            .story-grid,
-            .stats,
-            .project-grid,
-            .contact-grid,
-            .testimonials,
-            .timeline-years {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .editions {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 760px) {
-
-            .hero-grid,
-            .story-grid,
-            .stats,
-            .project-grid,
-            .contact-grid,
-            .testimonials,
-            .timeline-years,
-            .values {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-media video {
-                height: 320px;
-            }
-
-            .editions {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            section {
-                padding: 4.6rem 0;
-            }
-        }
-    </style>
+    }
+</style>
 </head>
 
 <body>
@@ -668,7 +669,7 @@
                     <p>Patrie Art est une association culturelle engagée qui valorise les savoir-faire artistiques camerounais, sensibilise les jeunes à leurs racines et crée des passerelles concrètes entre l'Afrique et l'Europe à travers des projets éducatifs, citoyens et internationaux.</p>
                     <div class="hero-ctas">
                         <a class="btn" href="#projets">Découvrir les projets</a>
-                        <a class="btn-outline" href="#contact">Faire un don / Rejoindre</a>
+                        <a class="btn-outline" href="#contact">Rejoindre</a>
                     </div>
                 </div>
                 <aside class="hero-media reveal">
@@ -868,7 +869,7 @@
                         <p style="max-width:56ch; color:#516070;">Faites un don, devenez partenaire, participez à un atelier ou soutenez nos programmes de transmission culturelle.</p>
                     </div>
                     <div class="hero-ctas">
-                        <a class="btn" href="mailto:associationpatrieart@gmail.com?subject=Je%20souhaite%20faire%20un%20don">Faire un don</a>
+                        <a class="btn" href="mailto:associationpatrieart@gmail.com?subject=Je%20souhaite%20faire%20un%20don">Etre donateur</a>
                         <a class="btn-outline" href="mailto:associationpatrieart@gmail.com?subject=Je%20souhaite%20devenir%20partenaire">Devenir partenaire</a>
                     </div>
                 </div>
@@ -879,7 +880,7 @@
                         <h3 style="font-size:1.8rem; margin:.35rem 0 .3rem;">Restons en contact</h3>
                         <p>Nous répondons aux demandes liées aux projets artistiques, aux partenariats institutionnels et aux interventions en milieu scolaire.</p>
                         <ul class="contact-list">
-                            <li><strong>Email :</strong> associationpatrieart@gmail.com</li>
+                            <li><strong>Email :</strong> artpatrie@gmail.com</li>
                             <li><strong>Téléphone :</strong> +237 693 06 08 66 / +33 6 95 57 50 56</li>
                             <li><strong>Zones d'intervention :</strong> Cameroun · France · Allemagne</li>
                         </ul>
