@@ -795,7 +795,7 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
         <section>
             <div class="container">
                 <header class="section-intro">
-                    <span class="eyebrow">Contenu enrichi</span>
+                    <span class="eyebrow">Réassurance</span>
                     <h2>Programmes structurants, résultats et trajectoire de Patrie Art.</h2>
                     <p>Cette section consolide la compréhension pour les partenaires, donateurs et participants qui souhaitent une vision complète avant décision.</p>
                 </header>
@@ -812,8 +812,6 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
                         </article>
                     <?php endforeach; ?>
                 </div>
-            </div>
-        </section>
 
         <section id="impact" class="soft" aria-label="Section réassurance">
             <div class="container">
@@ -852,7 +850,7 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             </div>
         </section>
 
-        <section>
+        <section id="participer">
             <div class="container">
                 <header class="section-intro">
                     <span class="eyebrow">Parcours & crédibilité</span>
