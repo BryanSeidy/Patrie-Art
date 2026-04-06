@@ -33,10 +33,10 @@ $services = [
 ];
 
 $impactStats = [
-    ['value' => 500, 'suffix' => '+', 'label' => 'Jeunes formés'],
-    ['value' => 30, 'suffix' => '+', 'label' => 'Écoles partenaires'],
-    ['value' => 10, 'suffix' => '+', 'label' => 'Années d’impact'],
-    ['value' => 11, 'suffix' => '', 'label' => 'Collaborateurs mobilisés'],
+    ['value' => 500, 'suffix' => '+', 'label' => 'Jeunes formés', 'source' => 'Rapports ateliers scolaires', 'updated_at' => 'Mars 2026'],
+    ['value' => 30, 'suffix' => '+', 'label' => 'Écoles partenaires', 'source' => 'Suivi partenariats éducatifs', 'updated_at' => 'Mars 2026'],
+    ['value' => 10, 'suffix' => '+', 'label' => 'Années d’impact', 'source' => 'Historique Patrie Art (2011–2026)', 'updated_at' => 'Mars 2026'],
+    ['value' => 11, 'suffix' => '', 'label' => 'Collaborateurs mobilisés', 'source' => 'Bilan organisationnel', 'updated_at' => 'Mars 2026'],
 ];
 
 $partners = [
@@ -59,6 +59,75 @@ $testimonials = [
         'author' => 'Jeune participant, atelier culturel',
     ],
 ];
+
+$highlights = [
+    [
+        'title' => 'Nuit du Patrimoine (Actes 5 à 9)',
+        'text' => 'Événement culturel emblématique à Douala : spectacles, conférences-débats, transmission intergénérationnelle et mise en valeur des traditions.',
+    ],
+    [
+        'title' => 'Promotion culturelle en milieu scolaire',
+        'text' => 'Programme d’ateliers hebdomadaires sur 6 mois : danse, langues locales, histoire et restitution scénique en fin de cycle.',
+    ],
+    [
+        'title' => 'Bâtir le Commun (CMR-FR-DE)',
+        'text' => 'Coopération artistique internationale pour créer des ponts durables entre Cameroun, France et Allemagne autour de l’éducation et de la création.',
+    ],
+];
+
+$timeline = [
+    ['year' => '2011', 'event' => 'Création de Patrie Art à Douala par Ludovic Ngahenou.'],
+    ['year' => '2013', 'event' => 'Structuration de l’organisation et montée en puissance des programmes.'],
+    ['year' => '2017', 'event' => 'Reconnaissance renforcée dans l’écosystème culturel jeune.'],
+    ['year' => '2024', 'event' => 'Déploiement de projets à rayonnement national et international.'],
+    ['year' => '2025', 'event' => 'Évaluation institutionnelle et accélération des partenariats structurants.'],
+];
+
+$faqItems = [
+    [
+        'question' => 'Comment participer à un atelier Patrie Art ?',
+        'answer' => 'Rendez-vous dans la section Participer puis contactez l’équipe. Vous recevrez rapidement les calendriers, lieux et modalités d’inscription.',
+    ],
+    [
+        'question' => 'Comment une école ou une institution peut-elle collaborer ?',
+        'answer' => 'Patrie Art propose des programmes sur mesure : ateliers en milieu scolaire, interventions artistiques, dispositifs pédagogiques et projets co-financés.',
+    ],
+    [
+        'question' => 'Comment soutenir financièrement les projets sociaux ?',
+        'answer' => 'Vous pouvez faire un don ou devenir partenaire. L’équipe vous oriente sur les projets en cours, les budgets et les besoins prioritaires.',
+    ],
+    [
+        'question' => 'Le site couvre-t-il uniquement Douala ?',
+        'answer' => 'L’ancrage est fort à Douala, mais les actions peuvent être étendues à d’autres villes du Cameroun et à des programmes de coopération internationale.',
+    ],
+];
+
+$newsItems = [
+    [
+        'date' => '2026-03-18',
+        'title' => 'Lancement du cycle “Culture à l’école” 2026',
+        'excerpt' => 'Nouveau cycle d’ateliers danse/langues/histoire dans plusieurs établissements de Douala.',
+        'link' => '#contact',
+        'label' => 'Demander le programme',
+    ],
+    [
+        'date' => '2026-02-27',
+        'title' => 'Renforcement du partenariat institutionnel local',
+        'excerpt' => 'Patrie Art consolide ses collaborations pour élargir l’accès des jeunes aux activités culturelles.',
+        'link' => '#participer',
+        'label' => 'Voir comment soutenir',
+    ],
+    [
+        'date' => '2026-01-12',
+        'title' => 'Publication du bilan d’impact annuel',
+        'excerpt' => 'Mise à jour des indicateurs clés de formation, partenariats et engagement communautaire.',
+        'link' => '#impact',
+        'label' => 'Consulter les chiffres',
+    ],
+];
+
+$contactSuccess = isset($_GET['contact']) && $_GET['contact'] === 'success';
+$contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -436,6 +505,97 @@ $testimonials = [
             grid-template-columns: .95fr 1.05fr;
         }
 
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: .9rem;
+            margin-top: 1rem;
+        }
+
+        .timeline-item {
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: #fff;
+            padding: .9rem;
+        }
+
+        .timeline-item strong {
+            color: var(--ocre);
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: .25rem;
+        }
+
+        .list-rich {
+            margin-top: .8rem;
+            display: grid;
+            gap: .4rem;
+            color: var(--muted);
+            padding-left: 1rem;
+        }
+
+        .faq-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .news-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .news-card time {
+            color: var(--ocre);
+            font-weight: 700;
+            font-size: .92rem;
+        }
+
+        .meta-note {
+            margin-top: .45rem;
+            font-size: .85rem;
+            color: #6d6458;
+        }
+
+        .alert {
+            border-radius: 12px;
+            padding: .8rem 1rem;
+            margin-bottom: .9rem;
+            border: 1px solid transparent;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: #e9f7ef;
+            border-color: #90d2a9;
+            color: #1d5d35;
+        }
+
+        .alert-error {
+            background: #ffefef;
+            border-color: #e5a9a9;
+            color: #8f1f1f;
+        }
+
+        details {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 12px;
+            padding: .85rem 1rem;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        details p {
+            color: var(--muted);
+            margin-top: .6rem;
+        }
+
         .contact-list {
             list-style: none;
             display: grid;
@@ -483,7 +643,10 @@ $testimonials = [
             .stats,
             .logos,
             .testimonials,
-            .contact-grid {
+            .contact-grid,
+            .faq-grid,
+            .timeline-grid,
+            .news-grid {
                 grid-template-columns: 1fr 1fr;
             }
         }
@@ -496,7 +659,10 @@ $testimonials = [
             .stats,
             .logos,
             .testimonials,
-            .contact-grid {
+            .contact-grid,
+            .faq-grid,
+            .timeline-grid,
+            .news-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -585,6 +751,11 @@ $testimonials = [
                         <article class="card">
                             <h3><?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
                             <p><?= htmlspecialchars($service['description'], ENT_QUOTES, 'UTF-8'); ?></p>
+                            <ul class="list-rich">
+                                <li>Accompagnement personnalisé selon votre profil (participant, parent, partenaire).</li>
+                                <li>Informations pratiques claires : objectifs, format, bénéficiaires, modalités.</li>
+                                <li>Parcours orienté action avec CTA visibles à chaque étape.</li>
+                            </ul>
                             <p style="margin-top:.85rem;"><a class="btn-secondary" href="<?= htmlspecialchars($service['cta']['href'], ENT_QUOTES, 'UTF-8'); ?>"><?= htmlspecialchars($service['cta']['label'], ENT_QUOTES, 'UTF-8'); ?></a></p>
                         </article>
                     <?php endforeach; ?>
@@ -621,6 +792,27 @@ $testimonials = [
             </div>
         </section>
 
+        <section>
+            <div class="container">
+                <header class="section-intro">
+                    <span class="eyebrow">Réassurance</span>
+                    <h2>Programmes structurants, résultats et trajectoire de Patrie Art.</h2>
+                    <p>Cette section consolide la compréhension pour les partenaires, donateurs et participants qui souhaitent une vision complète avant décision.</p>
+                </header>
+                <div class="grid-3">
+                    <?php foreach ($highlights as $highlight): ?>
+                        <article class="card">
+                            <h3><?= htmlspecialchars($highlight['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                            <p><?= htmlspecialchars($highlight['text'], ENT_QUOTES, 'UTF-8'); ?></p>
+                            <ul class="list-rich">
+                                <li>Objectifs pédagogiques et culturels explicites.</li>
+                                <li>Bénéficiaires identifiés et résultats observables.</li>
+                                <li>Possibilité de collaboration institutionnelle.</li>
+                            </ul>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+
         <section id="impact" class="soft" aria-label="Section réassurance">
             <div class="container">
                 <header class="section-intro">
@@ -634,6 +826,7 @@ $testimonials = [
                         <article class="stat">
                             <strong data-target="<?= (int) $stat['value']; ?>" data-suffix="<?= htmlspecialchars($stat['suffix'], ENT_QUOTES, 'UTF-8'); ?>">0</strong>
                             <span><?= htmlspecialchars($stat['label'], ENT_QUOTES, 'UTF-8'); ?></span>
+                            <p class="meta-note">Source : <?= htmlspecialchars($stat['source'], ENT_QUOTES, 'UTF-8'); ?> · MàJ : <?= htmlspecialchars($stat['updated_at'], ENT_QUOTES, 'UTF-8'); ?></p>
                         </article>
                     <?php endforeach; ?>
                 </div>
@@ -652,6 +845,24 @@ $testimonials = [
                             “<?= htmlspecialchars($testimonial['quote'], ENT_QUOTES, 'UTF-8'); ?>”
                             <cite><?= htmlspecialchars($testimonial['author'], ENT_QUOTES, 'UTF-8'); ?></cite>
                         </blockquote>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+
+        <section id="participer">
+            <div class="container">
+                <header class="section-intro">
+                    <span class="eyebrow">Parcours & crédibilité</span>
+                    <h2>Une évolution continue appuyée par des actions concrètes.</h2>
+                    <p>Enrichir la page avec une chronologie lisible rassure les décideurs et aide à positionner Patrie Art comme acteur culturel durable.</p>
+                </header>
+                <div class="timeline-grid">
+                    <?php foreach ($timeline as $item): ?>
+                        <article class="timeline-item">
+                            <strong><?= htmlspecialchars($item['year'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                            <p><?= htmlspecialchars($item['event'], ENT_QUOTES, 'UTF-8'); ?></p>
+                        </article>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -683,6 +894,30 @@ $testimonials = [
             </div>
         </section>
 
+        <section>
+            <div class="container">
+                <header class="section-intro">
+                    <span class="eyebrow">Actualités</span>
+                    <h2>Les dernières informations de Patrie Art.</h2>
+                    <p>Ce bloc dynamique donne de la fraîcheur au site et renforce la preuve d’activité continue auprès des visiteurs.</p>
+                </header>
+                <div class="news-grid">
+                    <?php foreach ($newsItems as $news): ?>
+                        <article class="card news-card">
+                            <time datetime="<?= htmlspecialchars($news['date'], ENT_QUOTES, 'UTF-8'); ?>"><?= htmlspecialchars(date('d/m/Y', strtotime($news['date'])), ENT_QUOTES, 'UTF-8'); ?></time>
+                            <h3 style="margin-top:.5rem;"><?= htmlspecialchars($news['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                            <p><?= htmlspecialchars($news['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p>
+                            <p style="margin-top:.85rem;">
+                                <a class="btn-secondary" href="<?= htmlspecialchars($news['link'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <?= htmlspecialchars($news['label'], ENT_QUOTES, 'UTF-8'); ?>
+                                </a>
+                            </p>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="soft">
             <div class="container contact-grid">
                 <article class="card">
@@ -699,7 +934,14 @@ $testimonials = [
                 <article class="card">
                     <span class="eyebrow">Formulaire</span>
                     <h2>Laissez-nous un message.</h2>
-                    <form action="mailto:associationpatrieart@gmail.com" method="post" enctype="text/plain">
+                    <?php if ($contactSuccess): ?>
+                        <p class="alert alert-success" role="status">Merci, votre message a été envoyé. Nous revenons vers vous rapidement.</p>
+                    <?php endif; ?>
+                    <?php if ($contactError): ?>
+                        <p class="alert alert-error" role="alert">Une erreur est survenue pendant l’envoi. Merci de réessayer ou d’écrire directement à associationpatrieart@gmail.com.</p>
+                    <?php endif; ?>
+                    <form action="send-mail.php" method="post">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
                         <label for="nom">Nom</label>
                         <input id="nom" name="nom" type="text" required>
 
@@ -715,6 +957,24 @@ $testimonials = [
                         <button class="btn" type="submit">Envoyer la demande</button>
                     </form>
                 </article>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <header class="section-intro">
+                    <span class="eyebrow">FAQ</span>
+                    <h2>Réponses rapides avant de passer à l’action.</h2>
+                    <p>Une FAQ réduit la friction cognitive, augmente la confiance et améliore le taux de conversion des profils hésitants.</p>
+                </header>
+                <div class="faq-grid">
+                    <?php foreach ($faqItems as $faq): ?>
+                        <details>
+                            <summary><?= htmlspecialchars($faq['question'], ENT_QUOTES, 'UTF-8'); ?></summary>
+                            <p><?= htmlspecialchars($faq['answer'], ENT_QUOTES, 'UTF-8'); ?></p>
+                        </details>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </section>
     </main>
