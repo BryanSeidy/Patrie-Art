@@ -11,6 +11,7 @@ $navigation = [
     ['href' => '#projets', 'label' => 'Projets phares'],
     ['href' => '#impact', 'label' => 'Impact'],
     ['href' => '#participer', 'label' => 'Participer'],
+    ['href' => '#actualites', 'label' => 'Actualités'],
     ['href' => '#contact', 'label' => 'Contact'],
 ];
 
@@ -124,6 +125,20 @@ $newsItems = [
         'link' => '#impact',
         'label' => 'Consulter les chiffres',
     ],
+];
+
+
+
+$featuredStory = [
+    'title' => 'Bâtir le commun : une cartographie vivante de la création contemporaine africaine',
+    'summary' => 'Entre exploration urbaine, création transnationale et engagement artistique, Patrie Art affirme une vision ambitieuse de la culture comme espace de dialogue, de mémoire et d’innovation.',
+    'paragraph' => 'Dans une démarche sensible et résolument contemporaine, Patrie Art déploie une vision artistique où les territoires du quotidien deviennent des espaces d’expérimentation. L’Archipel des quartiers incarne cette exploration vivante : une cartographie poétique où les voix, les récits et les pratiques circulent librement. Avec le projet Bâtir le commun : Dansons l’opacité, la structure réunit des artistes de plusieurs pays africains dans une dynamique collaborative entre l’Afrique et l’Europe, interrogeant les conditions du vivre-ensemble tout en valorisant la pluralité des expressions culturelles.',
+];
+
+$founderQuote = [
+    'name' => 'Ludovic Ngahenou',
+    'quote' => 'Chaque action est une transmission : transmettre un geste, une mémoire, une parole, une vision.',
+    'image' => 'images/Ludovic Ngahenou.jpeg',
 ];
 
 $contactSuccess = isset($_GET['contact']) && $_GET['contact'] === 'success';
@@ -323,6 +338,8 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             min-height: 90vh;
             display: grid;
             align-items: center;
+            background-attachment: fixed;
+            will-change: background-position;
         }
 
         .hero h1,
@@ -376,6 +393,13 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             border: 1px solid var(--line);
             padding: 1.2rem;
             box-shadow: var(--shadow);
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .card:hover,
+        .action-panel:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(13, 13, 13, .16);
         }
 
         .card h3 {
@@ -552,6 +576,72 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             font-size: .92rem;
         }
 
+        .founder-quote {
+            margin-top: 1.2rem;
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1rem;
+            align-items: center;
+            background: linear-gradient(125deg, #111, #222);
+            color: #f7f2e9;
+            border-radius: var(--radius);
+            padding: 1rem;
+        }
+
+        .founder-quote img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(212, 175, 55, .5);
+        }
+
+        .founder-quote blockquote {
+            background: transparent;
+            border-color: rgba(212, 175, 55, .4);
+            color: #f5ece0;
+            margin: 0;
+        }
+
+        .news-immersive {
+            background: radial-gradient(circle at top right, rgba(196, 122, 44, .15), transparent 60%), #fff;
+        }
+
+        .featured-story {
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--ocre);
+        }
+
+        .featured-story .summary {
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            font-size: .8rem;
+            color: var(--ocre);
+            font-weight: 700;
+        }
+
+        .line-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .9s ease, transform .9s ease;
+        }
+
+        .line-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .meta-note {
             margin-top: .45rem;
             font-size: .85rem;
@@ -666,6 +756,11 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
                 grid-template-columns: 1fr;
             }
 
+            .founder-quote {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
             section {
                 padding: 4rem 0;
             }
@@ -693,15 +788,16 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
     </header>
 
     <main id="accueil">
-        <section class="hero" aria-label="Section de présentation">
+        <section class="hero" aria-label="Section de présentation" data-parallax>
             <div class="container hero-grid">
                 <article>
                     <span class="eyebrow">Depuis 2011 · Douala, Cameroun</span>
-                    <h1>Faire vivre l’âme culturelle du Cameroun à travers la danse.</h1>
-                    <p>Patrie Art forme, inspire et connecte les jeunes et les communautés à leur identité culturelle à travers des festivals, des ateliers et des projets sociaux à Douala et au Cameroun.</p>
+                    <h1 class="line-reveal">Là où la culture devient expérience vivante.</h1>
+                    <p class="line-reveal" style="max-width:62ch;">Patrie Art imagine, crée et transmet des formes artistiques qui révèlent la mémoire, questionnent le présent et façonnent les imaginaires de demain.</p>
+                    <p class="line-reveal" style="margin-top:1rem;max-width:65ch;">Au cœur des villes et des quartiers, l’art devient un espace de rencontre entre cultures, générations et territoires. Ici, il ne se contemple pas uniquement : il se vit et se construit collectivement.</p>
                     <div class="hero-ctas">
-                        <a class="btn" href="#actions">Découvrir nos actions</a>
-                        <a class="btn-secondary" href="#participer">Participer ou soutenir</a>
+                        <a class="btn" href="#a-propos">Entrer dans l’univers</a>
+                        <a class="btn-secondary" href="#projets">Explorer les projets</a>
                     </div>
                 </article>
                 <aside class="hero-card" aria-label="Résumé de conversion">
@@ -717,38 +813,48 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
         <section id="a-propos">
             <div class="container">
-                <header class="section-intro">
+                <header class="section-intro reveal">
                     <span class="eyebrow">À propos</span>
-                    <h2>Une association culturelle camerounaise qui transforme la culture en levier éducatif.</h2>
-                    <p>Patrie Art valorise le patrimoine artistique et linguistique camerounais, tout en construisant des ponts entre écoles, communautés, institutions et partenaires de coopération culturelle.</p>
+                    <h2>Une vision née du territoire, tournée vers le monde.</h2>
+                    <p>Fondée sur la conviction que la culture est un socle et un levier de transformation, Patrie Art reconnecte les individus à leur héritage tout en ouvrant de nouveaux espaces d’expression artistique à l’échelle locale et internationale.</p>
                 </header>
                 <div class="grid-3">
-                    <article class="card">
+                    <article class="card reveal">
                         <h3>Mission</h3>
                         <p>Préserver et transmettre l’identité culturelle camerounaise via la danse, l’éducation et des expériences immersives.</p>
                     </article>
-                    <article class="card">
+                    <article class="card reveal">
                         <h3>Vision</h3>
                         <p>Former une jeunesse fière de ses racines et ouverte au monde grâce à des projets culturels structurés et durables.</p>
                     </article>
-                    <article class="card">
-                        <h3>Valeurs</h3>
-                        <p>Intégrité, professionnalisme, inclusion, transmission intergénérationnelle et impact social concret.</p>
+                    <article class="card reveal">
+                        <h3>Transmission</h3>
+                        <p>Chaque action est pensée comme une transmission : un geste, une mémoire, une parole, une vision partagée.</p>
                     </article>
                 </div>
+                <article class="founder-quote reveal" aria-label="Citation du fondateur">
+                    <img src="<?= htmlspecialchars($founderQuote['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="Portrait de <?= htmlspecialchars($founderQuote['name'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <div>
+                        <p class="eyebrow" style="margin-bottom:.3rem;">Vision fondatrice</p>
+                        <blockquote class="reveal">
+                            “<?= htmlspecialchars($founderQuote['quote'], ENT_QUOTES, 'UTF-8'); ?>”
+                            <cite><?= htmlspecialchars($founderQuote['name'], ENT_QUOTES, 'UTF-8'); ?></cite>
+                        </blockquote>
+                    </div>
+                </article>
             </div>
         </section>
 
         <section id="actions" class="soft">
             <div class="container">
-                <header class="section-intro">
+                <header class="section-intro reveal">
                     <span class="eyebrow">Nos actions</span>
-                    <h2>Des parcours simples pour participants, parents et partenaires.</h2>
-                    <p>Nos services sont pensés pour convertir rapidement l’intention en action : découvrir, participer, soutenir.</p>
+                    <h2>Créer. Transmettre. Transformer.</h2>
+                    <p>Chez Patrie Art, chaque initiative répond à une intuition ou une urgence culturelle : faire circuler les idées, les pratiques et les émotions.</p>
                 </header>
                 <div class="grid-3">
                     <?php foreach ($services as $service): ?>
-                        <article class="card">
+                        <article class="card reveal">
                             <h3><?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
                             <p><?= htmlspecialchars($service['description'], ENT_QUOTES, 'UTF-8'); ?></p>
                             <ul class="list-rich">
@@ -765,19 +871,19 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
         <section id="projets">
             <div class="container">
-                <header class="section-intro">
+                <header class="section-intro reveal">
                     <span class="eyebrow">Projets phares</span>
-                    <h2>Des initiatives qui conjuguent patrimoine, jeunesse et cohésion sociale.</h2>
+                    <h2>Des expériences artistiques qui traversent les frontières.</h2>
                 </header>
                 <div class="action-grid">
-                    <article class="action-panel">
+                    <article class="action-panel reveal">
                         <img src="images/NDP9.jpg" alt="Scène de la Nuit du Patrimoine à Douala">
                         <div class="content">
                             <h3>La Nuit du Patrimoine</h3>
                             <p>Un format culturel immersif qui réunit spectacles, conférences et dialogue citoyen pour reconnecter le public à son identité culturelle.</p>
                         </div>
                     </article>
-                    <article class="action-panel">
+                    <article class="action-panel reveal">
                         <img src="images/Ateliers.jpg" alt="Atelier culturel en milieu scolaire">
                         <div class="content">
                             <h3>Promotion culturelle en milieu scolaire</h3>
@@ -794,14 +900,14 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
         <section>
             <div class="container">
-                <header class="section-intro">
+                <header class="section-intro reveal">
                     <span class="eyebrow">Réassurance</span>
                     <h2>Programmes structurants, résultats et trajectoire de Patrie Art.</h2>
                     <p>Cette section consolide la compréhension pour les partenaires, donateurs et participants qui souhaitent une vision complète avant décision.</p>
                 </header>
                 <div class="grid-3">
                     <?php foreach ($highlights as $highlight): ?>
-                        <article class="card">
+                        <article class="card reveal">
                             <h3><?= htmlspecialchars($highlight['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
                             <p><?= htmlspecialchars($highlight['text'], ENT_QUOTES, 'UTF-8'); ?></p>
                             <ul class="list-rich">
@@ -812,10 +918,12 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
                         </article>
                     <?php endforeach; ?>
                 </div>
+            </div>
+        </section>
 
         <section id="impact" class="soft" aria-label="Section réassurance">
             <div class="container">
-                <header class="section-intro">
+                <header class="section-intro reveal">
                     <span class="eyebrow">Réassurance</span>
                     <h2>Des preuves sociales fortes pour rassurer partenaires, parents et participants.</h2>
                     <p>Logos, chiffres clés et témoignages permettent de valider rapidement la crédibilité de Patrie Art et de passer à l’action.</p>
@@ -841,7 +949,7 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
                 <div class="testimonials" style="margin-top:1rem;">
                     <?php foreach ($testimonials as $testimonial): ?>
-                        <blockquote>
+                        <blockquote class="reveal">
                             “<?= htmlspecialchars($testimonial['quote'], ENT_QUOTES, 'UTF-8'); ?>”
                             <cite><?= htmlspecialchars($testimonial['author'], ENT_QUOTES, 'UTF-8'); ?></cite>
                         </blockquote>
@@ -850,16 +958,16 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             </div>
         </section>
 
-        <section id="participer">
+        <section id="histoire">
             <div class="container">
-                <header class="section-intro">
-                    <span class="eyebrow">Parcours & crédibilité</span>
-                    <h2>Une évolution continue appuyée par des actions concrètes.</h2>
+                <header class="section-intro reveal">
+                    <span class="eyebrow">Notre histoire</span>
+                    <h2>Une timeline vivante : 2011 → aujourd’hui.</h2>
                     <p>Enrichir la page avec une chronologie lisible rassure les décideurs et aide à positionner Patrie Art comme acteur culturel durable.</p>
                 </header>
                 <div class="timeline-grid">
                     <?php foreach ($timeline as $item): ?>
-                        <article class="timeline-item">
+                        <article class="timeline-item reveal">
                             <strong><?= htmlspecialchars($item['year'], ENT_QUOTES, 'UTF-8'); ?></strong>
                             <p><?= htmlspecialchars($item['event'], ENT_QUOTES, 'UTF-8'); ?></p>
                         </article>
@@ -870,22 +978,23 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
         <section id="participer">
             <div class="container">
-                <header class="section-intro">
+                <header class="section-intro reveal">
                     <span class="eyebrow">Participer</span>
-                    <h2>Choisissez votre façon de contribuer à l’impact Patrie Art.</h2>
+                    <h2>Et si vous faisiez partie de l’histoire ?</h2>
+                    <p>Que vous soyez artiste, partenaire, bénévole ou passionné, chaque présence contribue à faire vivre des projets porteurs de sens.</p>
                 </header>
                 <div class="grid-3">
-                    <article class="card">
+                    <article class="card reveal">
                         <h3>Je participe</h3>
                         <p>Inscription à un atelier, un événement ou une formation culturelle.</p>
                         <p style="margin-top:.9rem;"><a class="btn" href="#contact">M’inscrire</a></p>
                     </article>
-                    <article class="card">
+                    <article class="card reveal">
                         <h3>Je soutiens</h3>
                         <p>Don financier ou matériel pour les programmes éducatifs et sociaux.</p>
                         <p style="margin-top:.9rem;"><a class="btn" href="mailto:associationpatrieart@gmail.com?subject=Je%20souhaite%20faire%20un%20don">Faire un don</a></p>
                     </article>
-                    <article class="card">
+                    <article class="card reveal">
                         <h3>Je deviens partenaire</h3>
                         <p>Collaboration institutionnelle, sponsoring, co-construction de projet.</p>
                         <p style="margin-top:.9rem;"><a class="btn" href="mailto:associationpatrieart@gmail.com?subject=Partenariat%20Patrie%20Art">Devenir partenaire</a></p>
@@ -894,16 +1003,22 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             </div>
         </section>
 
-        <section>
+        <section id="actualites" class="news-immersive">
             <div class="container">
-                <header class="section-intro">
+                <header class="section-intro reveal">
                     <span class="eyebrow">Actualités</span>
-                    <h2>Les dernières informations de Patrie Art.</h2>
-                    <p>Ce bloc dynamique donne de la fraîcheur au site et renforce la preuve d’activité continue auprès des visiteurs.</p>
+                    <h2>Au rythme des territoires et des imaginaires.</h2>
+                    <p>Parce que la création est vivante, elle évolue et se réinvente constamment. Retrouvez ici les dernières explorations de Patrie Art.</p>
                 </header>
+                <article class="featured-story card reveal">
+                    <p class="summary">Résumé</p>
+                    <h3><?= htmlspecialchars($featuredStory['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <p><strong><?= htmlspecialchars($featuredStory['summary'], ENT_QUOTES, 'UTF-8'); ?></strong></p>
+                    <p><?= htmlspecialchars($featuredStory['paragraph'], ENT_QUOTES, 'UTF-8'); ?></p>
+                </article>
                 <div class="news-grid">
                     <?php foreach ($newsItems as $news): ?>
-                        <article class="card news-card">
+                        <article class="card news-card reveal">
                             <time datetime="<?= htmlspecialchars($news['date'], ENT_QUOTES, 'UTF-8'); ?>"><?= htmlspecialchars(date('d/m/Y', strtotime($news['date'])), ENT_QUOTES, 'UTF-8'); ?></time>
                             <h3 style="margin-top:.5rem;"><?= htmlspecialchars($news['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
                             <p><?= htmlspecialchars($news['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p>
@@ -920,7 +1035,7 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
         <section id="contact" class="soft">
             <div class="container contact-grid">
-                <article class="card">
+                <article class="card reveal">
                     <span class="eyebrow">Contact direct</span>
                     <h2>Discutons de votre besoin.</h2>
                     <p>Notre équipe répond aux demandes liées aux inscriptions, interventions scolaires, partenariats et soutien financier.</p>
@@ -931,7 +1046,7 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
                     </ul>
                 </article>
 
-                <article class="card">
+                <article class="card reveal">
                     <span class="eyebrow">Formulaire</span>
                     <h2>Laissez-nous un message.</h2>
                     <?php if ($contactSuccess): ?>
@@ -962,7 +1077,7 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
         <section>
             <div class="container">
-                <header class="section-intro">
+                <header class="section-intro reveal">
                     <span class="eyebrow">FAQ</span>
                     <h2>Réponses rapides avant de passer à l’action.</h2>
                     <p>Une FAQ réduit la friction cognitive, augmente la confiance et améliore le taux de conversion des profils hésitants.</p>
@@ -986,6 +1101,8 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const counters = document.querySelectorAll('[data-target]');
+            const revealElements = document.querySelectorAll('.reveal, .line-reveal');
+            const parallaxSections = document.querySelectorAll('[data-parallax]');
 
             const animateCounter = (element) => {
                 const target = Number(element.dataset.target || 0);
@@ -1015,6 +1132,32 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             });
 
             counters.forEach((counter) => observer.observe(counter));
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.18
+            });
+
+            revealElements.forEach((element) => revealObserver.observe(element));
+
+            const updateParallax = () => {
+                parallaxSections.forEach((section) => {
+                    const rect = section.getBoundingClientRect();
+                    const offset = rect.top * -0.12;
+                    section.style.backgroundPosition = `center calc(50% + ${offset}px)`;
+                });
+            };
+
+            window.addEventListener('scroll', updateParallax, {
+                passive: true
+            });
+            updateParallax();
         });
     </script>
 </body>
