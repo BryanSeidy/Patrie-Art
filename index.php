@@ -141,6 +141,19 @@ $founderQuote = [
     'image' => 'images/Ludovic Ngahenou.jpeg',
 ];
 
+$aboutGallery = [
+    ['src' => 'images/Patrimoine.jpg', 'alt' => 'Patrimoine culturel et costumes traditionnels', 'class' => 'tall'],
+    ['src' => 'images/Spectacle.jpg', 'alt' => 'Performance artistique sur scène', 'class' => 'wide'],
+    ['src' => 'images/Echange.jpg', 'alt' => 'Temps d’échange intergénérationnel', 'class' => 'square'],
+];
+
+$projectGallery = [
+    ['src' => 'images/Nuit_du_patrimoine_8.webp', 'alt' => 'Public et artistes pendant la Nuit du Patrimoine'],
+    ['src' => 'images/Bâtir le Commun.jpg', 'alt' => 'Visuel du projet Bâtir le Commun'],
+    ['src' => 'images/Ateliers.jpg', 'alt' => 'Ateliers culturels avec les jeunes'],
+    ['src' => 'images/conference.jpg', 'alt' => 'Conférence et dialogue autour de la culture'],
+];
+
 $contactSuccess = isset($_GET['contact']) && $_GET['contact'] === 'success';
 $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 ?>
@@ -342,6 +355,24 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             will-change: background-position;
         }
 
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13, 13, 13, .5), transparent 38%);
+            pointer-events: none;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
         .hero h1,
         .hero p,
         .hero h2 {
@@ -379,6 +410,12 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
         .section-intro {
             max-width: 760px;
             margin-bottom: 1.8rem;
+        }
+
+        .editorial-lead {
+            max-width: 68ch;
+            font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+            color: #ece2d4;
         }
 
         .grid-3 {
@@ -439,6 +476,55 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
         .action-panel .content {
             padding: 1rem 1.15rem 1.2rem;
+        }
+
+        .media-mosaic {
+            display: grid;
+            gap: .8rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 1rem;
+        }
+
+        .media-mosaic figure {
+            margin: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            min-height: 140px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            box-shadow: var(--shadow);
+        }
+
+        .media-mosaic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.01);
+            transition: transform .7s ease, filter .7s ease;
+            filter: saturate(.98);
+        }
+
+        .media-mosaic figure:hover img {
+            transform: scale(1.08);
+            filter: saturate(1.15);
+        }
+
+        .media-mosaic .tall {
+            grid-row: span 2;
+            min-height: 290px;
+        }
+
+        .media-mosaic .wide {
+            min-height: 220px;
+        }
+
+        .media-mosaic figcaption {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: .55rem .7rem;
+            color: #fff;
+            font-size: .82rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, .75), transparent);
         }
 
         .stats,
@@ -612,6 +698,33 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             border-left: 4px solid var(--ocre);
         }
 
+        .project-media-rail {
+            margin-top: 1.2rem;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .8rem;
+        }
+
+        .project-media-rail figure {
+            margin: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 180px;
+            position: relative;
+        }
+
+        .project-media-rail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .55s ease, opacity .55s ease;
+        }
+
+        .project-media-rail figure:hover img {
+            transform: scale(1.06);
+            opacity: .9;
+        }
+
         .featured-story .summary {
             text-transform: uppercase;
             letter-spacing: .1em;
@@ -739,6 +852,10 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             .news-grid {
                 grid-template-columns: 1fr 1fr;
             }
+
+            .project-media-rail {
+                grid-template-columns: 1fr 1fr;
+            }
         }
 
         @media (max-width: 740px) {
@@ -759,6 +876,19 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             .founder-quote {
                 grid-template-columns: 1fr;
                 text-align: center;
+            }
+
+            .media-mosaic {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .media-mosaic .tall {
+                grid-row: auto;
+                min-height: 220px;
+            }
+
+            .project-media-rail {
+                grid-template-columns: 1fr;
             }
 
             section {
@@ -794,7 +924,7 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
                     <span class="eyebrow">Depuis 2011 · Douala, Cameroun</span>
                     <h1 class="line-reveal">Là où la culture devient expérience vivante.</h1>
                     <p class="line-reveal" style="max-width:62ch;">Patrie Art imagine, crée et transmet des formes artistiques qui révèlent la mémoire, questionnent le présent et façonnent les imaginaires de demain.</p>
-                    <p class="line-reveal" style="margin-top:1rem;max-width:65ch;">Au cœur des villes et des quartiers, l’art devient un espace de rencontre entre cultures, générations et territoires. Ici, il ne se contemple pas uniquement : il se vit et se construit collectivement.</p>
+                    <p class="line-reveal editorial-lead" style="margin-top:1rem;">Au cœur des villes et des quartiers, l’art devient un espace de rencontre entre cultures, générations et territoires. Ici, il ne se contemple pas uniquement : il se vit et se construit collectivement.</p>
                     <div class="hero-ctas">
                         <a class="btn" href="#a-propos">Entrer dans l’univers</a>
                         <a class="btn-secondary" href="#projets">Explorer les projets</a>
@@ -803,6 +933,17 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
                 <aside class="hero-card" aria-label="Résumé de conversion">
                     <h2>Pourquoi agir maintenant ?</h2>
                     <p>Chaque contribution finance des ateliers culturels, la transmission des langues locales et des programmes éducatifs qui renforcent l’estime de soi des jeunes.</p>
+                    <!-- Image placement: secondary gallery cards that support the hero narrative without overwhelming the main title. -->
+                    <div class="media-mosaic" style="margin-top:.9rem;">
+                        <figure class="reveal">
+                            <img src="images/IMG_20250219_191622.jpg" srcset="images/IMG_20250219_191622.jpg 900w" sizes="(max-width: 740px) 48vw, 260px" loading="lazy" decoding="async" alt="Danseuses en performance Patrie Art">
+                            <figcaption>Scènes vivantes</figcaption>
+                        </figure>
+                        <figure class="reveal">
+                            <img src="images/Flora Coula Houang.jpg" srcset="images/Flora Coula Houang.jpg 900w" sizes="(max-width: 740px) 48vw, 260px" loading="lazy" decoding="async" alt="Portrait artistique d’une intervenante culturelle">
+                            <figcaption>Voix contemporaines</figcaption>
+                        </figure>
+                    </div>
                     <div class="hero-ctas" style="margin-top:.9rem;">
                         <a class="btn" href="#contact">Parler à l’équipe</a>
                         <a class="btn-secondary" href="#impact">Voir les preuves d’impact</a>
@@ -842,6 +983,15 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
                         </blockquote>
                     </div>
                 </article>
+                <!-- Image placement: editorial mosaic to anchor the “À propos” narrative with textured visual storytelling. -->
+                <div class="media-mosaic">
+                    <?php foreach ($aboutGallery as $media): ?>
+                        <figure class="reveal <?= htmlspecialchars($media['class'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <img src="<?= htmlspecialchars($media['src'], ENT_QUOTES, 'UTF-8'); ?>" srcset="<?= htmlspecialchars($media['src'], ENT_QUOTES, 'UTF-8'); ?> 900w" sizes="(max-width: 740px) 48vw, (max-width: 980px) 34vw, 320px" loading="lazy" decoding="async" alt="<?= htmlspecialchars($media['alt'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <figcaption><?= htmlspecialchars($media['alt'], ENT_QUOTES, 'UTF-8'); ?></figcaption>
+                        </figure>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </section>
 
@@ -894,6 +1044,14 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
                 <div class="cta-band" aria-label="Appel à l’action projets">
                     <p><strong>Objectif conversion :</strong> en moins de 3 clics, un visiteur peut découvrir un projet, manifester son intérêt et entrer en contact avec l’équipe.</p>
                     <a class="btn" href="#contact">Je veux collaborer</a>
+                </div>
+                <!-- Image placement: project rail as a curated gallery strip to guide scroll depth and project discovery. -->
+                <div class="project-media-rail">
+                    <?php foreach ($projectGallery as $projectMedia): ?>
+                        <figure class="reveal">
+                            <img src="<?= htmlspecialchars($projectMedia['src'], ENT_QUOTES, 'UTF-8'); ?>" srcset="<?= htmlspecialchars($projectMedia['src'], ENT_QUOTES, 'UTF-8'); ?> 1200w" sizes="(max-width: 740px) 92vw, (max-width: 980px) 48vw, 23vw" loading="lazy" decoding="async" alt="<?= htmlspecialchars($projectMedia['alt'], ENT_QUOTES, 'UTF-8'); ?>">
+                        </figure>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </section>
@@ -1103,6 +1261,7 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
             const counters = document.querySelectorAll('[data-target]');
             const revealElements = document.querySelectorAll('.reveal, .line-reveal');
             const parallaxSections = document.querySelectorAll('[data-parallax]');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             const animateCounter = (element) => {
                 const target = Number(element.dataset.target || 0);
@@ -1133,20 +1292,27 @@ $contactError = isset($_GET['contact']) && $_GET['contact'] === 'error';
 
             counters.forEach((counter) => observer.observe(counter));
 
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        revealObserver.unobserve(entry.target);
-                    }
+            // Animation trigger: each block reveals when entering viewport to maintain fluid progressive storytelling.
+            if (reduceMotion) {
+                revealElements.forEach((element) => element.classList.add('visible'));
+            } else {
+                const revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.18
                 });
-            }, {
-                threshold: 0.18
-            });
 
-            revealElements.forEach((element) => revealObserver.observe(element));
+                revealElements.forEach((element) => revealObserver.observe(element));
+            }
 
+            // Parallax handling: lightweight background offset, skipped on reduced-motion devices.
             const updateParallax = () => {
+                if (reduceMotion) return;
                 parallaxSections.forEach((section) => {
                     const rect = section.getBoundingClientRect();
                     const offset = rect.top * -0.12;
