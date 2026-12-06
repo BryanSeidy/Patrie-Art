@@ -40,3 +40,11 @@ Ludovic Ngahenou (Président) · Efoulou Petu Martial Heinrich (Directeur de pro
 
 ## 7. À obtenir de l'association
 Statuts et récépissé · date de création validée · contacts officiels · liens réseaux sociaux officiels · rapport NDP 8 et éditions précédentes · autorisations photo/vidéo · témoignages nominatifs signés · logos partenaires en haute définition avec accord d'usage.
+
+## 8. Complément : Rapport NDP — Acte 9 (source A, mai 2025)
+Faits documentés : 5 au 10 mai 2025 · 7 sites (Université de Douala, Espace Patrie Art, Institut français de Douala, Laboratoire OTHNI à Yaoundé, Espace Bolongi à Bali, Chefferie de Bonateki, École publique de Deido) · thème : les chefferies traditionnelles · 10 activités environ · plus de 40 artistes et groupes · une quinzaine de bénévoles · 20 danseurs sélectionnés en masterclass (chorégraphe Stan Aynie) · concert de plus de 220 spectateurs à l'Espace Bolongi · atelier de percussions pour 20 enfants de 6 à 14 ans.
+Partenaires cités : Institut français du Cameroun, Mairie de Douala, Chefferie supérieure du canton de Deido, Brasseries du Cameroun, SGMC, Port autonome de Douala.
+**Incohérences internes à signaler :** fréquentation « plus de 2 000 participants » (texte) et « +4 000 participants » (résultats) ; mention « acte 8 » dans un paragraphe consacré à l'acte 9 ; titre du fichier « NDP 8 » pour l'acte 9. Le site public parle des « Actes 5 à 9 », le dossier de « 9 éditions ». Aucune de ces valeurs ne doit être affichée avant arbitrage.
+
+## 9. Décisions confirmées
+Date de création : **2011** (décision du porteur, 6 déc. 2026). Contact officiel : `contact@patrieart.com` (téléphones encore à confirmer). Statut au 6 déc. 2026 : le site public correspond au `main` du dépôt (comparaison de contenu faite).
