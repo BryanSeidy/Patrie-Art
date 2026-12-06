@@ -1,4 +1,6 @@
-# DIRECTION ARTISTIQUE (v1, à valider)
+# DIRECTION ARTISTIQUE (v1.1)
+
+**Statut au 6 déc. 2026 :** palette **validée** par le porteur ; typographie **déléguée** et arrêtée ci-dessous.
 
 Décision : partir de la **charte graphique officielle** (genesart) : marron et vert. Le logo (empreinte × Afrique) est utilisé sans déformation, avec zone de protection ≥ 1 cm / ¼ de sa hauteur, sans recoloration hors charte, sans transparence sur photo.
 
@@ -16,11 +18,14 @@ Un site éditorial chaleureux, grand format photo, où le marron profond sert d'
 | Accent terre (sur fond marron) | `#C98A4B` | proposé, dérivé des marrons | 4,6:1 sur `#432918` |
 | Texte secondaire | `#6B6256` | proposé | 5,6:1 sur ivoire |
 | Alerte / erreur | `#A32020` | sémantique | À contrôler |
-L'ocre `#C47A2C` et l'or `#D4AF37` du site actuel ne sont **pas repris** (absents de la charte). Les valeurs « proposé » restent à valider.
+L'ocre `#C47A2C` et l'or `#D4AF37` du site actuel ne sont **pas repris** (absents de la charte). Les valeurs « proposé » sont **validées** (6 déc. 2026).
 
 ## Typographie
-- **Titres** : serif éditoriale à fort caractère (candidate : *Fraunces* ou *Playfair Display*, déjà utilisée) auto-hébergée en WOFF2.
-- **Texte et interface** : *Inter* ou équivalent, auto-hébergée.
+**Décision :**
+- **Titres : Fraunces** (serif variable à axe optique, licence OFL, 5.3.0) : chaleureuse, d'allure éditoriale et patrimoniale, sans le côté « template » de Playfair Display (présente sur le site actuel). Fichiers WOFF2 dans `assets/fonts/` (latin ≈ 67 Ko + italique 82 Ko, latin-ext chargé à la demande).
+- **Texte et interface : Figtree** (sans-serif variable, OFL, 5.3.0) : ouverte, très lisible sur petits écrans, accents français complets, ≈ 20 Ko en latin.
+- Auto-hébergées (aucun appel à Google Fonts), `font-display: swap`, précharge de la police du corps et du titre principal uniquement.
+- Poids utilisés : Fraunces 500–700, Figtree 400–700.
 - La police script de la charte (William Nanoar Modifié) est **réservée au logo** et aux éléments d'identité, pas au texte courant.
 - Échelle (desktop) : 14 / 16 / 18 / 22 / 32 / 48 / 72 px ; titres à interlignage 110–120 %, lettrage serré de −2 à −3 % sur les grands titres.
 
@@ -47,4 +52,4 @@ Transitions discrètes (≤ 250 ms), révélations au scroll limitées, désacti
 Conception d'abord à 360 px ; tests 360 / 390 / 768 / 1024 / 1440 ; zones tactiles ≥ 44 px ; poids cible d'accueil < 1,2 Mo.
 
 ## Points à valider avec l'association
-1. Palette « proposé » (ivoire, sable, terre). 2. Typographies. 3. Utilisation du logo en version quadrichromie sur fonds clairs et monochrome blanc sur fonds marron. 4. Droit d'usage des photos.
+1. Utilisation du logo en version quadrichromie sur fonds clairs et monochrome blanc sur fonds marron. 2. Droit d'usage des photos.

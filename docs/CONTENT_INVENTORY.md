@@ -48,3 +48,21 @@ Partenaires cités : Institut français du Cameroun, Mairie de Douala, Chefferie
 
 ## 9. Décisions confirmées
 Date de création : **2011** (décision du porteur, 6 déc. 2026). Contact officiel : `contact@patrieart.com` (téléphones encore à confirmer). Statut au 6 déc. 2026 : le site public correspond au `main` du dépôt (comparaison de contenu faite).
+
+## 10. Règle d'arbitrage des chiffres (décision du porteur, 6 déc. 2026)
+Quand deux valeurs documentées se contredisent (compteurs, participants…), **retenir la plus grande**, à condition qu'elle provienne d'une source écrite de l'association. Elle est affichée avec sa source et sa date. Application :
+
+| Indicateur | Valeur retenue | Source affichée |
+|---|---|---|
+| Participants NDP acte 9 | « plus de 4 000 » | Rapport NDP, mai 2025 |
+| Jeunes formés | « plus de 3 000 » | Dossier de présentation |
+| Établissements scolaires | 36 | Dossier de présentation |
+| Années d'activité | calcul automatique depuis 2011 (15 ans en 2026) | |
+Garde-fou : un chiffre sans source écrite (site actuel : « 500+ », « 30+ ») ne prend pas le dessus par défaut. À l'inverse, une valeur plus grande ne remplace pas un chiffre plus récent et daté s'il existe. Chaque indicateur est stocké avec `source`, `date`, `statut_verification` dans la table `impact_indicators`.
+
+## 11. Recueil complémentaire reçu le 6 déc. 2026 (source B/D : synthèse web, à recouper)
+- Il est **largement circulaire** : une grande partie reprend le site actuel. Il apporte surtout des pistes de sources externes : page HelloAsso (`helloasso.com/associations/patrie-art`, aucune campagne active), profil LinkedIn « Patrie'Art Cameroun », Douala Today, Rocher de Palmer, Alliance française de Garoua, notice Wikipédia du fondateur, page Findglocal.
+- **Constat technique important :** selon ce recueil, les chiffres du site officiel apparaissent à **zéro** dans le contenu indexé. Cause : les compteurs sont écrits `0` dans le HTML et remplis par JavaScript. Moteurs de recherche, lecteurs d'écran et assistants ne voient donc pas les chiffres. La refonte écrit la vraie valeur dans le HTML.
+- Dénomination officielle (RCCM) et statut juridique en France (présence « depuis 2023 ») **non vérifiés** ; WoMedia 2022 et le projet Cameroun-Allemagne (I LIKE IT GBR) non confirmés par source primaire.
+- Dons : HelloAsso existe déjà. Plutôt que de bâtir un paiement en ligne, **pointer vers HelloAsso** pour la V1 (sécurité, reçus fiscaux, aucun traitement de carte côté site). À valider.
+- Graphies du nom : « Patrie Art », « Patrie'Art », « PATRIE ART » : le site utilise « Patrie Art » ; l'association doit trancher une graphie unique.
