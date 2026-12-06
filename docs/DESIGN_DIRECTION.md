@@ -53,3 +53,6 @@ Conception d'abord à 360 px ; tests 360 / 390 / 768 / 1024 / 1440 ; zones tacti
 
 ## Points à valider avec l'association
 1. Utilisation du logo en version quadrichromie sur fonds clairs et monochrome blanc sur fonds marron. 2. Droit d'usage des photos.
+
+## Dénomination
+Décision du 6 déc. 2026 : les variantes « Patrie Art », « Patrie'Art » et « PATRIE ART » sont toutes valables, avec **priorité à « PATRIE ART »** (logotype, titres institutionnels, pied de page, mentions légales, données structurées). Les autres graphies restent déclarées comme noms alternatifs (SEO).

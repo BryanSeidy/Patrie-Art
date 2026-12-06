@@ -1,0 +1,16 @@
+# Secrets et configuration locale
+/config.php
+/.env
+*.local.php
+# Données générées
+/storage/logs/*
+/storage/cache/*
+/storage/mail/*
+/uploads/*
+!/uploads/.gitkeep
+!/storage/logs/.gitkeep
+# Divers
+.DS_Store
+node_modules/
+*.sfd
+identifiants-*.txt

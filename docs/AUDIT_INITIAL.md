@@ -3,8 +3,7 @@
 Date de l'audit : 5 décembre 2026 · Branche : `feature/refonte-audit-initial` · Base : `main` @ `6f24af2`
 Statut : **Phases 0 et 1 (réception + audit)**. Aucun fichier existant n'a été modifié ni supprimé.
 
-> Limite de l'environnement : PHP n'est pas installable dans cet environnement (`apt` ne trouve pas `php-cli`).
-> **Aucun `php -l` n'a donc été exécuté.** Les constats PHP ci-dessous viennent de la lecture du code, pas d'une exécution.
+> Précision (6 déc. 2026) : lors de l'audit initial, PHP n'était pas encore installé dans l'environnement de travail ; les constats PHP du §3 viennent de la lecture du code. PHP 8.3 et MariaDB 10.11 sont installés depuis : le nouveau socle est lint-é et testé (voir `docs/TEST_REPORT.md`).
 > Le site en ligne (patrieart.com) n'a pas encore été consulté : la comparaison site public / dépôt reste à faire (Phase 2).
 
 ---
