@@ -19,5 +19,21 @@ Environnement : PHP 8.3.6 CLI, MariaDB 10.11, serveur PHP intégré. Pas Hosting
 | Échec SMTP (serveur injoignable) | 502, message « rien n'a été envoyé », saisie conservée, statut `mail_failed` en base |
 | Base indisponible | site utilisable, erreurs journalisées, `/sante` indique `indisponible` |
 
+## Administration (6 déc. 2026)
+| Test | Résultat |
+|---|---|
+| `/admin` sans session | redirigé vers la connexion |
+| Mauvais mot de passe / compte inconnu | même message (401), pas de fuite d'existence du compte |
+| CSRF absent à la connexion | 419 |
+| Première connexion : changement obligatoire, accès bloqué tant qu'il n'est pas fait | OK |
+| Mot de passe < 12 caractères | refusé avec message |
+| Liste et détail des demandes ; XSS dans nom/objet/message | échappé (aucune balise exécutable) |
+| Mise à jour du statut avec CSRF / sans CSRF / statut forgé / responsable inexistant | OK / 419 / ignoré / ignoré |
+| Déconnexion par GET | 405 ; par POST avec CSRF : OK |
+| Rôles : contributeur sur `/admin/demandes` | 403 |
+| Verrouillage après 5 échecs (15 min) | 429, y compris avec le bon mot de passe ; levé après la fenêtre |
+| Journal d'audit | connexions, échecs, changements, mises à jour ; aucun mot de passe enregistré |
+**Défaut trouvé et corrigé pendant les tests :** le verrouillage ne se déclenchait pas à cause d'un décalage de fuseau horaire PHP/MySQL (comparaison désormais faite par la base).
+
 ## Non vérifié
 Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px à ce jour) · SMTP réel Hostinger · `.htaccess` (le routeur de test ne l'exécute pas) · accessibilité automatisée · performances · version PHP de l'hébergement.

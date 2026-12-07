@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Http\AdminController;
 use App\Http\ContactController;
 use App\Http\PageController;
 
@@ -16,6 +17,16 @@ final class Kernel
         $r->add('POST', '/contact', [new ContactController(), 'submit']);
         $r->add('GET', '/contact/merci', [new ContactController(), 'thanks']);
         $r->add('GET', '/sante', [new PageController(), 'health']);
+        $a = new AdminController();
+        $r->add('GET', '/admin', [$a, 'dashboard']);
+        $r->add('GET', '/admin/connexion', [$a, 'loginForm']);
+        $r->add('POST', '/admin/connexion', [$a, 'login']);
+        $r->add('POST', '/admin/deconnexion', [$a, 'logout']);
+        $r->add('GET', '/admin/mot-de-passe', [$a, 'passwordForm']);
+        $r->add('POST', '/admin/mot-de-passe', [$a, 'passwordChange']);
+        $r->add('GET', '/admin/demandes', [$a, 'submissions']);
+        $r->add('GET', '/admin/demandes/{id}', [$a, 'submission']);
+        $r->add('POST', '/admin/demandes/{id}', [$a, 'updateSubmission']);
         return $r;
     }
 

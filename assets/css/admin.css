@@ -1,0 +1,35 @@
+/* PATRIE ART — administration */
+.admin{background:#F6F1E7}
+.admin-bar{background:var(--c-brown-900);color:var(--c-ivory)}
+.admin-bar .brand,.admin-bar a{color:var(--c-ivory)}
+.admin-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);flex-wrap:wrap;min-height:64px;padding-block:var(--s-2)}
+.admin-nav{display:flex;gap:var(--s-3);list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap}
+.admin-nav a{display:inline-flex;min-height:var(--tap);align-items:center;text-decoration:none;font-weight:600}
+.admin-nav a:hover{text-decoration:underline}
+.admin-bar .btn-secondary{border-color:var(--c-ivory);color:var(--c-ivory)}
+.admin-bar .btn-secondary:hover{background:var(--c-ivory);color:var(--c-brown-900)}
+.btn-small{min-height:var(--tap);padding:.4rem 1rem;font-size:var(--fs-0)}
+.inline-form{display:inline;margin:0}
+.admin-main{padding-block:var(--s-5) var(--s-6)}
+.admin h1{font-size:var(--fs-4)}
+.h2-small{font-size:var(--fs-3);margin-top:var(--s-5)}
+.muted{color:var(--text-soft)}.small{font-size:var(--fs-0)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:var(--s-4)}
+.login-card{width:min(100%,26rem);background:var(--c-white);border:1px solid var(--border);border-radius:var(--r-l);padding:var(--s-5);box-shadow:var(--shadow-2)}
+.login-card h1{margin-top:var(--s-2)}
+.narrow-form{max-width:30rem}
+.form-inline{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));align-items:end}
+.filters{display:flex;gap:var(--s-3);align-items:end;flex-wrap:wrap;margin:var(--s-3) 0}
+.filters select{min-height:var(--tap);padding:.4rem .8rem;border:1.5px solid #9C8B76;border-radius:var(--r-s);background:var(--c-white)}
+.table-wrap{overflow-x:auto;background:var(--c-white);border:1px solid var(--border);border-radius:var(--r-m)}
+.table{width:100%;border-collapse:collapse;min-width:42rem}
+.table th,.table td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--border);vertical-align:top}
+.table th{background:var(--c-sand);font-size:var(--fs-0)}
+.badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:var(--fs-0);font-weight:700;background:var(--c-sand);color:var(--c-brown-900)}
+.badge-mail_failed{background:var(--c-error-bg);color:var(--c-error)}
+.badge-answered{background:var(--c-green-050);color:#143C02}
+.badge-in_progress{background:var(--c-warn-bg);color:var(--c-warn)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--s-3);margin:var(--s-4) 0}
+.meta dt{font-size:var(--fs-0);color:var(--text-soft)}.meta dd{margin:0;font-weight:600}
+.message-box{background:var(--c-white);border:1px solid var(--border);border-radius:var(--r-m);padding:var(--s-4);max-width:70ch;overflow-wrap:anywhere}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
