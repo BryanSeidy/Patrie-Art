@@ -55,5 +55,18 @@ check('Échappement HTML', View::e('<script>"x"&') === '&lt;script&gt;&quot;x&qu
 $req = new Request('GET', '/', [], [], ['REMOTE_ADDR' => '203.0.113.5', 'HTTP_X_FORWARDED_FOR' => '1.2.3.4']);
 check('IP : en-tête proxy ignoré par défaut', $req->ip() === '203.0.113.5');
 
+// Sous-dossier (WAMP) : le préfixe est retiré du chemin et ajouté aux liens générés
+$_SERVER['SCRIPT_NAME'] = '/Patrie-Art/index.php';
+$_SERVER['REQUEST_URI'] = '/Patrie-Art/contact?type=ecole';
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$sub = Request::fromGlobals();
+check('Sous-dossier : chemin logique', $sub->path === '/contact');
+check('Sous-dossier : préfixe mémorisé', \App\Core\Url::to('/contact') === '/Patrie-Art/contact');
+check('Sous-dossier : redirection préfixée', Response::redirect('/contact/merci')->headers['Location'] === '/Patrie-Art/contact/merci');
+check('Redirection externe inchangée', Response::redirect('https://exemple.org/x')->headers['Location'] === 'https://exemple.org/x');
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['REQUEST_URI'] = '/contact';
+check('Racine : aucun préfixe', Request::fromGlobals()->path === '/contact' && \App\Core\Url::to('/x') === '/x');
+
 echo $fail === 0 ? "OK : $n vérifications réussies.\n" : "$fail échec(s) sur $n.\n";
 exit($fail === 0 ? 0 : 1);

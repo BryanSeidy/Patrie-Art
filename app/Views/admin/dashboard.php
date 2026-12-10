@@ -8,12 +8,12 @@
   <?php else: ?>
     <ul class="stats">
       <?php foreach ($statuses as $k => $label): if (empty($counts[$k])) continue; ?>
-        <li class="stat"><span class="stat-value"><?= (int) $counts[$k] ?></span><span class="stat-label"><a href="/admin/demandes?statut=<?= $e($k) ?>"><?= $e($label) ?></a></span></li>
+        <li class="stat"><span class="stat-value"><?= (int) $counts[$k] ?></span><span class="stat-label"><a href="<?= $b ?>/admin/demandes?statut=<?= $e($k) ?>"><?= $e($label) ?></a></span></li>
       <?php endforeach; ?>
     </ul>
     <?php if (!empty($counts['mail_failed'])): ?><div class="alert alert-error" role="alert"><strong>À traiter :</strong> <?= (int) $counts['mail_failed'] ?> demande(s) enregistrée(s) dont la notification email a échoué. L’équipe n’a pas été prévenue : ouvrez-les dans « Demandes ».</div><?php endif; ?>
   <?php endif; ?>
-  <p><a class="btn btn-primary" href="/admin/demandes">Voir les demandes</a></p>
+  <p><a class="btn btn-primary" href="<?= $b ?>/admin/demandes">Voir les demandes</a></p>
 <?php else: ?>
   <p>Votre espace de contribution sera disponible avec la gestion des contenus.</p>
 <?php endif; ?>

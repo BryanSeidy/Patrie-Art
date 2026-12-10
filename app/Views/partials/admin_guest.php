@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?= $e($title) ?></title>
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/admin.css">
+<link rel="stylesheet" href="<?= $b ?>/assets/css/tokens.css">
+<link rel="stylesheet" href="<?= $b ?>/assets/css/components.css">
+<link rel="stylesheet" href="<?= $b ?>/assets/css/admin.css">
 </head>
 <body class="admin admin-guest">
 <main id="contenu" class="login-wrap">

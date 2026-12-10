@@ -16,7 +16,7 @@ $err = static fn (string $k): ?string => $errors[$k] ?? null;
       <div class="alert alert-error" role="alert" tabindex="-1" id="form-errors"><strong>Quelques champs sont à corriger.</strong> Les messages sont indiqués à côté de chaque champ.</div>
     <?php endif; ?>
 
-    <form class="form" method="post" action="/contact" novalidate>
+    <form class="form" method="post" action="<?= $b ?>/contact" novalidate>
       <input type="hidden" name="_csrf" value="<?= $e($csrf) ?>">
       <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 

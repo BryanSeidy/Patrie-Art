@@ -21,27 +21,27 @@ $current = $path ?? '';
 <meta property="og:image" content="<?= $e($site) ?>/images/Nuit_du_patrimoine_8.webp">
 <?php endif; ?>
 <meta name="theme-color" content="#432918">
-<link rel="icon" href="/favicon.ico">
-<link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="icon" href="<?= $b ?>/favicon.ico">
+<link rel="preload" href="<?= $b ?>/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<?= $b ?>/assets/css/tokens.css">
+<link rel="stylesheet" href="<?= $b ?>/assets/css/components.css">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="container header-bar">
-    <a class="brand" href="/" aria-label="PATRIE ART, accueil">
-      <img src="/images/patrieart_logo.png" alt="" width="48" height="48">
+    <a class="brand" href="<?= $b ?>/" aria-label="PATRIE ART, accueil">
+      <img src="<?= $b ?>/images/patrieart_logo.png" alt="" width="48" height="48">
       <span class="brand-name">PATRIE ART</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
     <nav id="menu-principal" class="main-nav" aria-label="Navigation principale">
       <ul>
         <?php foreach ($nav as [$href, $label]): ?>
-          <li><a href="<?= $e($href) ?>"<?= $current === $href ? ' aria-current="page"' : '' ?>><?= $e($label) ?></a></li>
+          <li><a href="<?= $b ?><?= $e($href) ?>"<?= $current === $href ? ' aria-current="page"' : '' ?>><?= $e($label) ?></a></li>
         <?php endforeach; ?>
       </ul>
-      <a class="btn btn-primary" href="/contact?type=partenariat">Collaborer avec nous</a>
+      <a class="btn btn-primary" href="<?= $b ?>/contact?type=partenariat">Collaborer avec nous</a>
     </nav>
   </div>
 </header>
@@ -58,11 +58,11 @@ $current = $path ?? '';
     <div>
       <p class="footer-title">Nous joindre</p>
       <p><a href="mailto:contact@patrieart.com">contact@patrieart.com</a></p>
-      <p><a href="/contact">Formulaire de contact</a></p>
+      <p><a href="<?= $b ?>/contact">Formulaire de contact</a></p>
     </div>
   </div>
   <div class="container footer-legal"><p>© <?= date('Y') ?> PATRIE ART. Tous droits réservés.</p></div>
 </footer>
-<script src="/assets/js/site.js" defer></script>
+<script src="<?= $b ?>/assets/js/site.js" defer></script>
 </body>
 </html>

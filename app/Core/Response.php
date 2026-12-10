@@ -20,6 +20,9 @@ final class Response
 
     public static function redirect(string $location, int $status = 303): self
     {
+        if ($location !== '' && $location[0] === '/' && !str_starts_with($location, '//')) {
+            $location = Url::to($location);
+        }
         return new self($status, '', ['Location' => $location]);
     }
 

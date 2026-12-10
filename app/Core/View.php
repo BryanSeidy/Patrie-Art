@@ -27,6 +27,7 @@ final class View
         if (!is_file($file)) {
             throw new \RuntimeException('Gabarit introuvable : ' . $template);
         }
+        $data['b'] = Url::base();
         extract($data, EXTR_SKIP);
         ob_start();
         try {

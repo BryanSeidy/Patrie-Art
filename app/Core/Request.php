@@ -6,18 +6,26 @@ namespace App\Core;
 final class Request
 {
     public function __construct(
-        public readonly string $method,
-        public readonly string $path,
-        public readonly array $query,
-        public readonly array $post,
-        public readonly array $server,
+        public string $method,
+        public string $path,
+        public array $query,
+        public array $post,
+        public array $server,
     ) {
     }
 
     public static function fromGlobals(): self
     {
+        // Site installé dans un sous-dossier (ex. WAMP : /Patrie-Art/) : on retire ce préfixe du chemin.
+        $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+        $base = ($dir === '/' || $dir === '.' || $dir === '') ? '' : rtrim($dir, '/');
+        Url::setBase($base);
         $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-        $path = '/' . trim(rawurldecode($uri), '/');
+        $uri = rawurldecode($uri);
+        if ($base !== '' && (strcasecmp($uri, $base) === 0 || stripos($uri, $base . '/') === 0)) {
+            $uri = substr($uri, strlen($base));
+        }
+        $path = '/' . trim($uri, '/');
         return new self(strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET'), $path === '' ? '/' : $path, $_GET, $_POST, $_SERVER);
     }
 

@@ -8,7 +8,7 @@ $e = [View::class, 'e'];
     <h1>Faire vivre l’âme culturelle du Cameroun</h1>
     <p class="lead">PATRIE ART transmet le patrimoine camerounais par la danse, l’éducation et la création, avec les jeunes, les artistes et les institutions.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/contact">Nous écrire</a>
+      <a class="btn btn-primary" href="<?= $b ?>/contact">Nous écrire</a>
       <a class="btn btn-light" href="#mission">Découvrir notre mission</a>
     </div>
   </div>
@@ -25,7 +25,7 @@ $e = [View::class, 'e'];
       </ul>
     </div>
     <figure class="photo">
-      <img src="/images/Patrimoine.jpg" alt="Danseurs en costumes traditionnels lors d’un événement de PATRIE ART" width="900" height="600" loading="lazy">
+      <img src="<?= $b ?>/images/Patrimoine.jpg" alt="Danseurs en costumes traditionnels lors d’un événement de PATRIE ART" width="900" height="600" loading="lazy">
       <figcaption>Photographie : PATRIE ART</figcaption>
     </figure>
   </div>
@@ -50,14 +50,14 @@ $e = [View::class, 'e'];
 <section class="section section-dark" id="ndp">
   <div class="container split split-reverse">
     <figure class="photo">
-      <img src="/images/Nuit_du_patrimoine_8.webp" alt="Public et artistes pendant la Nuit du Patrimoine" width="1200" height="800" loading="lazy">
+      <img src="<?= $b ?>/images/Nuit_du_patrimoine_8.webp" alt="Public et artistes pendant la Nuit du Patrimoine" width="1200" height="800" loading="lazy">
       <figcaption>La Nuit du Patrimoine · Photographie : PATRIE ART</figcaption>
     </figure>
     <div>
       <p class="eyebrow">Événement phare</p>
       <h2>La Nuit du Patrimoine</h2>
       <p>Spectacles, conférences et masterclasses autour du patrimoine vivant. L’acte 9, du 5 au 10 mai 2025, a rassemblé plus de 40 artistes et groupes sur sept sites, avec pour thème les chefferies traditionnelles.</p>
-      <a class="btn btn-light" href="/contact?type=presse">Contacter l’équipe</a>
+      <a class="btn btn-light" href="<?= $b ?>/contact?type=presse">Contacter l’équipe</a>
     </div>
   </div>
 </section>
@@ -90,7 +90,7 @@ $e = [View::class, 'e'];
     <h2>Nos partenaires</h2>
     <ul class="logos">
       <?php foreach ($partners as $p): ?>
-        <li><img src="<?= $e($p['logo']) ?>" alt="<?= $e($p['alt']) ?>" height="64" loading="lazy"></li>
+        <li><img src="<?= $b ?><?= $e($p['logo']) ?>" alt="<?= $e($p['alt']) ?>" height="64" loading="lazy"></li>
       <?php endforeach; ?>
     </ul>
   </div>
@@ -103,9 +103,9 @@ $e = [View::class, 'e'];
       <p>Vous êtes parent, école, artiste, entreprise ou institution ? Dites-nous ce qui vous amène, nous vous répondons par email.</p>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" href="/contact?type=inscription">M’inscrire</a>
-      <a class="btn btn-secondary" href="/contact?type=ecole">Pour une école</a>
-      <a class="btn btn-secondary" href="/contact?type=partenariat">Devenir partenaire</a>
+      <a class="btn btn-primary" href="<?= $b ?>/contact?type=inscription">M’inscrire</a>
+      <a class="btn btn-secondary" href="<?= $b ?>/contact?type=ecole">Pour une école</a>
+      <a class="btn btn-secondary" href="<?= $b ?>/contact?type=partenariat">Devenir partenaire</a>
     </div>
   </div>
 </section>

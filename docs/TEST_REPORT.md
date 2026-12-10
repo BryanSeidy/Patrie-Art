@@ -35,5 +35,15 @@ Environnement : PHP 8.3.6 CLI, MariaDB 10.11, serveur PHP intégré. Pas Hosting
 | Journal d'audit | connexions, échecs, changements, mises à jour ; aucun mot de passe enregistré |
 **Défaut trouvé et corrigé pendant les tests :** le verrouillage ne se déclenchait pas à cause d'un décalage de fuseau horaire PHP/MySQL (comparaison désormais faite par la base).
 
+## Compatibilité PHP et sous-dossier (10 déc. 2026)
+| Test | Résultat |
+|---|---|
+| Analyse syntaxique PHP-Parser ciblant PHP 8.0 sur les 40 fichiers du socle | OK après correction (l'erreur signalée sur WAMP, `readonly` en ligne 9 de `Request.php`, est reproduite à l'identique avant correction) |
+| Même analyse ciblant PHP 8.1 | OK |
+| Site servi à la racine et dans un sous-dossier `/Patrie-Art/` (accueil, contact, connexion admin) : 18 liens et ressources chacun | aucun lien cassé |
+| Formulaire et redirections en sous-dossier | OK |
+| `php tests/run.php` (17 vérifications dont préfixe de sous-dossier) | OK |
+Limite : le code n'a pas été **exécuté** sur un vrai PHP 8.0 (seule l'analyse syntaxique cible 8.0 ; l'exécution a lieu sous PHP 8.3).
+
 ## Non vérifié
 Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px à ce jour) · SMTP réel Hostinger · `.htaccess` (le routeur de test ne l'exécute pas) · accessibilité automatisée · performances · version PHP de l'hébergement.

@@ -1,5 +1,5 @@
 <?php use App\Core\View; $e = [View::class, 'e']; ?>
-<p><a href="/admin/demandes">← Toutes les demandes</a></p>
+<p><a href="<?= $b ?>/admin/demandes">← Toutes les demandes</a></p>
 <h1><?= $e($row['subject']) ?></h1>
 <?php if ($saved): ?><div class="alert alert-success" role="status">Modifications enregistrées.</div><?php endif; ?>
 <?php if ($row['status'] === 'mail_failed'): ?><div class="alert alert-error" role="alert">La notification email de cette demande a échoué : l’équipe n’en a pas été informée. Prenez-la en charge ou répondez directement.</div><?php endif; ?>
@@ -14,7 +14,7 @@
 <h2 class="h2-small">Message</h2>
 <div class="message-box"><?= nl2br($e($row['message'])) ?></div>
 <h2 class="h2-small">Suivi</h2>
-<form class="form form-inline" method="post" action="/admin/demandes/<?= (int) $row['id'] ?>">
+<form class="form form-inline" method="post" action="<?= $b ?>/admin/demandes/<?= (int) $row['id'] ?>">
   <input type="hidden" name="_csrf" value="<?= $e($csrf) ?>">
   <div class="field"><label for="status">Statut</label>
     <select id="status" name="status">
