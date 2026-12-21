@@ -114,3 +114,6 @@
 .footer-title{font-weight:700;margin:0 0 var(--s-2);color:var(--c-earth)}
 .devise{font-family:var(--font-display);font-style:italic;color:var(--c-earth)}
 .footer-legal{border-top:1px solid rgba(250,246,238,.2);margin-top:var(--s-5);padding-top:var(--s-3);font-size:var(--fs-0)}
+
+.brand img{width:auto;height:48px}
+.footer-logo{width:auto;height:60px;margin-bottom:var(--s-2)}

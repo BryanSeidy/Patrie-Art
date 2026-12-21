@@ -1,6 +1,6 @@
 <?php use App\Core\View; $e = [View::class, 'e']; ?>
 <div class="login-card">
-  <img src="<?= $b ?>/images/patrieart_logo.png" alt="" width="72" height="72">
+  <img src="<?= $b ?>/images/brand/patrieart-symbole-192.png" alt="" width="77" height="72">
   <h1>Administration</h1>
   <p class="muted">Espace réservé à l’équipe de PATRIE ART.</p>
   <?php if ($error): ?><div class="alert alert-error" role="alert"><?= $e($error) ?></div><?php endif; ?>

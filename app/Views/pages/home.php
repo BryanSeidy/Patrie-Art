@@ -25,7 +25,7 @@ $e = [View::class, 'e'];
       </ul>
     </div>
     <figure class="photo">
-      <img src="<?= $b ?>/images/Patrimoine.jpg" alt="Danseurs en costumes traditionnels lors d’un événement de PATRIE ART" width="900" height="600" loading="lazy">
+      <img src="<?= $b ?>/images/Patrimoine.jpg" alt="Danse en soirée lors d’un événement de PATRIE ART" width="900" height="600" loading="lazy">
       <figcaption>Photographie : PATRIE ART</figcaption>
     </figure>
   </div>

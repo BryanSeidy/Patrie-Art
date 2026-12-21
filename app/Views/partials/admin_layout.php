@@ -10,7 +10,7 @@ $forced = $u && (int) ($u['must_change_password'] ?? 0) === 1;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?= $e($title) ?></title>
-<link rel="icon" href="<?= $b ?>/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= $b ?>/images/brand/favicon-32.png">
 <link rel="stylesheet" href="<?= $b ?>/assets/css/tokens.css">
 <link rel="stylesheet" href="<?= $b ?>/assets/css/components.css">
 <link rel="stylesheet" href="<?= $b ?>/assets/css/admin.css">
@@ -19,7 +19,7 @@ $forced = $u && (int) ($u['must_change_password'] ?? 0) === 1;
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="admin-bar">
   <div class="container admin-bar-inner">
-    <a class="brand" href="<?= $b ?>/admin"><img src="<?= $b ?>/images/patrieart_logo.png" alt="" width="36" height="36"><span class="brand-name">PATRIE ART · Administration</span></a>
+    <a class="brand" href="<?= $b ?>/admin"><img src="<?= $b ?>/images/brand/patrieart-symbole-clair-96.png" alt="" width="38" height="36"><span class="brand-name">PATRIE ART · Administration</span></a>
     <?php if ($u): ?>
     <nav aria-label="Administration">
       <ul class="admin-nav">

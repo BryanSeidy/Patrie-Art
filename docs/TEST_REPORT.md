@@ -45,5 +45,19 @@ Environnement : PHP 8.3.6 CLI, MariaDB 10.11, serveur PHP intégré. Pas Hosting
 | `php tests/run.php` (17 vérifications dont préfixe de sous-dossier) | OK |
 Limite : le code n'a pas été **exécuté** sur un vrai PHP 8.0 (seule l'analyse syntaxique cible 8.0 ; l'exécution a lieu sous PHP 8.3).
 
+## Médiathèque (14 déc. 2026)
+| Test | Résultat |
+|---|---|
+| `php tests/media_integration.php` (15 vérifications) | OK |
+| Photo valide : variantes 480/960/1600 générées aux bonnes largeurs, plus légères que la source | OK |
+| Doublon (même contenu) | reconnu, même identifiant |
+| Texte ou script PHP renommé en .jpg | refusé |
+| Image valide avec code PHP ajouté à la fin | acceptée mais ré-encodée : aucun code dans les fichiers produits |
+| Métadonnées GPS ajoutées dans l'EXIF | supprimées |
+| PNG transparent, image de 64 millions de pixels, fichier vide | accepté / refusé / refusé |
+| Import des 83 photos du manifeste, puis rejeu | 78 importées (5 copies identiques), 0 erreur ; rejeu : 83 reconnues, 0 import |
+| 20 ressources de l'accueil, du contact et de la connexion admin (logos, favicons, styles, polices) | toutes chargées |
+Incident d'environnement : le poste de travail de l'assistant a été réinitialisé en cours de session ; le code non commité a été refait puis retesté (mêmes résultats).
+
 ## Non vérifié
 Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px à ce jour) · SMTP réel Hostinger · `.htaccess` (le routeur de test ne l'exécute pas) · accessibilité automatisée · performances · version PHP de l'hébergement.

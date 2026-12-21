@@ -21,7 +21,8 @@ $current = $path ?? '';
 <meta property="og:image" content="<?= $e($site) ?>/images/Nuit_du_patrimoine_8.webp">
 <?php endif; ?>
 <meta name="theme-color" content="#432918">
-<link rel="icon" href="<?= $b ?>/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= $b ?>/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="<?= $b ?>/images/brand/apple-touch-icon.png">
 <link rel="preload" href="<?= $b ?>/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= $b ?>/assets/css/tokens.css">
 <link rel="stylesheet" href="<?= $b ?>/assets/css/components.css">
@@ -31,7 +32,7 @@ $current = $path ?? '';
 <header class="site-header">
   <div class="container header-bar">
     <a class="brand" href="<?= $b ?>/" aria-label="PATRIE ART, accueil">
-      <img src="<?= $b ?>/images/patrieart_logo.png" alt="" width="48" height="48">
+      <img src="<?= $b ?>/images/brand/patrieart-symbole-96.png" alt="" width="51" height="48">
       <span class="brand-name">PATRIE ART</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
@@ -51,6 +52,7 @@ $current = $path ?? '';
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
+      <img class="footer-logo" src="<?= $b ?>/images/brand/patrieart-symbole-clair-192.png" alt="" width="64" height="60">
       <p class="footer-brand">PATRIE ART</p>
       <p>Association culturelle basée à Douala, Cameroun. Depuis 2011.</p>
       <p class="devise">« Ensemble construisons une identité camerounaise »</p>

@@ -5,7 +5,7 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Dossiers et fichiers privés : jamais servis
-  RewriteRule ^(app|database|storage|vendor|docs|tests|legacy|PHPMailer)(/|$) - [F,L]
+  RewriteRule ^(app|database|storage|vendor|docs|tests|legacy|PHPMailer|data)(/|$) - [F,L]
   RewriteRule ^(config\.php|config\.example\.php|composer\.(json|lock)|\.git.*|\.env.*)$ - [F,L]
   # Tout ce qui n'est pas un fichier existant passe par le front controller
   RewriteCond %{REQUEST_FILENAME} !-f
