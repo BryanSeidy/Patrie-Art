@@ -13,6 +13,30 @@ final class Kernel
     {
         $r = new Router();
         $r->add('GET', '/', [new PageController(), 'home']);
+        $p = new PageController();
+        $r->add('GET', '/association', [$p, 'association']);
+        $r->add('GET', '/association/histoire', [$p, 'histoire']);
+        $r->add('GET', '/association/equipe', [$p, 'equipe']);
+        $r->add('GET', '/association/partenaires', [$p, 'partenaires']);
+        $r->add('GET', '/actions', [$p, 'actions']);
+        $r->add('GET', '/actions/{slug}', [$p, 'axe']);
+        $r->add('GET', '/projets', [$p, 'projets']);
+        $r->add('GET', '/projets/{slug}', [$p, 'projet']);
+        $r->add('GET', '/evenements', [$p, 'evenements']);
+        $r->add('GET', '/evenements/{slug}', [$p, 'evenement']);
+        $r->add('GET', '/galerie', [$p, 'galerie']);
+        $r->add('GET', '/galerie/{slug}', [$p, 'album']);
+        $r->add('GET', '/actualites', [$p, 'actualites']);
+        $r->add('GET', '/actualites/{slug}', [$p, 'article']);
+        $r->add('GET', '/sengager', [$p, 'sengager']);
+        $r->add('GET', '/soutenir', [$p, 'soutenir']);
+        $r->add('GET', '/mentions-legales', [$p, 'mentionsLegales']);
+        $r->add('GET', '/confidentialite', [$p, 'confidentialite']);
+        $r->add('GET', '/plan-du-site', [$p, 'planDuSite']);
+        $r->add('GET', '/sitemap.xml', [$p, 'sitemap']);
+        // Redirections permanentes des anciennes URL (voir .htaccess pour Apache)
+        $r->add('GET', '/about-patrie-art', fn () => Response::redirect('/association', 301));
+        $r->add('GET', '/workshops-events', fn () => Response::redirect('/evenements', 301));
         $r->add('GET', '/contact', [new ContactController(), 'show']);
         $r->add('POST', '/contact', [new ContactController(), 'submit']);
         $r->add('GET', '/contact/merci', [new ContactController(), 'thanks']);

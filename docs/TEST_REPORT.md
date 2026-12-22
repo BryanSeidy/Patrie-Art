@@ -61,3 +61,28 @@ Incident d'environnement : le poste de travail de l'assistant a été réinitial
 
 ## Non vérifié
 Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px à ce jour) · SMTP réel Hostinger · `.htaccess` (le routeur de test ne l'exécute pas) · accessibilité automatisée · performances · version PHP de l'hébergement.
+
+## Refonte « site vivant » + pages publiques (22 déc. 2026, branche `feature/site-complet`)
+| Test | Résultat |
+|---|---|
+| `php -l` sur tous les fichiers PHP modifiés/créés (socle + 19 gabarits + partiels) | OK |
+| `php tests/run.php` | **45 vérifications OK** (17 historiques + routes publiques, slug inconnu → 404, 301, sitemap, CSP sans style inline, vidéo `preload="none"`, chiffres dans le HTML) |
+| `php tests/crawl.php` (accueil + 9 pages de départ) | **69 URL explorées, 40 pages HTML, aucun lien cassé** |
+| Bug trouvé et corrigé : `Request::fromGlobals()` déduisait la base de `SCRIPT_NAME` (faux sous php -S : `/evenements/index.php`) → base calculée depuis `DOCUMENT_ROOT` vs racine du projet, repli `SCRIPT_NAME` seulement si indéterminable (+ `DOCUMENT_ROOT=""` en CLI traité) | Corrigé, tests sous-dossier regagnés |
+| Bug trouvé et corrigé : routeur de test sans `urldecode` (images à espaces « NDP9 (5).jpg » → 404 en dev) | Corrigé |
+| Navigateur réel (onglet intégré) : vidéo hero `background_dance1.mp4` — **différée** (poster Spectacle.jpg 94 Ko d'abord ; lecture seulement si héros visible, jamais si `prefers-reduced-motion` ou `Save-Data`) | `playing: true` après chargement différé, vérifié en session |
+| Visionneuse : ouverture, flèche droite (image suivante), Échap (fermeture), focus sur le bouton Fermer | OK |
+| Débordement horizontal sur `/projets` | Aucun (985 px) ; erreurs console : aucune |
+| Lighthouse (onglet intégré, page d'accueil) | **Accessibilité 100 · Bonnes pratiques 100 · SEO 100** (perf non notée par l'outil) |
+| Charge initiale mesurée (poster hero + CSS + JS + 2 polices préchargées + logo, hors HTML, **hors vidéo différée**) | **227 Ko** |
+| `send-mail.php` (ancien script exposé) déplacé dans `legacy/` (déjà bloqué par `.htaccess` + routeur de test) | 404 en public, 403 dans `legacy/` |
+
+### Non vérifié / limites de cette passe
+- **Capture d'écran impossible** dans l'environnement de l'assistant (fenêtre du navigateur intégré non visible) : le rendu visuel desktop/mobile 360-1440 px n'a pas été _vu_ ; contrôles faits par DOM (débordement, erreurs console, Lighthouse). À valider d'un œil humain sur `/` dans le navigateur WAMP.
+- L'IntersectionObserver ne se déclenche pas dans l'onglet intégré non rendu : un filet de sécurité JS révèle les éléments déjà dans la fenêtre après 2,6 s et démarre la vidéo si le héros est visible.
+- Vidéo non ré-encodée (pas de ffmpeg sur le poste) : version 1,7 Mo existante, en chargement différé uniquement.
+- Pages publiques alimentées par `SiteContent` (données sourcées du dépôt) en attendant les lots 1-2 (services + administration complète + import `MediaService`) : les images servies sont les originaux de `images/` raisonnablement dimensionnés (< 300 Ko pour celles mises en avant), pas encore les variantes `uploads/`.
+- SMTP réel, `.htaccess` Apache réel et PHP 8.0 du porteur : non exécutés ici (PHP 8.5 CLI local).
+
+### Reste à faire (lots du prompt maître non traités dans cette passe)
+Lot 1 (services de contenu), lot 2 (administration CRUD complète), lot 4 avancé (formulaires spécialisés dédiés — le formulaire de contact unique à 7 types couvre déjà les parcours), lot 5 (seeds + import photos en base), fin du lot 6 (déclaration de don en base + écran de confirmation ; la page `/soutenir` masque le bouton tant que `donate.helloasso_url` est vide), fin du lot 9 (guides ADMIN/DEPLOYMENT/CONTENT), lot 10 (déplacement du reste des restes WordPress vers `legacy/`).

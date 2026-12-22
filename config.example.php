@@ -32,4 +32,7 @@ return [
         'rate_limit_contact' => ['max' => 5, 'window' => 3600],
     ],
     'integrations' => ['api_enabled' => false],
+    'donate' => [
+        'helloasso_url' => '', // URL HelloAsso vérifiée par l'association (vide = bouton masqué sur /soutenir)
+    ],
 ];

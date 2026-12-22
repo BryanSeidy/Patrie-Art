@@ -68,5 +68,26 @@ $_SERVER['SCRIPT_NAME'] = '/index.php';
 $_SERVER['REQUEST_URI'] = '/contact';
 check('Racine : aucun préfixe', Request::fromGlobals()->path === '/contact' && \App\Core\Url::to('/x') === '/x');
 
+// Pages publiques multipages (lot 3) : routes, 404, redirections, sitemap, CSP
+$pages = ['/', '/association', '/association/histoire', '/association/partenaires', '/actions', '/actions/education-transmission', '/projets', '/projets/nuit-du-patrimoine', '/projets?axe=creation-diffusion', '/evenements', '/evenements/nuit-du-patrimoine-acte-9', '/galerie', '/galerie/ateliers', '/actualites', '/actualites/rapport-ndp-acte-9', '/sengager', '/soutenir', '/confidentialite', '/plan-du-site', '/mentions-legales'];
+foreach ($pages as $path) {
+    $p = parse_url($path, PHP_URL_PATH);
+    $query = [];
+    parse_str((string) parse_url($path, PHP_URL_QUERY), $query);
+    $resp = \App\Core\Kernel::handle(new Request('GET', $p, $query, [], []));
+    check("Page 200 : $path", $resp->status === 200);
+}
+check('Slug inconnu → 404', \App\Core\Kernel::handle($mk('GET', '/projets/inconnu'))?->status === 404);
+$redir = \App\Core\Kernel::handle($mk('GET', '/about-patrie-art'));
+check('301 /about-patrie-art → /association', $redir->status === 301 && str_ends_with($redir->headers['Location'] ?? '', '/association'));
+$home = \App\Core\Kernel::handle($mk('GET', '/'))?->body ?? '';
+check('Accueil : hero vidéo différée présente', str_contains($home, 'hero-video') && str_contains($home, 'preload="none"'));
+check('Accueil : chiffres réels dans le HTML', str_contains($home, 'data-count="4000"'));
+check('Accueil : aucun style inline (CSP)', !str_contains($home, ' style="'));
+check('Accueil : script externe + JSON-LD uniquement', substr_count($home, '<script') === 2 && str_contains($home, 'assets/js/site.js'));
+check('Accueil : aucun gestionnaire inline', !str_contains($home, 'onclick=') && !str_contains($home, 'onerror='));
+$sitemap = \App\Core\Kernel::handle($mk('GET', '/sitemap.xml'))?->body ?? '';
+check('Sitemap : contient les fiches projets', str_contains($sitemap, '/projets/nuit-du-patrimoine') && str_contains($sitemap, '/galerie/ateliers'));
+
 echo $fail === 0 ? "OK : $n vérifications réussies.\n" : "$fail échec(s) sur $n.\n";
 exit($fail === 0 ? 0 : 1);

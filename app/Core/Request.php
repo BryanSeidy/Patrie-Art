@@ -17,8 +17,27 @@ final class Request
     public static function fromGlobals(): self
     {
         // Site installé dans un sous-dossier (ex. WAMP : /Patrie-Art/) : on retire ce préfixe du chemin.
-        $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
-        $base = ($dir === '/' || $dir === '.' || $dir === '') ? '' : rtrim($dir, '/');
+        // Base calculée depuis DOCUMENT_ROOT vs racine du projet : fiable sous Apache comme sous
+        // le serveur PHP intégré (où SCRIPT_NAME vaut le chemin demandé, pas le point d'entrée).
+        $base = '';
+        $computed = false;
+        $docRoot = !empty($_SERVER['DOCUMENT_ROOT']) ? realpath((string) $_SERVER['DOCUMENT_ROOT']) : false;
+        $appRoot = defined('BASE_PATH') ? realpath(BASE_PATH) : false;
+        if ($docRoot && $appRoot) {
+            $docRoot = str_replace('\\', '/', $docRoot);
+            $appRoot = str_replace('\\', '/', $appRoot);
+            if (stripos($appRoot, $docRoot) === 0) {
+                $base = rtrim(substr($appRoot, strlen($docRoot)), '/');
+                $computed = true;
+            }
+        }
+        if (!$computed) {
+            $script = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+            if (str_ends_with($script, '.php')) {
+                $dir = str_replace('\\', '/', dirname($script));
+                $base = ($dir === '/' || $dir === '.' || $dir === '') ? '' : rtrim($dir, '/');
+            }
+        }
         Url::setBase($base);
         $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
         $uri = rawurldecode($uri);

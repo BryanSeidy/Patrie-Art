@@ -7,6 +7,9 @@ DirectoryIndex index.php
   # Dossiers et fichiers privés : jamais servis
   RewriteRule ^(app|database|storage|vendor|docs|tests|legacy|PHPMailer|data)(/|$) - [F,L]
   RewriteRule ^(config\.php|config\.example\.php|composer\.(json|lock)|\.git.*|\.env.*)$ - [F,L]
+  # Anciennes URL du site précédent -> nouvelles pages (301)
+  RewriteRule ^about-patrie-art/?(.*)$ association [R=301,L]
+  RewriteRule ^workshops-events/?(.*)$ evenements [R=301,L]
   # Tout ce qui n'est pas un fichier existant passe par le front controller
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
