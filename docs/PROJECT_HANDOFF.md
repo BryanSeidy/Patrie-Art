@@ -17,19 +17,20 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 
 | Phase | Contenu | État |
 |---|---|---|
-| P0 — Documentation stratégique | 10 documents P0 + 5 documents photo (addendum) | **Rédigés (faits)**, non encore relus par le porteur |
+| P0 — Documentation stratégique | 10 documents P0 + 5 documents photo (addendum) | **Rédigés, consolidés et commités** (`ed40015`, 29 déc. 2026) ; relecture porteur partielle : parallaxe et classement des contradictions validés |
 | P1 — Audit du dépôt et du visuel | `AUDIT_INITIAL.md`, `CONTENT_INVENTORY.md`, `PHOTOGRAPHIC_ASSET_CATALOG.md` | Fait |
 | P2 — Implémentation code | Lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` | **Envisagée** — aucune modification de code dans cette session |
 | P3 — Recette | Tests + captures | À faire (après implémentation) |
 
-**Aucun code n'a été modifié dans cette session.** Les 15 fichiers ajoutés sont des documents Markdown non suivis par Git (`git status` du 29 déc. 2026).
+**Aucun code n'a été modifié dans cette session.** Les 16 nouveaux documents Markdown et les 2 fichiers modifiés (`AGENTS.md`, `docs/DECISIONS.md`) ont été commités le 29 déc. 2026 dans `ed40015` sur `feature/site-complet` ; `git status --short` est vide après le commit.
 
 ## 3. Branche et référence Git
 
 - Branche courante : `feature/site-complet`
-- Dernier commit de référence : `4b607b9` — feat(public): site multipage vivant… ; fix(base) ; chore(send-mail.php → legacy/)
+- Dernier commit de référence : `ed40015` (29 déc. 2026) — docs: consolidation P0 (10 livrables P0 + 5 documents photo + handoff + AGENTS.md + DECISIONS.md). Commit de base du code applicatif : `4b607b9` (22 déc. 2026).
 - Branche `main` : **ne jamais pousser ni fusionner sans validation explicite du porteur**.
-- Fichiers non suivis (à committer quand le porteur le demande) : voir §6.
+- Fichiers non suivis : aucun après `ed40015` (`git status --short` vide).
+- Le handoff est suivi par Git (vérifié : `git ls-files docs/PROJECT_HANDOFF.md` → `docs/PROJECT_HANDOFF.md`) et n'est pas ignoré (`.gitignore` ne contient aucun motif `docs/` ni `*.md`).
 
 ## 4. Fichiers de référence (lire dans cet ordre)
 
@@ -63,22 +64,28 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 ### 5.2 Livrables photo (addendum) rédigés dans la session précédente
 `docs/PHOTOGRAPHIC_ASSET_CATALOG.md`, `docs/VISUAL_ASSET_SELECTION.md`, `docs/PHOTOGRAPHIC_DIRECTION.md`, `docs/IMAGE_OPTIMIZATION_GUIDELINES.md`, `docs/IMAGE_RIGHTS_AND_CREDITS.md`.
 
-### 5.3 Contrôles réellement exécutés
-- `git branch --show-current` → `feature/site-complet` ; `git status --short` → 15 fichiers `??` dans `docs/`.
+### 5.3 Contrôles réellement exécutés (sessions des 28 et 29 déc. 2026)
+- `git branch --show-current` → `feature/site-complet` ; `git status --short` (28 déc.) → 15 fichiers `??` dans `docs/` ; le 29 déc. avant commit : 16 `??` dans `docs/` + `AGENTS.md` modifié.
+- `git ls-files docs/PROJECT_HANDOFF.md` → suivi ; `git check-ignore` → non ignoré ; `.gitignore` sans motif `docs/` ni `*.md`.
+- `git status --short` après le commit `ed40015` → vide.
 - Grep des fautes/incohérences dans les 10 docs P0 → aucun résidu.
 - Grep des chiffres non sourcés (`500+`, `30+`, `43 %`, `11 collaborateurs`) → seul cas : mention explicite dans `CONTENT_COPYWRITING_STRATEGY.md` interdisant l'usage non sourcé.
 - Grep des URL dans les 15 docs → 2 seulement : HelloAsso (marquée « à valider ») et le lien Drive de l'audit (source interne).
 - Grep des `style=`/`onclick=` → présents uniquement dans `MASTER_PROMPT_OPENCODE.md` comme interdiction CSP.
 
 ### 5.4 Non fait dans cette session
-- Aucune modification de code, aucune migration, aucun test PHP exécuté (`php tests/run.php` **non lancé** dans cette session).
-- Aucune relecture du porteur des nouveaux documents.
-- Aucun commit (les fichiers restent non suivis).
+- Aucune modification de code applicatif, aucune migration, aucun test PHP relancé (modification documentaire uniquement ; derniers résultats disponibles : 22 déc. 2026, voir §9).
+- Aucune relecture complète du porteur (validation partielle : parallaxe et classement des contradictions, 29 déc. 2026).
 - Aucun entretien utilisateur réalisé (personas = hypothèses).
+
+### 5.5 Consolidation du 29 déc. 2026
+- Décision porteur : **aucune parallaxe continue en V1** ; immersion par storytelling visuel, scrollytelling, séquences narratives, transitions et interactions (`IMMERSIVE_EXPERIENCE.md` §2 bis, `CREATIVE_DIRECTION.md` §4, `DECISIONS.md`).
+- 14 contradictions classées en 3 niveaux dans `FACT_CHECK_REGISTER.md` §5 : bloquantes (7), produit (3), non bloquantes (3) ; la graphie du nom (#14) est résolue.
+- Commit `ed40015` : 18 fichiers (16 ajoutés, 2 modifiés), 1950 insertions, sur `feature/site-complet` ; `git status --short` vide après commit.
 
 ## 6. Fichiers récemment modifiés / ajoutés
 
-Ajoutés (non suivis) :
+Commit `ed40015` (29 déc. 2026) — tous suivis désormais :
 ```
 docs/CREATIVE_DIRECTION.md
 docs/FACT_CHECK_REGISTER.md
@@ -96,7 +103,8 @@ docs/PHOTOGRAPHIC_DIRECTION.md
 docs/IMAGE_OPTIMIZATION_GUIDELINES.md
 docs/IMAGE_RIGHTS_AND_CREDITS.md
 ```
-Modifiés : aucun fichier suivi. `docs/PHOTOGRAPHIC_ASSET_CATALOG.md` reste trop volumineux pour être recopié ici ; le lire directement.
+Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DECISIONS.md` (décision parallaxe du 29 déc. 2026).
+`docs/PHOTOGRAPHIC_ASSET_CATALOG.md` reste trop volumineux pour être recopié ici ; le lire directement.
 
 ## 7. Décisions à conserver (ne pas remettre en question sans raison documentée)
 
@@ -144,7 +152,8 @@ Modifiés : aucun fichier suivi. `docs/PHOTOGRAPHIC_ASSET_CATALOG.md` reste trop
 | Test | Commande | Résultat | Date |
 |---|---|---|---|
 | État Git (avant commit) | `git branch --show-current`, `git status --short` | Branche `feature/site-complet` ; 16 fichiers non suivis (`??`) dans `docs/` + `AGENTS.md` modifié (` M`) ; aucun ignoré | 29 déc. 2026 |
-| État Git (après commit) | `git status --short`, `git log -1 --oneline` | À compléter ci-dessous après le commit | 29 déc. 2026 |
+| État Git (après commit) | `git status --short`, `git log -1 --oneline` | `git status --short` vide (arbre propre) ; `git log -1` → `ed40015 docs: consolidation P0…` | 29 déc. 2026 |
+| Vérification handoff suivi | `git ls-files docs/PROJECT_HANDOFF.md` | `docs/PROJECT_HANDOFF.md` suivi ; `git check-ignore` → non ignoré | 29 déc. 2026 |
 | Greps de cohérence docs | voir §5.3 | Conformes (aucun résidu) | 29 déc. 2026 |
 | Greps parallaxe | `grep -n -i parallax` sur les docs | Toutes les mentions alignées sur la décision du 29 déc. 2026 | 29 déc. 2026 |
 | Suite PHP | `php tests/run.php` | **Non relancé** (modification documentaire uniquement). Dernier résultat disponible : **45 vérifications OK** ; `tests/crawl.php` : 69 URL, 40 pages HTML, aucun lien cassé ; Lighthouse accueil : accessibilité 100, bonnes pratiques 100, SEO 100 ; charge initiale 227 Ko hors vidéo (`TEST_REPORT.md`, section du 22 déc. 2026, commit `4b607b9`) | 22 déc. 2026 |
