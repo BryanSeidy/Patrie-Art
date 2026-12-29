@@ -38,11 +38,11 @@ $e = [View::class, 'e'];
       <p class="actions"><a class="link-arrow" href="<?= $b ?>/association">Mieux connaître l’association</a></p>
     </div>
     <div class="diptych reveal d1">
-      <figure class="photo diptych-main" data-parallax="0.06">
+      <figure class="photo diptych-main">
         <img src="<?= $b ?>/images/Patrimoine.jpg" alt="Spectacle de danse ou de musique sur scène" width="1200" height="800" loading="lazy">
         <figcaption>Sur scène · Photographie : PATRIE ART</figcaption>
       </figure>
-      <figure class="photo diptych-small" data-parallax="-0.04">
+      <figure class="photo diptych-small">
         <img src="<?= $b ?>/images/Ateliers.jpg" alt="Atelier artistique de PATRIE ART" width="756" height="1008" loading="lazy">
       </figure>
       <p class="diptych-badge"><strong><?= $e($years) ?> ans</strong><span>d’activité culturelle</span></p>
@@ -97,20 +97,20 @@ $e = [View::class, 'e'];
 
 <section class="section section-dark section-feature" id="ndp" aria-labelledby="ndp-titre">
   <div class="container split split-reverse">
-    <figure class="photo reveal" data-parallax="0.05">
+    <figure class="photo reveal">
       <img src="<?= $b ?>/images/Nuit_du_patrimoine_8.webp" alt="Public et artistes pendant la Nuit du Patrimoine" width="1200" height="800" loading="lazy">
       <figcaption>La Nuit du Patrimoine · Photographie : PATRIE ART</figcaption>
     </figure>
     <div class="reveal d1">
       <p class="eyebrow">Événement phare · Projet à la une</p>
       <h2 id="ndp-titre">La Nuit du Patrimoine</h2>
-      <p>Spectacles, conférences et masterclasses autour du patrimoine vivant. L’acte 9, du 5 au 10 mai 2025, a rassemblé plus de 40 artistes et groupes sur sept sites, avec pour thème les chefferies traditionnelles.</p>
+      <p>Spectacles, conférences et masterclasses autour du patrimoine vivant. L’édition de mai 2025, du 5 au 10 mai, a rassemblé plus de 40 artistes et groupes sur sept sites, avec pour thème les chefferies traditionnelles.</p>
       <ul class="fact-chips">
         <li>5-10 mai 2025</li><li>7 sites</li><li>40+ artistes et groupes</li><li>4 000+ participants</li>
       </ul>
       <p class="actions">
         <a class="btn btn-light btn-arrow" href="<?= $b ?>/projets/nuit-du-patrimoine">Lire la fiche du projet</a>
-        <a class="btn btn-ghost-light btn-arrow" href="<?= $b ?>/evenements/nuit-du-patrimoine-acte-9">Voir l’édition 2025</a>
+        <a class="btn btn-ghost-light btn-arrow" href="<?= $b ?>/evenements/nuit-du-patrimoine-2025">Voir l’édition 2025</a>
       </p>
     </div>
   </div>
@@ -152,7 +152,7 @@ $e = [View::class, 'e'];
         <li class="stat reveal">
           <span class="stat-value" data-count="<?= (int) ($s['count'] ?? 0) ?>" data-suffix="<?= $e($s['suffix'] ?? '') ?>" aria-label="<?= $e($s['value']) ?>"><?= $e($s['value']) ?></span>
           <span class="stat-label"><?= $e($s['label']) ?></span>
-          <span class="stat-source">Source : <?= $e($s['source']) ?></span>
+          <span class="stat-source">Source : <?= $e($s['source']) ?> · <?= $e($s['date'] ?? '') ?></span>
         </li>
       <?php endforeach; ?>
       <li class="stat reveal">

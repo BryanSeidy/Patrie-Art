@@ -76,18 +76,23 @@ Quand deux valeurs écrites se contredisent, **retenir la plus grande**, à cond
 
 ---
 
-## 5. Contradictions classées par priorité (consolidé le 29 déc. 2026)
+## 5. Contradictions classées par priorité (consolidé le 29 déc. 2026, révisé le 29 déc. 2026)
 
-Légende des statuts : **RÉSOLU** · **RÉSOLU PAR RÈGLE** · **NON CONFIRMÉ** (information conservée comme incertaine, non publiée telle quelle) · **À ARBITRER** (une seule validation porteur demandée).
+**Total : 14 lignes numérotées (#1 à #14)**, dont **4 résolues** (§5.0, aucune action attendue) et **10 ouvertes** (§5.1 à §5.3 : 4 bloquantes, 3 décisions produit, 3 non bloquantes). Légende des statuts : **RÉSOLU** · **RÉSOLU PAR RÈGLE** · **NON CONFIRMÉ** (information conservée comme incertaine, non publiée telle quelle) · **À ARBITRER** (une seule validation porteur demandée).
 
-### 5.1 Bloquantes avant publication ou implémentation
+### 5.0 Contradictions résolues (aucune validation en attente)
+
+| # | Sujet | Sources contradictoires | Résolution | Statut |
+|---|---|---|---|---|
+| 1 | Création | 2011 (décision porteur, 6 déc. 2026) / 2013 (dossier de présentation) | Retenir **2011** ; ne pas mentionner « structuration 2013 » tant que non établie | **RÉSOLU** (2011) |
+| 2 | Participants NDP acte 9 | Rapport acte 9 : « plus de 2 000 » (texte) / « plus de 4 000 » (résultats) | Règle d'arbitrage (6 déc. 2026) : retenir **plus de 4 000**, affiché avec « Rapport NDP, mai 2025 » | **RÉSOLU PAR RÈGLE** |
+| 13 | Parallaxe | `DECISIONS.md` 22 déc. 2026 (« parallaxe légère bornée » mise en place) / `DESIGN_DIRECTION.md` (« Pas de parallaxe ») | **Validé par le porteur (29 déc. 2026) : aucune parallaxe continue en V1** ; immersion par storytelling visuel, scrollytelling, séquences narratives, transitions et interactions (`IMMERSIVE_EXPERIENCE.md` §2 bis). Les effets de parallaxe existants sont retirés au lot 5 | **RÉSOLU** (29 déc. 2026) |
+| 14 | Graphie du nom | Patrie Art / Patrie'Art / PATRIE ART | Priorité **PATRIE ART** dans les titres institutionnels ; variantes déclarées pour le SEO | **RÉSOLU** |
+
+### 5.1 Bloquantes avant publication ou implémentation (ouvertes)
 
 | # | Sujet | Sources contradictoires | Risque | Recommandation | Statut |
 |---|---|---|---|---|---|
-| 1 | Création | 2011 (décision porteur, 6 déc. 2026) / 2013 (dossier de présentation) | Faible — déjà arbitré | Retenir **2011** ; ne pas mentionner « structuration 2013 » tant que non établie | **RÉSOLU** (2011) |
-| 13 | Parallaxe | `DECISIONS.md` 22 déc. 2026 (« parallaxe légère bornée » mise en place) / `DESIGN_DIRECTION.md` (« Pas de parallaxe ») | Moyen — incohérence design/code | **Validé par le porteur (29 déc. 2026) : aucune parallaxe continue en V1**, mais immersion assurée par le storytelling visuel, le scrollytelling, les séquences narratives, les transitions et interactions pertinentes. Retirer les effets de parallaxe existants ; ne pas confondre avec les révélations et transitions conservées | **RÉSOLU** (29 déc. 2026) |
-| 14 | Graphie du nom | Patrie Art / Patrie'Art / PATRIE ART | Faible | Priorité **PATRIE ART** dans les titres institutionnels ; variantes déclarées pour le SEO | **RÉSOLU** |
-| 2 | Participants NDP acte 9 | Rapport acte 9 : « plus de 2 000 » (texte) / « plus de 4 000 » (résultats) | Moyen — chiffre public | Appliquer la règle d'arbitrage (6 déc. 2026) : retenir **plus de 4 000**, affiché avec « Rapport NDP, mai 2025 » | **RÉSOLU PAR RÈGLE** |
 | 3 | Numérotation NDP (acte / édition) | Site actuel « actes 5 à 9 » / dossier « 9 éditions » / rapport acte 9 contenant « acte 8 » et fichier nommé « NDP 8 » | Élevé — toute la frise chronologique | Ne pas publier de frise numérotée avant arbitrage. Recommandation de rédaction : afficher les éditions par **année + thème + lieu** (faits d'affiche) sans numéro tant que le porteur n'a pas fourni la correspondance acte ↔ édition | **À ARBITRER** (1 validation) |
 | 4 | Affiche NDP8 | Affiche « 8e édition — les CHEFFERIES — 08 juin 19 h — IFC Douala » / rapport acte 9 : 5–10 mai 2025, chefferies | Élevé — date et thème | Ne pas publier l'affiche comme illustration datée avant vérification sur l'original ; recommandation : la présenter comme document d'archive avec la mention « date à confirmer » ou la retenir pour l'édition concernée après lecture | **NON CONFIRMÉ** |
 | 5 | Affiche NDP6 | Yaoundé : « ACTE 6 — FLEUR DE LOTUS — OTHNI — spectacle le 15 à 18 h — pass 1 000 FCFA » / Douala : « 4E ÉDITION — Maison du Pain et de la Culture — pass 3 000 / abonnés 5 000 FCFA » | Moyen — deux lieux, deux tarifs | Recommandation : traiter comme **deux événements distincts** (lieu et date différents), chacun avec sa propre fiche et son affiche ; ne jamais fusionner | **NON CONFIRMÉ** |

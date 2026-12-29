@@ -54,7 +54,7 @@ final class PageController
     public function histoire(Request $request): Response
     {
         return $this->page('pages/histoire', 'Notre histoire | PATRIE ART',
-            'De la création en 2011 à la Nuit du Patrimoine acte 9 : les jalons documentés de PATRIE ART, chacun avec sa source.', '/association/histoire', [
+            'De la création en 2011 à l’édition de la Nuit du Patrimoine de mai 2025 : les jalons documentés de PATRIE ART, chacun avec sa source.', '/association/histoire', [
             'history' => SiteContent::history(),
         ]);
     }
@@ -102,7 +102,7 @@ final class PageController
             ? array_values(array_filter(SiteContent::projects(), fn ($pr) => $pr['axe'] === $axeFilter))
             : SiteContent::projects();
         return $this->page('pages/projets', 'Nos projets | PATRIE ART',
-            'Nuit du Patrimoine, Bâtir le Commun, Notre Culture à l’École : les projets documentés de PATRIE ART, avec leurs sources.', '/projets', [
+            'Nuit du Patrimoine, Notre Culture à l’École, ateliers de danse : les projets documentés de PATRIE ART, avec leurs sources.', '/projets', [
             'projects' => $projects, 'axes' => $axes, 'axeFilter' => $valid ? $axeFilter : '',
         ]);
     }
@@ -122,7 +122,7 @@ final class PageController
     public function evenements(Request $request): Response
     {
         return $this->page('pages/evenements', 'Événements | PATRIE ART',
-            'Événements à venir et archives de PATRIE ART : Nuit du Patrimoine acte 9 et projets annoncés.', '/evenements', [
+            'Événements à venir et archives de PATRIE ART : Nuit du Patrimoine (mai 2025) et projets annoncés.', '/evenements', [
             'events' => SiteContent::events(),
         ]);
     }

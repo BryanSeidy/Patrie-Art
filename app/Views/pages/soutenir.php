@@ -12,7 +12,7 @@
         <p class="actions reveal d3"><a class="btn btn-primary btn-arrow" href="<?= $b ?>/contact?type=partenariat">Déclarer mon soutien</a></p>
       <?php endif; ?>
     </div>
-    <figure class="photo reveal d1" data-parallax="0.05">
+    <figure class="photo reveal d1">
       <img src="<?= $b ?>/images/Patrimoine.jpg" alt="Spectacle de danse ou de musique sur scène" width="1200" height="800" loading="lazy">
       <figcaption>Photographie : PATRIE ART</figcaption>
     </figure>
@@ -25,7 +25,7 @@
     <ul class="uses reveal">
       <li><strong>Transmettre</strong> — 53 grands ateliers de danse et plus de 3 000 jeunes formés (dossier de présentation).</li>
       <li><strong>Aller à l’école</strong> — 36 établissements scolaires accompagnés au Cameroun et en France.</li>
-      <li><strong>Faire vivre la scène</strong> — la Nuit du Patrimoine, plus de 4 000 participants à l’acte 9 (rapport, mai 2025).</li>
+      <li><strong>Faire vivre la scène</strong> — la Nuit du Patrimoine, plus de 4 000 participants à l’édition de mai 2025 (rapport, mai 2025).</li>
     </ul>
     <p class="actions reveal"><a class="btn btn-secondary btn-arrow" href="<?= $b ?>/contact?type=partenariat">Proposer un autre mode de soutien</a></p>
   </div>

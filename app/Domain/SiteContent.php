@@ -4,43 +4,53 @@ declare(strict_types=1);
 namespace App\Domain;
 
 /**
- * Contenu institutionnel provisoire (en attendant l'administration complète, lot 2).
- * Chaque affirmation provient d'une source du dépôt ; la source est conservée
- * et affichée. Règle d'arbitrage : valeur la plus grande documentée par écrit (décision du porteur).
- * @phpstan-type Indicator array{value:string,label:string,source:string}
+ * Contenu institutionnel provisoire (en attendant l'administration complète, lot 10 du plan).
+ * Lot 1 (29 déc. 2026) : chaque enregistrement porte source, date_source et
+ * statut_verification (registre FACT_CHECK_REGISTER.md). Les enregistrements
+ * « a_valider » sont conservés ici mais JAMAIS rendus publiquement.
+ * @phpstan-type Indicator array{value:string,label:string,source:string,date:string,statut_verification:string,count?:int,suffix?:string}
  */
 final class SiteContent
 {
-    /** @return array<int,array{value:string,label:string,source:string,count?:int,suffix?:string}> */
+    /** @param array<int,array<string,mixed>> $items @return array<int,array<string,mixed>> */
+    private static function publies(array $items): array
+    {
+        return array_values(array_filter($items, fn ($i) => ($i['statut_verification'] ?? 'publie') !== 'a_valider'));
+    }
+
+    /** @return array<int,array{value:string,label:string,source:string,date:string,statut_verification:string,count?:int,suffix?:string}> */
     public static function indicators(): array
     {
-        return [
-            ['value' => '4 000+', 'label' => 'participants à la Nuit du Patrimoine, acte 9', 'source' => 'Rapport NDP, mai 2025', 'count' => 4000, 'suffix' => '+'],
-            ['value' => '3 000+', 'label' => 'jeunes formés aux métiers des arts', 'source' => 'Dossier de présentation de l’association', 'count' => 3000, 'suffix' => '+'],
-            ['value' => '36', 'label' => 'établissements scolaires accompagnés', 'source' => 'Dossier de présentation de l’association', 'count' => 36],
-            ['value' => '9', 'label' => 'éditions de la Nuit du Patrimoine', 'source' => 'Dossier de présentation de l’association', 'count' => 9],
-        ];
+        return self::publies([
+            ['value' => '4 000+', 'label' => 'participants à la Nuit du Patrimoine (édition de mai 2025)', 'source' => 'Rapport de la Nuit du Patrimoine', 'date' => 'mai 2025', 'statut_verification' => 'publiable', 'count' => 4000, 'suffix' => '+'],
+            ['value' => '3 000+', 'label' => 'jeunes formés aux métiers des arts', 'source' => 'Dossier de présentation de l’association', 'date' => 'non daté', 'statut_verification' => 'publiable', 'count' => 3000, 'suffix' => '+'],
+            ['value' => '36', 'label' => 'établissements scolaires accompagnés', 'source' => 'Dossier de présentation de l’association', 'date' => 'non daté', 'statut_verification' => 'publiable', 'count' => 36],
+            ['value' => '53', 'label' => 'grands ateliers de danse', 'source' => 'Dossier de présentation de l’association', 'date' => 'non daté', 'statut_verification' => 'publiable', 'count' => 53],
+        ]);
     }
 
-    /** @return array<int,array{name:string,logo:string,alt:string,note:string}> */
+    /** @return array<int,array{name:string,logo:string,alt:string,note:string,statut_verification:string}> */
     public static function partners(): array
     {
-        return [
-            ['name' => 'Institut français du Cameroun', 'logo' => '/images/Logo_IF_Cameroun.webp', 'alt' => 'Logo de l’Institut français du Cameroun', 'note' => 'Partenaire confirmé par plusieurs sources de l’association.'],
-            ['name' => 'Fondation SGMC', 'logo' => '/images/SGMC.png', 'alt' => 'Logo de la Fondation SGMC', 'note' => 'Partenaire confirmé par plusieurs sources de l’association.'],
-        ];
+        // SGMC : confirmé par le porteur (prompt maître §3) alors que FACT_CHECK_REGISTER le classe À VALIDER.
+        // Écart signalé au porteur (PROJECT_HANDOFF) ; décision porteur conservée en attendant son retour.
+        return self::publies([
+            ['name' => 'Institut français du Cameroun', 'logo' => '/images/Logo_IF_Cameroun.webp', 'alt' => 'Logo de l’Institut français du Cameroun', 'note' => 'Partenaire confirmé par plusieurs sources de l’association.', 'statut_verification' => 'publiable'],
+            ['name' => 'Fondation SGMC', 'logo' => '/images/SGMC.png', 'alt' => 'Logo de la Fondation SGMC', 'note' => 'Partenaire confirmé par plusieurs sources de l’association.', 'statut_verification' => 'publie'],
+        ]);
     }
 
-    /** @return array<int,array{slug:string,title:string,text:string,long:string,image:string,alt:string}> */
+    /** @return array<int,array<string,mixed>> */
     public static function axes(): array
     {
-        return [
+        return self::publies([
             [
                 'slug' => 'education-transmission',
                 'title' => 'Éducation et transmission',
                 'text' => 'Ateliers de danse, de langues et d’histoire culturelle en milieu scolaire, pour que les jeunes connaissent et portent leur patrimoine.',
                 'long' => 'PATRIE ART intervient dans les établissements scolaires pour transmettre la danse traditionnelle, les langues et l’histoire culturelle du Cameroun. Le dossier de présentation mentionne 36 établissements scolaires accompagnés, au Cameroun et en France.',
                 'image' => '/images/conference.jpg', 'alt' => 'Événement de PATRIE ART en espace public',
+                'source' => 'Dossier de présentation de l’association', 'date_source' => 'non daté', 'statut_verification' => 'publiable',
             ],
             [
                 'slug' => 'formation-artistique',
@@ -48,38 +58,48 @@ final class SiteContent
                 'text' => 'Danse traditionnelle et patrimoniale, percussions, chant et théâtre : des formations qui transmettent des gestes et des savoir-faire.',
                 'long' => 'La formation artistique est au cœur des ateliers de PATRIE ART : danse traditionnelle et patrimoniale, percussions, chant et théâtre. Le dossier de présentation mentionne 53 grands ateliers de danse et plus de 3 000 jeunes formés aux métiers des arts.',
                 'image' => '/images/Ateliers.jpg', 'alt' => 'Atelier artistique de PATRIE ART',
+                'source' => 'Dossier de présentation de l’association', 'date_source' => 'non daté', 'statut_verification' => 'publiable',
             ],
             [
                 'slug' => 'creation-diffusion',
                 'title' => 'Création et diffusion',
                 'text' => 'Spectacles vivants et festivals, dont la Nuit du Patrimoine, qui donnent à voir la création camerounaise.',
-                'long' => 'PATRIE ART crée et diffuse des spectacles vivants et organise des festivals. Son événement phare, la Nuit du Patrimoine, a rassemblé pour son acte 9, du 5 au 10 mai 2025, plus de 40 artistes et groupes sur sept sites autour du thème des chefferies traditionnelles (rapport NDP, mai 2025).',
+                'long' => 'PATRIE ART crée et diffuse des spectacles vivants et organise des festivals. Son événement phare, la Nuit du Patrimoine, a rassemblé lors de l’édition de mai 2025 plus de 40 artistes et groupes sur sept sites autour du thème des chefferies traditionnelles (rapport de la Nuit du Patrimoine, mai 2025).',
                 'image' => '/images/Spectacle.jpg', 'alt' => 'Spectacle de danse sur scène',
+                'source' => 'Rapport de la Nuit du Patrimoine', 'date_source' => 'mai 2025', 'statut_verification' => 'publiable',
             ],
             [
                 'slug' => 'engagement-social',
                 'title' => 'Engagement social',
                 'text' => 'Des actions de sensibilisation menées dans les quartiers, avec les artistes comme relais.',
-                'long' => 'L’engagement social prend la forme d’actions de sensibilisation menées dans les quartiers, avec les artistes comme relais. Le dossier de présentation mentionne environ 14 000 personnes sensibilisées.',
+                'long' => 'L’engagement social prend la forme d’actions de sensibilisation menées dans les quartiers, avec les artistes comme relais. Ces actions s’appuient sur les ateliers et les spectacles de l’association.',
                 'image' => '/images/Patrimoine.jpg', 'alt' => 'Spectacle de danse ou de musique sur scène',
+                'source' => 'Dossier de présentation de l’association', 'date_source' => 'non daté', 'statut_verification' => 'publiable',
             ],
             [
                 'slug' => 'cooperation-internationale',
                 'title' => 'Coopération internationale',
                 'text' => 'Des projets partagés avec des artistes et des institutions d’Afrique et d’Europe.',
-                'long' => 'Les projets de PATRIE ART relient le Cameroun à la France et à l’Allemagne, notamment « Bâtir le Commun » (2024-2025, Cameroun, France et Allemagne). Le dossier de présentation mentionne aussi 27 ateliers d’échanges avec des chorégraphes en Europe.',
-                'image' => '/images/B%C3%A2tir%20le%20Commun.jpg', 'alt' => 'Visuel du projet Bâtir le Commun',
+                'long' => 'Les projets de PATRIE ART relient le Cameroun à l’Europe. Le dossier de présentation mentionne 27 ateliers d’échanges avec des chorégraphes en Europe.',
+                'image' => '/images/Debut.jpg', 'alt' => 'Événement de PATRIE ART en espace public',
+                'source' => 'Dossier de présentation de l’association', 'date_source' => 'non daté', 'statut_verification' => 'publiable',
             ],
-        ];
+        ]);
     }
 
     /** @return array<int,array<string,mixed>> */
     public static function projects(): array
     {
+        return self::publies(self::rawProjects());
+    }
+
+    /** Enregistrements complets (y compris non publiables) — réservé à l'administration future. @return array<int,array<string,mixed>> */
+    public static function rawProjects(): array
+    {
         return [
             [
                 'slug' => 'nuit-du-patrimoine',
-                'title' => 'Nuit du Patrimoine — Acte 9',
+                'title' => 'Nuit du Patrimoine — édition de mai 2025',
                 'status' => 'Dernière édition documentée',
                 'axe' => 'creation-diffusion',
                 'image' => '/images/Nuit_du_patrimoine_8.webp',
@@ -87,24 +107,24 @@ final class SiteContent
                 'excerpt' => 'Spectacles, conférences et masterclasses autour des chefferies traditionnelles, sur sept sites à Douala et Yaoundé.',
                 'facts' => ['Dates' => '5 au 10 mai 2025', 'Sites' => '7 sites à Douala et Yaoundé', 'Thème' => 'Les chefferies traditionnelles', 'Artistes' => 'Plus de 40 artistes et groupes', 'Participants' => 'Plus de 4 000'],
                 'text' => [
-                    'La Nuit du Patrimoine est l’événement phare de PATRIE ART. Pour son acte 9, l’association a organisé du 5 au 10 mai 2025 une dizaine d’activités sur sept sites — Université de Douala, Espace Patrie Art, Institut français de Douala, Laboratoire OTHNI à Yaoundé, Espace Bolongi, Chefferie de Bonateki et École publique de Deido — autour du thème des chefferies traditionnelles.',
+                    'La Nuit du Patrimoine est l’événement phare de PATRIE ART. Lors de l’édition de mai 2025, l’association a organisé du 5 au 10 mai 2025 une dizaine d’activités sur sept sites — Université de Douala, Espace Patrie Art, Institut français de Douala, Laboratoire OTHNI à Yaoundé, Espace Bolongi, Chefferie de Bonateki et École publique de Deido — autour du thème des chefferies traditionnelles.',
                     'Le programme a réuni spectacles, conférence et masterclasses : 20 danseurs sélectionnés ont travaillé avec le chorégraphe Stan Aynie ; un concert à l’Espace Bolongi a rassemblé plus de 220 spectateurs ; un atelier de percussions a accueilli 20 enfants de 6 à 14 ans. Une quinzaine de bénévoles a accompagné l’organisation.',
                 ],
-                'source' => 'Rapport de la Nuit du Patrimoine, acte 9 (mai 2025)',
+                'source' => 'Rapport de la Nuit du Patrimoine', 'date_source' => 'mai 2025', 'statut_verification' => 'publiable',
             ],
             [
+                // FACT_CHECK_REGISTER : « Bâtir le Commun : 318 000 €, 15 mois… » = À VALIDER (périmètre à vérifier).
+                // Enregistrement conservé, non publié.
                 'slug' => 'batir-le-commun',
                 'title' => 'Bâtir le Commun',
                 'status' => 'Projet 2024-2025',
                 'axe' => 'cooperation-internationale',
                 'image' => '/images/B%C3%A2tir%20le%20Commun.jpg',
                 'alt' => 'Visuel du festival Bâtir le Commun',
-                'excerpt' => 'Un projet culturel mené entre le Cameroun, la France et l’Allemagne, sur quinze mois.',
-                'facts' => ['Période' => '2024-2025', 'Territoires' => 'Cameroun, France, Allemagne', 'Durée' => '15 mois', 'Budget' => '318 000 €'],
-                'text' => [
-                    '« Bâtir le Commun » est un projet de coopération culturelle mis en œuvre par PATRIE ART entre le Cameroun, la France et l’Allemagne. Selon la fiche synthétique de l’association, le projet s’est déroulé sur quinze mois avec un budget de 318 000 €.',
-                ],
-                'source' => 'Fiche synthétique de l’association',
+                'excerpt' => 'Un projet culturel mené entre le Cameroun, la France et l’Allemagne.',
+                'facts' => ['Période' => '2024-2025', 'Territoires' => 'Cameroun, France, Allemagne'],
+                'text' => ['Projet de coopération culturelle documenté au dossier de présentation. Détail à confirmer avant publication.'],
+                'source' => 'Dossier de présentation de l’association', 'date_source' => 'non daté', 'statut_verification' => 'a_valider',
             ],
             [
                 'slug' => 'notre-culture-a-lecole',
@@ -118,7 +138,7 @@ final class SiteContent
                 'text' => [
                     '« Notre Culture à l’École » (Culture à l’école) est le programme d’intervention de PATRIE ART en milieu scolaire : ateliers de danse traditionnelle, de langues et d’histoire culturelle, pour que les jeunes connaissent et portent leur patrimoine. Le dossier de présentation mentionne 36 établissements scolaires accompagnés, au Cameroun et en France.',
                 ],
-                'source' => 'Dossier de présentation de l’association',
+                'source' => 'Dossier de présentation de l’association', 'date_source' => 'non daté', 'statut_verification' => 'publiable',
             ],
             [
                 'slug' => 'ateliers-et-formation',
@@ -130,9 +150,9 @@ final class SiteContent
                 'excerpt' => '53 grands ateliers de danse et des ateliers de percussions pour les jeunes.',
                 'facts' => ['Ateliers de danse' => '53 grands ateliers', 'Jeunes formés' => 'Plus de 3 000'],
                 'text' => [
-                    'Les ateliers de danse et de percussions sont le cœur de l’activité de formation de PATRIE ART. Le dossier de présentation mentionne 53 grands ateliers de danse et plus de 3 000 jeunes formés aux métiers des arts. Lors de la Nuit du Patrimoine acte 9, un atelier de percussions a accueilli 20 enfants de 6 à 14 ans (rapport NDP, mai 2025).',
+                    'Les ateliers de danse et de percussions sont le cœur de l’activité de formation de PATRIE ART. Le dossier de présentation mentionne 53 grands ateliers de danse et plus de 3 000 jeunes formés aux métiers des arts. Lors de la Nuit du Patrimoine de mai 2025, un atelier de percussions a accueilli 20 enfants de 6 à 14 ans (rapport de la Nuit du Patrimoine, mai 2025).',
                 ],
-                'source' => 'Dossier de présentation ; rapport NDP acte 9 (mai 2025)',
+                'source' => 'Dossier de présentation ; rapport de la Nuit du Patrimoine', 'date_source' => 'non daté ; mai 2025', 'statut_verification' => 'publiable',
             ],
             [
                 'slug' => '10000-km-de-culture',
@@ -146,7 +166,7 @@ final class SiteContent
                 'text' => [
                     '« 10 000 km de culture » est l’un des programmes itinérants de PATRIE ART. Le dossier de présentation indique qu’il couvre 43 % du territoire. Nous publierons ici le détail des étapes dès qu’il aura été validé par l’équipe.',
                 ],
-                'source' => 'Dossier de présentation de l’association',
+                'source' => 'Dossier de présentation de l’association', 'date_source' => 'non daté', 'statut_verification' => 'publiable',
             ],
             [
                 'slug' => 'dansons-lopacite',
@@ -160,7 +180,7 @@ final class SiteContent
                 'text' => [
                     '« Dansons l’Opacité » est présenté par l’association comme un projet à venir, lauréat annoncé de l’appel AOCA 2026. Il réunirait 7 artistes — 3 du Cameroun, 2 du Sénégal et 2 du Tchad — sur 5 territoires. Les dates et les lieux seront publiés ici dès leur confirmation.',
                 ],
-                'source' => 'Annonce publique de l’association (2026)',
+                'source' => 'Annonce publique de l’association', 'date_source' => '2026', 'statut_verification' => 'publiable',
             ],
         ];
     }
@@ -168,18 +188,18 @@ final class SiteContent
     /** @return array<int,array<string,mixed>> */
     public static function events(): array
     {
-        return [
+        return self::publies([
             [
-                'slug' => 'nuit-du-patrimoine-acte-9',
-                'title' => 'Nuit du Patrimoine — Acte 9',
-                'kind' => 'passé',
+                'slug' => 'nuit-du-patrimoine-2025',
+                'title' => 'Nuit du Patrimoine — mai 2025',
+                'kind' => 'passe',
                 'when' => 'Du 5 au 10 mai 2025',
                 'where' => '7 sites à Douala et Yaoundé',
                 'image' => '/images/Nuit_du_patrimoine_8.webp',
                 'alt' => 'Public et artistes pendant la Nuit du Patrimoine',
                 'excerpt' => 'Spectacles, conférence, masterclasses et concert autour des chefferies traditionnelles.',
                 'programme' => ['Spectacles et concerts sur les sept sites', 'Conférence sur les chefferies traditionnelles', 'Masterclass de danse avec le chorégraphe Stan Aynie (20 danseurs sélectionnés)', 'Concert à l’Espace Bolongi — plus de 220 spectateurs', 'Atelier de percussions pour 20 enfants de 6 à 14 ans'],
-                'source' => 'Rapport de la Nuit du Patrimoine, acte 9 (mai 2025)',
+                'source' => 'Rapport de la Nuit du Patrimoine', 'date_source' => 'mai 2025', 'statut_verification' => 'publiable',
             ],
             [
                 'slug' => 'dansons-lopacite',
@@ -191,9 +211,9 @@ final class SiteContent
                 'alt' => 'Spectacle de danse sur scène',
                 'excerpt' => 'Projet annoncé comme lauréat AOCA 2026 : 7 artistes, 5 territoires.',
                 'programme' => ['Programmation en cours de confirmation. Contactez-nous pour être informé des dates.'],
-                'source' => 'Annonce publique de l’association (2026)',
+                'source' => 'Annonce publique de l’association', 'date_source' => '2026', 'statut_verification' => 'publiable',
             ],
-        ];
+        ]);
     }
 
     /** @return array<int,array<string,mixed>> */
@@ -235,10 +255,11 @@ final class SiteContent
                 'cover' => '/images/Ateliers.jpg',
                 'alt' => 'Atelier artistique de PATRIE ART',
                 'intro' => 'Transmettre les gestes : danse, percussions et histoire.',
+                // « PA NPD X (1).jpg » (enfants identifiables, consentement unknown au manifeste)
+                // retirée le 29 déc. 2026 : non publiée tant que le consentement n'est pas établi (lot 6).
                 'photos' => [
                     ['src' => '/images/Ateliers.jpg', 'alt' => 'Atelier artistique de PATRIE ART', 'credit' => $credit],
                     ['src' => '/images/Bilan.jpg', 'alt' => 'Représentation ou événement en espace public', 'credit' => $credit],
-                    ['src' => '/images/PA%20NPD%20X%20(1).jpg', 'alt' => 'Enfants lors d’une activité de PATRIE ART', 'credit' => $credit],
                 ],
             ],
             [
@@ -259,26 +280,27 @@ final class SiteContent
     /** @return array<int,array<string,mixed>> */
     public static function news(): array
     {
-        return [
+        return self::publies([
             [
-                'slug' => 'rapport-ndp-acte-9',
-                'title' => 'Nuit du Patrimoine acte 9 : le rapport est disponible',
+                'slug' => 'rapport-ndp-2025',
+                'title' => 'Nuit du Patrimoine de mai 2025 : le rapport est disponible',
                 'date' => 'Mai 2025',
                 'image' => '/images/Nuit_du_patrimoine_8.webp',
                 'alt' => 'Public et artistes pendant la Nuit du Patrimoine',
                 'lead' => 'Du 5 au 10 mai 2025, la Nuit du Patrimoine a rassemblé plus de 4 000 participants sur sept sites, autour des chefferies traditionnelles.',
-                'text' => ['Le rapport de l’acte 9 documente dix activités environ, plus de 40 artistes et groupes, une quinzaine de bénévoles, une masterclass de 20 danseurs avec le chorégraphe Stan Aynie, un concert de plus de 220 spectateurs à l’Espace Bolongi et un atelier de percussions pour 20 enfants. Les partenaires cités sont l’Institut français du Cameroun, la Mairie de Douala, la Chefferie supérieure du canton de Deido, les Brasseries du Cameroun, la SGMC et le Port autonome de Douala.'],
-                'source' => 'Rapport de la Nuit du Patrimoine, acte 9 (mai 2025)',
+                'text' => ['Le rapport documente dix activités environ, plus de 40 artistes et groupes, une quinzaine de bénévoles, une masterclass de 20 danseurs avec le chorégraphe Stan Aynie, un concert de plus de 220 spectateurs à l’Espace Bolongi et un atelier de percussions pour 20 enfants. Les partenaires cités sont l’Institut français du Cameroun, la Mairie de Douala, la Chefferie supérieure du canton de Deido, les Brasseries du Cameroun, la SGMC et le Port autonome de Douala.'],
+                'source' => 'Rapport de la Nuit du Patrimoine', 'date_source' => 'mai 2025', 'statut_verification' => 'publiable',
             ],
             [
+                // Budget/périmètre À VALIDER au registre : article conservé, non publié.
                 'slug' => 'batir-le-commun-2024-2025',
                 'title' => 'Bâtir le Commun : quinze mois de coopération culturelle',
                 'date' => '2024-2025',
                 'image' => '/images/B%C3%A2tir%20le%20Commun.jpg',
                 'alt' => 'Visuel du festival Bâtir le Commun',
                 'lead' => 'Le projet Bâtir le Commun a relié le Cameroun, la France et l’Allemagne pendant quinze mois.',
-                'text' => ['Selon la fiche synthétique de l’association, le projet Bâtir le Commun (2024-2025) a été mené au Cameroun, en France et en Allemagne, avec un budget de 318 000 € sur quinze mois.'],
-                'source' => 'Fiche synthétique de l’association',
+                'text' => ['Projet documenté au dossier de présentation. Détail à confirmer avant publication.'],
+                'source' => 'Dossier de présentation de l’association', 'date_source' => 'non daté', 'statut_verification' => 'a_valider',
             ],
             [
                 'slug' => 'dansons-lopacite-annonce',
@@ -288,22 +310,22 @@ final class SiteContent
                 'alt' => 'Événement de PATRIE ART en espace public',
                 'lead' => 'L’association a annoncé son projet « Dansons l’Opacité », présenté comme lauréat AOCA 2026.',
                 'text' => ['Le projet annoncé réunirait 7 artistes — 3 du Cameroun, 2 du Sénégal et 2 du Tchad — sur 5 territoires. Les dates et lieux seront publiés sur cette page dès leur confirmation.'],
-                'source' => 'Annonce publique de l’association (2026)',
+                'source' => 'Annonce publique de l’association', 'date_source' => '2026', 'statut_verification' => 'publiable',
             ],
-        ];
+        ]);
     }
 
-    /** @return array<int,array{year:string,title:string,text:string,source:string}> */
+    /** @return array<int,array{year:string,title:string,text:string,source:string,date_source:string,statut_verification:string}> */
     public static function history(): array
     {
-        return [
-            ['year' => '2011', 'title' => 'Création de PATRIE ART', 'text' => 'L’association est créée à Douala, au Cameroun, pour préserver et transmettre le patrimoine culturel camerounais.', 'source' => 'Décision du porteur, 6 décembre 2026'],
-            ['year' => '2017 et 2020', 'title' => 'Distinctions « meilleur projet culturel d’entrepreneuriat jeune »', 'text' => 'Le dossier de présentation mentionne deux distinctions reçues en 2017 et 2020.', 'source' => 'Dossier de présentation de l’association'],
-            ['year' => '2022', 'title' => 'Prix PISCA et présence en France', 'text' => 'Le dossier de présentation mentionne le Prix PISCA 2022 (Ambassade de France) et une présence de l’association en France depuis 2022.', 'source' => 'Dossier de présentation de l’association'],
-            ['year' => '2024-2025', 'title' => 'Bâtir le Commun', 'text' => 'Projet de coopération culturelle entre le Cameroun, la France et l’Allemagne, sur quinze mois (318 000 € selon la fiche synthétique).', 'source' => 'Fiche synthétique de l’association'],
-            ['year' => 'Mai 2025', 'title' => 'Nuit du Patrimoine, acte 9', 'text' => 'Neuf éditions de la Nuit du Patrimoine au total ; l’acte 9 (5-10 mai 2025) a rassemblé plus de 4 000 participants sur sept sites.', 'source' => 'Rapport NDP, mai 2025'],
-            ['year' => '2026', 'title' => 'Dansons l’Opacité (annoncé)', 'text' => 'Projet annoncé comme lauréat AOCA 2026, réunissant 7 artistes du Cameroun, du Sénégal et du Tchad.', 'source' => 'Annonce publique de l’association'],
-        ];
+        return self::publies([
+            ['year' => '2011', 'title' => 'Création de PATRIE ART', 'text' => 'L’association est créée à Douala, au Cameroun, pour préserver et transmettre le patrimoine culturel camerounais.', 'source' => 'Décision du porteur', 'date_source' => '6 décembre 2026', 'statut_verification' => 'publie'],
+            // Distinctions 2017/2020 et Prix PISCA 2022 : À VALIDER (justificatifs à demander) — non publiés.
+            ['year' => '2017 et 2020', 'title' => 'Distinctions reçues', 'text' => 'Distinctions mentionnées au dossier de présentation.', 'source' => 'Dossier de présentation', 'date_source' => 'non daté', 'statut_verification' => 'a_valider'],
+            ['year' => '2022', 'title' => 'Prix PISCA', 'text' => 'Prix mentionné au dossier de présentation.', 'source' => 'Dossier de présentation', 'date_source' => 'non daté', 'statut_verification' => 'a_valider'],
+            ['year' => 'Mai 2025', 'title' => 'Nuit du Patrimoine', 'text' => 'L’édition de mai 2025 (5-10 mai) a rassemblé plus de 4 000 participants sur sept sites autour des chefferies traditionnelles.', 'source' => 'Rapport de la Nuit du Patrimoine', 'date_source' => 'mai 2025', 'statut_verification' => 'publiable'],
+            ['year' => '2026', 'title' => 'Dansons l’Opacité (annoncé)', 'text' => 'Projet annoncé comme lauréat AOCA 2026, réunissant 7 artistes du Cameroun, du Sénégal et du Tchad.', 'source' => 'Annonce publique de l’association', 'date_source' => '2026', 'statut_verification' => 'publiable'],
+        ]);
     }
 
     /** @return array<string,mixed>|null */

@@ -8,7 +8,7 @@
 </section>
 <section class="section">
   <div class="container split">
-    <figure class="photo reveal" data-parallax="0.05">
+    <figure class="photo reveal">
       <img src="<?= $b ?>/images/Patrimoine.jpg" alt="Spectacle de danse ou de musique sur scène" width="1200" height="800" loading="lazy">
       <figcaption>Sur scène · Photographie : PATRIE ART</figcaption>
     </figure>
@@ -31,7 +31,7 @@
     <h2 class="reveal d1">Des résultats sourcés</h2>
     <ul class="stats">
       <?php foreach ($indicators as $s): ?>
-        <li class="stat reveal"><span class="stat-value" data-count="<?= (int) ($s['count'] ?? 0) ?>" data-suffix="<?= $e($s['suffix'] ?? '') ?>" aria-label="<?= $e($s['value']) ?>"><?= $e($s['value']) ?></span><span class="stat-label"><?= $e($s['label']) ?></span><span class="stat-source">Source : <?= $e($s['source']) ?></span></li>
+        <li class="stat reveal"><span class="stat-value" data-count="<?= (int) ($s['count'] ?? 0) ?>" data-suffix="<?= $e($s['suffix'] ?? '') ?>" aria-label="<?= $e($s['value']) ?>"><?= $e($s['value']) ?></span><span class="stat-label"><?= $e($s['label']) ?></span><span class="stat-source">Source : <?= $e($s['source']) ?> · <?= $e($s['date'] ?? '') ?></span></li>
       <?php endforeach; ?>
       <li class="stat reveal"><span class="stat-value"><?= $e($years) ?> ans</span><span class="stat-label">d’activité culturelle</span><span class="stat-source">Depuis <?= $e($founded) ?></span></li>
     </ul>

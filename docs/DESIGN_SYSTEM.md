@@ -52,3 +52,28 @@ Cibles ≥ 44 px, focus visible, contrastes AA, `lang="fr"`, titres hiérarchis�
 
 ## 7. Statut d'implémentation
 Jetons : **fait** (`tokens.css`). Composants CSS, gabarits PHP, pages : Phase 5. Maquettes (`WIREFRAMES.md`, `COMPONENTS.md`) : à produire ensuite.
+
+### Mise à jour lots 2-3 (29 déc. 2026)
+- Échelle typographique alignée sur le plan : 14/16/18/22/32/48/72 px (`--fs-0` → `--fs-6`, fluide pour les titres). Contrastes mesurés par script le 29 déc. 2026 : 8 paires texte ≥ 4,5:1 (texte secondaire/ivoire 5,56:1, blanc/vert 5,27:1, terre/marron 4,60:1, erreur 6,48:1…).
+- Menu mobile : panneau **plein écran** (sous l'en-tête collant, fermeture Échap, CTA en bas).
+
+## 8. États des composants (lot 3, 29 déc. 2026)
+Chaque composant ci-dessous est implémenté dans `assets/css/components.css` avec les états indiqués ; « — » = état sans objet pour ce composant (documenté comme tel).
+
+| Composant | Défaut | Survol | Focus | Actif | Désactivé | Chargement | Erreur |
+|---|---|---|---|---|---|---|---|
+| Bouton primaire/secondaire/tertiaire | ✓ | reflet + soulèvement | anneau 3 px (`:focus-visible`) | enfoncé | opacité + `aria-disabled` | `aria-busy` : opacité + « … » | — (pas d'erreur sur un bouton) |
+| Champ de formulaire | ✓ | bordure | bordure renforcée + anneau | rempli (état natif) | opacité réduite | — (soumission native, retour serveur) | bordure `--c-error` + fond + message texte sous le champ |
+| Carte projet/événement/article | ✓ | soulèvement + zoom image + flèche | `:focus-within` visible sur le lien | — | — (carte masquée si non publiée) | image `loading="lazy"` + dimensions fixes | — |
+| Carte personne | ✓ | soulèvement + zoom portrait | — (non cliquable) | — | — | — | — (rendue seulement avec consentement) |
+| Carte partenaire | ✓ (logo grisé) | couleur + soulèvement | — | — | — | `loading="lazy"` | — |
+| Navigation desktop | ✓ | soulignement animé | soulignement + anneau | page courante soulignée | — | — | — |
+| Navigation mobile | bouton Menu | — | anneau sur le bouton | panneau plein écran ouvert | — | — | fermeture Échap (JS) |
+| Bandeau de statut (alertes) | info / succès / avertissement / erreur avec icône | — | — | — | — | — | `role="status"`/`alert` selon le cas |
+| Visionneuse | fermée | boutons d'action | focus piégé, focus restauré à la fermeture | image courante + légende `aria-live` | — | — | — |
+| Fil d'Ariane | ✓ | souligné | anneau | page courante (`aria-current`) | — | — | — |
+| Pagination | ✓ | fond marron + soulèvement | anneau | page courante (vert, `aria-current`) | grisé, non cliquable | — | — |
+| Filtres | puces + `<select>` | — | anneau | valeur conservée dans l'URL | — | recharge serveur (GET) | valeur invalide ignorée (retour liste complète) |
+| Hero | affiche photo (LCP) | — | — | vidéo différée si conditions réunies | affiche seule si reduced-motion / économie de données | — | vidéo retirée par JS si lecture impossible |
+
+Aucune parallaxe continue (décision du 29 déc. 2026) : les révélations au défilement et les transitions ci-dessus sont les seuls mouvements, tous coupés par `prefers-reduced-motion`.

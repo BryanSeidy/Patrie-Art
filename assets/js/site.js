@@ -72,29 +72,9 @@
     counters.forEach(function (el) { co.observe(el); });
   }
 
-  /* Parallaxe douce sur les photographies (désactivée si mouvement réduit) */
-  var parallaxEls = document.querySelectorAll('[data-parallax]');
-  if (!reduced && parallaxEls.length) {
-    var ticking = false;
-    function updateParallax() {
-      ticking = false;
-      var vh = window.innerHeight;
-      parallaxEls.forEach(function (el) {
-        var img = el.querySelector('img');
-        if (!img) return;
-        var r = el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        var offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute('data-parallax')) * 3;
-        offset = Math.max(-28, Math.min(28, offset));
-        img.style.transform = 'translateY(' + offset.toFixed(1) + 'px) scale(1.12)';
-      });
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(updateParallax); }
-    }, { passive: true });
-    window.addEventListener('resize', updateParallax);
-    updateParallax();
-  }
+  /* Aucune parallaxe continue en V1 (décision du porteur, 29 déc. 2026) :
+     l'immersion passe par les révélations, la vidéo différée et les
+     séquences narratives du lot 5. */
 
   /* Filet de sécurité : si l'observateur ne répond pas (onglet en arrière-plan
      prolongé, moteur limité), on révèle ce qui est déjà dans la fenêtre. */

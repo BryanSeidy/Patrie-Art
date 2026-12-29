@@ -6,7 +6,7 @@
       <p class="eyebrow reveal"><?= $e($article['date']) ?></p>
       <h1 class="reveal d1"><?= $e($article['title']) ?></h1>
       <p class="lead-dark reveal d2"><?= $e($article['lead']) ?></p>
-      <figure class="photo reveal d2" data-parallax="0.04">
+      <figure class="photo reveal d2">
         <img src="<?= $b ?><?= $e($article['image']) ?>" alt="<?= $e($article['alt']) ?>" width="1200" height="800" loading="lazy">
         <figcaption>Photographie : PATRIE ART</figcaption>
       </figure>

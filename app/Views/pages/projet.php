@@ -16,7 +16,7 @@
       </p>
       <p class="note">Source : <?= $e($project['source']) ?></p>
     </div>
-    <figure class="photo reveal d1" data-parallax="0.05">
+    <figure class="photo reveal d1">
       <img src="<?= $b ?><?= $e($project['image']) ?>" alt="<?= $e($project['alt']) ?>" width="1200" height="800" loading="lazy">
       <figcaption>Photographie : PATRIE ART</figcaption>
     </figure>

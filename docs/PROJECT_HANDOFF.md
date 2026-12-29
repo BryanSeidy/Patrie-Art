@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF — MÉMOIRE OPÉRATIONNELLE DU PROJET PATRIE ART
 
-Mis à jour : 29 décembre 2026 (session Claude — consolidation documentaire P0, décisions parallaxe et classement des contradictions)
+Mis à jour : 29 décembre 2026 (session OpenCode — lots 0 à 3 du plan d'implémentation exécutés ; parallaxe retirée)
 Rôle de ce fichier : **point d'entrée unique** pour tout agent (Claude, OpenCode, autre) qui reprend le projet. Il ne remplace pas les documents de référence ; il dit où en est le projet, ce qui est fait, ce qui reste, et ce qui bloque.
 Règle : toute affirmation marquée « fait » a une preuve ; « testé » signifie qu'une commande ou un contrôle a réellement été exécuté. Le reste est « envisagé » ou « à faire ».
 
@@ -19,7 +19,7 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 |---|---|---|
 | P0 — Documentation stratégique | 10 documents P0 + 5 documents photo (addendum) | **Rédigés, consolidés et commités** (`ed40015`, 29 déc. 2026) ; relecture porteur partielle : parallaxe et classement des contradictions validés |
 | P1 — Audit du dépôt et du visuel | `AUDIT_INITIAL.md`, `CONTENT_INVENTORY.md`, `PHOTOGRAPHIC_ASSET_CATALOG.md` | Fait |
-| P2 — Implémentation code | Lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` | **Envisagée** — aucune modification de code dans cette session |
+| P2 — Implémentation code | Lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` | **Lots 0 à 3 faits** (29 déc. 2026, OpenCode) : contenus sourcés avec statuts du registre, tokens/échelle typo, composants+états documentés, parallaxe retirée (avance lot 5). Tests : 54 vérifications OK. Lots 4 à 11 à faire |
 | P3 — Recette | Tests + captures | À faire (après implémentation) |
 
 **Aucun code n'a été modifié dans cette session.** Les 16 nouveaux documents Markdown et les 2 fichiers modifiés (`AGENTS.md`, `docs/DECISIONS.md`) ont été commités le 29 déc. 2026 dans `ed40015` sur `feature/site-complet` ; `git status --short` est vide après le commit.
@@ -77,6 +77,15 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 - Aucune modification de code applicatif, aucune migration, aucun test PHP relancé (modification documentaire uniquement ; derniers résultats disponibles : 22 déc. 2026, voir §9).
 - Aucune relecture complète du porteur (validation partielle : parallaxe et classement des contradictions, 29 déc. 2026).
 - Aucun entretien utilisateur réalisé (personas = hypothèses).
+
+### 5.6 Session OpenCode du 29 déc. 2026 — lots 0 à 3 (preuves)
+- Lot 0 : branche `feature/site-complet`, arbre propre, `legacy/send-mail.php` présent, baseline 45 tests OK avant modification. **GO** pour la suite (voir §10).
+- Lot 1 : `app/Domain/SiteContent.php` — chaque enregistrement porte `source`, `date_source`, `statut_verification` ; filtrage `publies()` (les À VALIDER restent dans le fichier, jamais rendus). Concrètement retirés de la publication : projet + article « Bâtir le Commun » (budget/périmètre À VALIDER — fiche publique → 404, vérifié par test), distinctions 2017/2020 et Prix PISCA (À VALIDER), indicateur « 9 éditions » (remplacé par « 53 grands ateliers », PUBLIABLE), mentions « acte 9 » remplacées par « édition de mai 2025 » (année+thème, en attendant l'arbitrage acte↔édition du porteur), photo « PA NPD X (1) » (enfants, consentement unknown) retirée de l'album Ateliers. Chiffres affichés : source + date désormais rendues (« Source : … · mai 2025 / non daté »).
+- Lot 2 : `tokens.css` — échelle 14/16/18/22/32/48/72 px ; contrastes mesurés par script exécuté : 8/8 paires ≥ 4,5:1 (détail dans `TEST_REPORT.md`).
+- Lot 3 : `components.css` — menu mobile **plein écran**, état `aria-busy` des boutons, composants pagination et carte personne ajoutés ; états de tous les composants documentés dans `DESIGN_SYSTEM.md` §8. Parallaxe retirée partout (9 attributs démo supprimés des gabarits, bloc JS et règle CSS morte retirés — avance du lot 5, décision porteur du 29 déc.).
+- Tests : `php tests/run.php` → **54 vérifications OK** ; `php -l` OK sur les fichiers modifiés. Crawl/Lighthouse non relancés (voir `TEST_REPORT.md`, section 29 déc.).
+- **Écart signalé** : la Fondation SGMC est classée À VALIDER dans `FACT_CHECK_REGISTER.md` mais confirmée par le porteur dans le prompt maître (§3). Décision porteur conservée (SGMC reste affichée) en attendant sa réponse — question listée §11.
+- Fichiers modifiés : `app/Domain/SiteContent.php`, `app/Http/PageController.php`, `app/Core/Request.php` (inchangé ce lot), gabarits `app/Views/pages/{home,association,axe,article,evenement,projet,soutenir,partenaires}.php`, `assets/css/{tokens,components}.css`, `assets/js/site.js`, `tests/run.php`, `docs/{DESIGN_SYSTEM,TEST_REPORT,PROJECT_HANDOFF}.md`.
 
 ### 5.5 Consolidation du 29 déc. 2026
 - Décision porteur : **aucune parallaxe continue en V1** ; immersion par storytelling visuel, scrollytelling, séquences narratives, transitions et interactions (`IMMERSIVE_EXPERIENCE.md` §2 bis, `CREATIVE_DIRECTION.md` §4, `DECISIONS.md`).
@@ -143,7 +152,7 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 - Fichier vectoriel du logo : à demander (logo reconstitué depuis la charte).
 
 ### 8.3 Points techniques à traiter par OpenCode
-- **Parallaxe** : décision tranchée (aucune parallaxe continue). Au lot 5 : retirer les effets de parallaxe existants et implémenter au moins trois séquences narratives de `IMMERSIVE_EXPERIENCE.md` §2 bis (chapitres numérotés, scène pleine largeur avec légende, frise des éditions, filet animé, mots-clés, zoom léger).
+- **Parallaxe** : décision tranchée (aucune parallaxe continue) et **effets retirés le 29 déc. 2026** (lots 0-3 OpenCode, avance du lot 5). Reste au lot 5 : implémenter au moins trois séquences narratives de `IMMERSIVE_EXPERIENCE.md` §2 bis (chapitres numérotés, scène pleine largeur avec légende, frise des éditions, filet animé, mots-clés, zoom léger).
 - `docs/GITHUB_Tok.txt` (hors dépôt) : jeton à révoquer ; **ne jamais lire, reproduire ni committer** ce fichier.
 - Vérifier le site actuel (chiffres à `0` dans le HTML) avant d'affirmer ce constat en SEO.
 
@@ -156,14 +165,16 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 | Vérification handoff suivi | `git ls-files docs/PROJECT_HANDOFF.md` | `docs/PROJECT_HANDOFF.md` suivi ; `git check-ignore` → non ignoré | 29 déc. 2026 |
 | Greps de cohérence docs | voir §5.3 | Conformes (aucun résidu) | 29 déc. 2026 |
 | Greps parallaxe | `grep -n -i parallax` sur les docs | Toutes les mentions alignées sur la décision du 29 déc. 2026 | 29 déc. 2026 |
-| Suite PHP | `php tests/run.php` | **Non relancé** (modification documentaire uniquement). Dernier résultat disponible : **45 vérifications OK** ; `tests/crawl.php` : 69 URL, 40 pages HTML, aucun lien cassé ; Lighthouse accueil : accessibilité 100, bonnes pratiques 100, SEO 100 ; charge initiale 227 Ko hors vidéo (`TEST_REPORT.md`, section du 22 déc. 2026, commit `4b607b9`) | 22 déc. 2026 |
+| Suite PHP | `php tests/run.php` | **54 vérifications OK** (lots 0-3 : routes, aucun contenu À VALIDER rendu, 404 sur fiche à valider, parallaxe absente, CSP) ; `php -l` OK sur fichiers modifiés ; contrastes 8/8 ≥ 4,5:1 (script temporaire mesurant les paires des jetons) | 29 déc. 2026 |
+| Suite PHP (historique) | `php tests/run.php` | 45 vérifications OK ; `tests/crawl.php` : 69 URL, 40 pages HTML, aucun lien cassé ; Lighthouse accueil : accessibilité 100, bonnes pratiques 100, SEO 100 ; charge initiale 227 Ko hors vidéo (`TEST_REPORT.md`, section du 22 déc. 2026, commit `4b607b9`) | 22 déc. 2026 |
 
 ## 10. Prochaines actions prioritaires (dans l'ordre)
 
 1. **Porteur** : répondre aux validations restantes (`FACT_CHECK_REGISTER.md` §7) — en priorité l'arbitrage unique sur la numérotation NDP, le statut juridique/RCCM/adresse, les téléphones, HelloAsso, les réseaux.
 2. **Porteur** : valider la promesse de marque, la direction par page et les séquences de scrollytelling.
 3. **Claude** : mettre à jour les docs après ces réponses ; aucune nouvelle validation n'est demandée pour la parallaxe ni pour la graphie du nom (tranchées).
-4. **OpenCode** : exécuter les lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` — commencer par les lots 0 à 3 (état, contenus sourcés, tokens, composants), puis le lot 5 (immersion : retrait de la parallaxe + séquences narratives), puis le lot 6 (images). Rendre compte selon le format du §3 du plan ; mettre à jour `TEST_REPORT.md` et ce fichier après chaque lot.
+4. **OpenCode** : lots 0 à 3 **faits** (29 déc. 2026). Suite : lot 4 (structure des 25 URL — l'essentiel existe déjà via `SiteContent`, reste à aligner gabarits/états vides), lot 5 (séquences narratives §2 bis — parallaxe déjà retirée), lot 6 (images via `MediaService` + droits/consentement), lot 7 (SEO : sitemap/JSON-LD existent, reste le contrôle `BreadcrumbList`), lots 8-9 (formulaires dédiés, HelloAsso si URL confirmée), lot 10 (administration), lot 11 (recette complète dont crawl + captures). Rendre compte selon le format du §3 du plan ; mettre à jour `TEST_REPORT.md` et ce fichier après chaque lot.
+   - **GO/NO-GO du lot 0 (29 déc. 2026)** : GO — dépôt propre et testé (45→54 vérifications), architecture viable telle quelle, aucun bloquant technique ; seuls blocages = informations métier en attente du porteur (§11), traitées par non-publication.
 5. **Claude** : revue lot par lot avec `QUALITY_REVIEW.md` §3.
 
 ## 11. Ce qui reste attendu du porteur (liste courte)
@@ -174,6 +185,7 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 - Date de mise à jour du dossier institutionnel ; accord de publication de la devise et des valeurs.
 - Graphie officielle du fondateur ; accords individuels équipe (nom + photo).
 - Justificatifs des distinctions ; accord d'usage des logos de partenaires.
+- Fondation SGMC : confirmer le statut actif du partenariat (registre P0 = À VALIDER ; prompt maître = confirmé — écart signalé le 29 déc. 2026, SGMC reste affichée en attendant).
 - Autorisations photo (mineurs, photographes filigranés) ; registre de consentement.
 - Fichier vectoriel du logo ; accès aux originaux Drive retenus.
 - Affiche ateliers : le Gmail et le téléphone affichés sont-ils encore valides ?

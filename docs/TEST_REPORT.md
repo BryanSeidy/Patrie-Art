@@ -84,5 +84,21 @@ Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px �
 - Pages publiques alimentées par `SiteContent` (données sourcées du dépôt) en attendant les lots 1-2 (services + administration complète + import `MediaService`) : les images servies sont les originaux de `images/` raisonnablement dimensionnés (< 300 Ko pour celles mises en avant), pas encore les variantes `uploads/`.
 - SMTP réel, `.htaccess` Apache réel et PHP 8.0 du porteur : non exécutés ici (PHP 8.5 CLI local).
 
+## Lots 0 à 3 du plan d'implémentation (29 déc. 2026, branche `feature/site-complet`)
+| Test | Résultat |
+|---|---|
+| Lot 0 : branche, arbre propre, `legacy/send-mail.php` présent, baseline | `feature/site-complet` (2 commits docs en avance sur origin) ; arbre propre ; `php tests/run.php` = 45 OK avant modifications |
+| Lot 1 : aucun élément À VALIDER/BLOQUÉ rendu — budget Bâtir le Commun (318 000 €), « 9 éditions », distinctions/PISCA, article associé | Vérifié par tests ajoutés (54 au total) : absents du HTML de `/`, `/projets`, `/association/histoire`, `/actualites` (2 articles publiés) ; `/projets/batir-le-commun` → 404 public ; numérotation NDP neutralisée (« édition de mai 2025 », année+thème) en attendant l'arbitrage du porteur |
+| Lot 1 : photo « PA NPD X (1) » (enfants identifiables, consentement unknown) | Retirée de l'album Ateliers (vérifié par test) |
+| Lot 2 : échelle 14/16/18/22/32/48/72 appliquée ; contrastes mesurés (script temporaire exécuté) | 8/8 paires ≥ 4,5:1 (min : terre/marron 4,60:1) ; aucune police externe, aucun `style=` inline (test existant) |
+| Lot 3 : états documentés (`DESIGN_SYSTEM.md` §8) ; menu mobile plein écran ; pagination + carte personne + bouton `aria-busy` ajoutés en CSS | CSS en place ; menu plein écran non vérifié visuellement (voir limite ci-dessous) |
+| Parallaxe retirée (avance du lot 5, décision porteur 29 déc.) | 0 occurrence `data-parallax` dans `app/`+`assets/` (test : accueil sans attribut) ; bloc JS et règle CSS morte supprimés |
+| `php -l` sur fichiers modifiés | OK |
+
+### Non vérifié dans cette passe
+- Rendu visuel navigateur (la capture était impossible le 22 déc. dans l'onglet intégré ; menu plein écran et nouvelle échelle typo vérifiés par code/CSS, pas à l'œil) — à contrôler sous WAMP.
+- `tests/crawl.php` et Lighthouse non relancés le 29 déc. (modifications de contenu sans changement de liens hors slug événement renommé, couvert par `run.php` ; le crawl reste à rejouer au lot 11).
+- SQL/DB non touchés (lot 1 en fichier, administration = lot 10).
+
 ### Reste à faire (lots du prompt maître non traités dans cette passe)
 Lot 1 (services de contenu), lot 2 (administration CRUD complète), lot 4 avancé (formulaires spécialisés dédiés — le formulaire de contact unique à 7 types couvre déjà les parcours), lot 5 (seeds + import photos en base), fin du lot 6 (déclaration de don en base + écran de confirmation ; la page `/soutenir` masque le bouton tant que `donate.helloasso_url` est vide), fin du lot 9 (guides ADMIN/DEPLOYMENT/CONTENT), lot 10 (déplacement du reste des restes WordPress vers `legacy/`).

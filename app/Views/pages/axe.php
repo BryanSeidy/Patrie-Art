@@ -7,7 +7,7 @@
       <h1 class="reveal d1"><?= $e($axe['title']) ?></h1>
       <p class="lead-dark reveal d2"><?= $e($axe['long']) ?></p>
     </div>
-    <figure class="photo reveal d1" data-parallax="0.05">
+    <figure class="photo reveal d1">
       <img src="<?= $b ?><?= $e($axe['image']) ?>" alt="<?= $e($axe['alt']) ?>" width="1200" height="800" loading="lazy">
       <figcaption>Photographie : PATRIE ART</figcaption>
     </figure>

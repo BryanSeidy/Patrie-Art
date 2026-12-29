@@ -36,10 +36,12 @@
 .main-nav a:not(.btn):hover,.main-nav a[aria-current="page"]{border-bottom-color:var(--action)}
 @media (max-width:760px){
   .js .nav-toggle{display:inline-flex;align-items:center}
-  .js .main-nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:var(--s-3)}
-  .js .main-nav.is-open{display:flex}
-  .js .main-nav ul{flex-direction:column;gap:0}
-  .js .main-nav .btn{width:100%}
+  .js .main-nav{display:none}
+  /* Menu mobile plein écran (lot 3) : sous l'en-tête collant (z 50) pour garder le bouton Fermer accessible */
+  .js .main-nav.is-open{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:var(--s-2);background:var(--c-ivory);padding:5.5rem var(--gutter) var(--s-5);overflow-y:auto}
+  .js .main-nav.is-open ul{flex-direction:column;gap:0}
+  .js .main-nav.is-open ul a:not(.btn){font-family:var(--font-display);font-size:var(--fs-3);padding-block:var(--s-2);border-bottom:1px solid var(--border)}
+  .js .main-nav.is-open .btn{width:100%;margin-top:auto}
 }
 
 /* Hero */
@@ -207,7 +209,6 @@
 .photo{overflow:hidden;border-radius:var(--r-m)}
 .photo img{transition:transform .8s var(--ease)}
 .photo:hover img{transform:scale(1.045)}
-.photo img.is-parallaxed{transform:none}
 .diptych{position:relative;padding-bottom:3.5rem}
 .diptych-main{width:84%}
 .diptych-small{position:absolute;right:0;bottom:0;width:40%;transform:rotate(2.5deg);box-shadow:var(--shadow-2);border:6px solid var(--c-white)}
@@ -309,3 +310,22 @@
 .lb-next{right:1rem;top:50%;transform:translateY(-50%)}
 .lb-next:hover{transform:translateY(-50%) scale(1.08)}
 @media (max-width:700px){.lightbox{padding:var(--s-4) var(--s-2)}.lb-prev{left:.4rem}.lb-next{right:.4rem}.lb-figure{max-width:96vw}}
+
+/* ===== Lot 3 : états et composants complémentaires ===== */
+/* Bouton en chargement : libellé conservé, retour visuel immédiat (DESIGN_SYSTEM §3) */
+.btn[aria-busy="true"]{opacity:.65;pointer-events:none;cursor:progress}
+.btn[aria-busy="true"]::after{content:"…";margin-left:.5rem;animation:cue 1.2s var(--ease) infinite}
+/* Pagination numérotée + précédent/suivant (aria-current sur la page courante) */
+.pagination{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;margin-top:var(--s-5)}
+.pagination a,.pagination .page-current{display:inline-grid;place-items:center;min-width:var(--tap);min-height:var(--tap);padding:.4rem .8rem;border-radius:999px;border:1.5px solid var(--c-brown-900);font-weight:700;text-decoration:none;color:var(--c-brown-900);transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.pagination a:hover{background:var(--c-brown-900);color:var(--c-ivory);transform:translateY(-2px)}
+.pagination .page-current{background:var(--c-green-600);border-color:var(--c-green-600);color:var(--c-white);cursor:default}
+.pagination .page-disabled{opacity:.45;cursor:not-allowed}
+/* Carte personne : portrait carré, nom, fonction — rendue seulement avec consentement (lot équipe) */
+.person-card{background:var(--c-white);border:1px solid var(--border);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-1);transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
+.person-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-2)}
+.person-card img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .7s var(--ease)}
+.person-card:hover img{transform:scale(1.05)}
+.person-body{padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-1)}
+.person-name{font-family:var(--font-display);font-size:var(--fs-3);font-weight:600;color:var(--c-brown-900)}
+.person-role{color:var(--c-green-700);font-weight:700}

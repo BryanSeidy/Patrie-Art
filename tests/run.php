@@ -69,7 +69,7 @@ $_SERVER['REQUEST_URI'] = '/contact';
 check('Racine : aucun préfixe', Request::fromGlobals()->path === '/contact' && \App\Core\Url::to('/x') === '/x');
 
 // Pages publiques multipages (lot 3) : routes, 404, redirections, sitemap, CSP
-$pages = ['/', '/association', '/association/histoire', '/association/partenaires', '/actions', '/actions/education-transmission', '/projets', '/projets/nuit-du-patrimoine', '/projets?axe=creation-diffusion', '/evenements', '/evenements/nuit-du-patrimoine-acte-9', '/galerie', '/galerie/ateliers', '/actualites', '/actualites/rapport-ndp-acte-9', '/sengager', '/soutenir', '/confidentialite', '/plan-du-site', '/mentions-legales'];
+$pages = ['/', '/association', '/association/histoire', '/association/partenaires', '/actions', '/actions/education-transmission', '/projets', '/projets/nuit-du-patrimoine', '/projets?axe=creation-diffusion', '/evenements', '/evenements/nuit-du-patrimoine-2025', '/galerie', '/galerie/ateliers', '/actualites', '/actualites/rapport-ndp-2025', '/sengager', '/soutenir', '/confidentialite', '/plan-du-site', '/mentions-legales'];
 foreach ($pages as $path) {
     $p = parse_url($path, PHP_URL_PATH);
     $query = [];
@@ -88,6 +88,20 @@ check('Accueil : script externe + JSON-LD uniquement', substr_count($home, '<scr
 check('Accueil : aucun gestionnaire inline', !str_contains($home, 'onclick=') && !str_contains($home, 'onerror='));
 $sitemap = \App\Core\Kernel::handle($mk('GET', '/sitemap.xml'))?->body ?? '';
 check('Sitemap : contient les fiches projets', str_contains($sitemap, '/projets/nuit-du-patrimoine') && str_contains($sitemap, '/galerie/ateliers'));
+
+// Lot 1 (29 déc. 2026) : aucun élément À VALIDER/BLOQUÉ du registre n'est rendu publiquement
+$projetsBody = \App\Core\Kernel::handle($mk('GET', '/projets'))?->body ?? '';
+check('Lot 1 : budget Bâtir le Commun non publié', !str_contains($projetsBody, '318 000') && !str_contains($projetsBody, 'Bâtir le Commun'));
+check('Lot 1 : fiche À VALIDER → 404 public', \App\Core\Kernel::handle($mk('GET', '/projets/batir-le-commun'))?->status === 404);
+$histoireBody = \App\Core\Kernel::handle($mk('GET', '/association/histoire'))?->body ?? '';
+check('Lot 1 : distinctions/PISCA non publiés', !str_contains($histoireBody, 'PISCA') && !str_contains($histoireBody, 'meilleur projet'));
+check('Lot 1 : « 9 éditions » non publié (numérotation à arbitrer)', !str_contains($histoireBody, '9 éditions') && !str_contains($home, 'data-count="9"'));
+check('Lot 1 : acte non numéroté dans les titres publics', !str_contains($home, 'acte 9') && !str_contains($projetsBody, 'acte 9'));
+$actusBody = \App\Core\Kernel::handle($mk('GET', '/actualites'))?->body ?? '';
+check('Lot 1 : actualités publiées = 2 (article À VALIDER masqué)', substr_count($actusBody, 'media-card reveal') === 2);
+check('Lot 1 : nouvel indicateur sourcé présent (53 ateliers, dossier)', str_contains($home, 'data-count="53"') && str_contains($home, 'grands ateliers de danse'));
+check('Lot 1 : photo d’enfants à consentement inconnu retirée', !str_contains(\App\Core\Kernel::handle($mk('GET', '/galerie/ateliers'))?->body ?? '', 'PA%20NPD%20X%20(1)'));
+check('Lot 1 : aucune parallaxe résiduelle (décision 29 déc.)', !str_contains($home, 'data-parallax'));
 
 echo $fail === 0 ? "OK : $n vérifications réussies.\n" : "$fail échec(s) sur $n.\n";
 exit($fail === 0 ? 0 : 1);
