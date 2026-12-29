@@ -40,3 +40,15 @@
 <script type="application/ld+json">
 <?= json_encode(['@context' => 'https://schema.org', '@type' => 'CreativeWork', 'name' => $project['title'], 'description' => $project['excerpt'], 'author' => ['@type' => 'NGO', 'name' => 'PATRIE ART']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>
 </script>
+<?php $siteBase = rtrim((string) \App\Core\Config::get('app.url', ''), '/'); ?>
+<script type="application/ld+json">
+<?= json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => $siteBase . '/'],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Projets', 'item' => $siteBase . '/projets'],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $project['title'], 'item' => $siteBase . '/projets/' . $project['slug']],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>
+</script>

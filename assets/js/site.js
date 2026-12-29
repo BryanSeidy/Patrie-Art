@@ -84,6 +84,10 @@
       var r = el.getBoundingClientRect();
       if (r.top < vh * 1.1 && r.bottom > 0) el.classList.add('is-visible');
     });
+    document.querySelectorAll('.full-scene, .section').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 1.15 && r.bottom > 0) el.classList.add('is-visible');
+    });
     var v = document.querySelector('.hero-video[data-src]:not([src])');
     if (v && !reduced && !saveData) {
       var vr = v.getBoundingClientRect();

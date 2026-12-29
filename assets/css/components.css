@@ -311,6 +311,33 @@
 .lb-next:hover{transform:translateY(-50%) scale(1.08)}
 @media (max-width:700px){.lightbox{padding:var(--s-4) var(--s-2)}.lb-prev{left:.4rem}.lb-next{right:.4rem}.lb-figure{max-width:96vw}}
 
+/* ===== Lot 5 : séquences narratives (sans parallaxe continue) ===== */
+/* Chapitres numérotés : le numéro reste en marge, la révélation reste sobre */
+.chapter-num{font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--c-green-700);margin-right:.15rem}
+/* Scène pleine largeur : l'image reste fixe à l'écran, la légende monte et se fige */
+.full-scene{position:relative;margin:0;overflow:hidden}
+.full-scene img{width:100%;height:min(72vh,44rem);object-fit:cover;display:block}
+.full-scene::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(43,27,16,.82));pointer-events:none}
+.scene-caption{position:absolute;inset:auto 0 0;z-index:1;padding:var(--s-5) var(--gutter);color:var(--c-ivory);display:flex;flex-direction:column;gap:var(--s-1);max-width:var(--container);margin-inline:auto;width:100%}
+.scene-caption-kicker{font-size:var(--fs-0);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-earth)}
+.scene-caption-title{font-family:var(--font-display);font-size:var(--fs-4);font-weight:600;line-height:var(--lh-tight)}
+.scene-caption-meta{font-size:var(--fs-0);opacity:.85}
+.js .full-scene .scene-caption{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .full-scene.is-visible .scene-caption{opacity:1;transform:none}
+/* Filet terre cuite de transition : se déploie une fois quand la section entre */
+.section{position:relative}
+.section::before{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:var(--c-earth);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.js .section.is-visible::before{transform:scaleX(1)}
+/* Mots-clés mis en valeur : changement de couleur uniquement, au survol du chapitre */
+.keyword{color:var(--text-soft);transition:color var(--t-med) var(--ease)}
+.split:hover .keyword,.split:focus-within .keyword{color:var(--c-brown-900)}
+
+/* ===== Lot 4 : coordonnées officielles sur la page contact ===== */
+.contact-coords{border:1px solid var(--border);border-left:4px solid var(--c-green-600);border-radius:var(--r-s);background:var(--c-white);padding:var(--s-3) var(--s-4);margin-bottom:var(--s-4);font-size:var(--fs-1)}
+.contact-coords p{margin:0 0 var(--s-1)}
+.contact-coords a{font-weight:700;color:var(--c-green-700);text-decoration:none}
+.contact-coords a:hover{text-decoration:underline}
+
 /* ===== Lot 3 : états et composants complémentaires ===== */
 /* Bouton en chargement : libellé conservé, retour visuel immédiat (DESIGN_SYSTEM §3) */
 .btn[aria-busy="true"]{opacity:.65;pointer-events:none;cursor:progress}

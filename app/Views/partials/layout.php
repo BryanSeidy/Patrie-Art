@@ -84,6 +84,10 @@ $v = '20261222';
     <div>
       <p class="footer-title">Nous joindre</p>
       <p><a href="mailto:contact@patrieart.com">contact@patrieart.com</a></p>
+      <?php if (!empty($contactInfo)): ?>
+        <?php foreach ($contactInfo['tels'] as $tel): ?><p><a href="tel:<?= $e(str_replace(' ', '', $tel)) ?>"><?= $e($tel) ?></a></p><?php endforeach; ?>
+        <p><?= $e($contactInfo['address']) ?></p>
+      <?php endif; ?>
       <p><a href="<?= $b ?>/contact">Formulaire de contact</a></p>
     </div>
   </div>

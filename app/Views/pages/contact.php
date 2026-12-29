@@ -9,6 +9,14 @@ $err = static fn (string $k): ?string => $errors[$k] ?? null;
     <p class="eyebrow">Contact</p>
     <h1 class="h1-page">Écrivez-nous</h1>
     <p class="lead-dark">Dites-nous ce qui vous amène : l’équipe vous répond par email. Les champs marqués d’un astérisque sont obligatoires.</p>
+    <?php if (!empty($contactInfo)): ?>
+      <div class="contact-coords reveal" role="note">
+        <p><strong>Par téléphone :</strong>
+        <?php foreach ($contactInfo['tels'] as $tel): ?><a href="tel:<?= $e(str_replace(' ', '', $tel)) ?>"><?= $e($tel) ?></a> · <?php endforeach; ?>
+        </p>
+        <p><strong>Adresse :</strong> <?= $e($contactInfo['address']) ?></p>
+      </div>
+    <?php endif; ?>
 
     <?php if (!empty($failure)): ?>
       <div class="alert alert-error" role="alert"><strong>Message non envoyé.</strong> <?= $e($failure) ?></div>

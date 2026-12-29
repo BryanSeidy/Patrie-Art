@@ -100,5 +100,28 @@ Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px �
 - `tests/crawl.php` et Lighthouse non relancés le 29 déc. (modifications de contenu sans changement de liens hors slug événement renommé, couvert par `run.php` ; le crawl reste à rejouer au lot 11).
 - SQL/DB non touchés (lot 1 en fichier, administration = lot 10).
 
+## Lots 4 à 11 du plan d'implémentation (29 déc. 2026, branche `feature/site-complet`)
+| Test | Résultat |
+|---|---|
+| Lot 4 : 25 URL — routes publiques + 6 parcours `/sengager/*` — toutes 200 ; slug inconnu → 404 ; une seule `h1` par page (test automatisé sur 9 pages) | OK (67 vérifications au total dans `run.php`) |
+| Lot 4 : coordonnées confirmées du registre (`+237 693 06 08 66`, `+33 6 95 57 50 56`, adresse « après Hôtel Le Select », attestation 001/AA/MINAC/DRAC/LT) rendues ; numéro `656 855 822` absent du rendu | Vérifié par tests ; note : le message du porteur à OpenCode mentionnait les numéros du dossier (`656…/696…/751…`) — le registre commité (`da7138b`) fait foi, arbitrage à confirmer par le porteur |
+| Lot 4 : logos partenaires non rendus (« en cours ») ; noms cités en texte depuis le rapport NDP (mai 2025) | OK |
+| Lot 5 : chapitres numérotés (7), scène pleine largeur à légende (visible au défilement, `opacity` de la légende = 1 après révélation), filet terre cuite, vidéo différée (`playing: true` en navigateur), zéro parallaxe | Vérifié en navigateur réel (captures desktop) ; `prefers-reduced-motion` : revues CSS en place, non testé en émulation navigateur ici |
+| Lot 6 : helper `media-img.php` (srcset si variantes `uploads/` présentes, sinon original) ; `MediaService` inchangé (variantes 480/960/1600 WebP q76, ré-encodage, EXIF/GPS supprimés — démontré le 14 déc., 15 vérifications) | Helper en place et linté ; **import en base non rejoué ici** : MySQL local arrêté (connexion refusée) — `tests/media_integration.php` à relancer quand la base de test est démarrée |
+| Lot 7 : `sitemap.xml` dynamique (source unique `PageController::publicPaths()`, inclut les 6 parcours), canonical/OG/Twitter existants, `BreadcrumbList` JSON-LD ajouté sur fiches projet/événement/article, `sameAs` (Facebook/LinkedIn confirmés) dans le JSON-LD NGO, `/admin` en `noindex` | OK par tests ; validation Rich Results : non exécutée (outil externe) |
+| Lot 8 : pages `/sengager/{participer,benevole,artiste,partenaire,ecole,soutenir}` dédiées → formulaire unique existant pré-rempli (`/contact?type=…`, CSRF + limitation + enregistrement + accusé déjà testés le 6 déc.) | OK ; formulaires 100 % dédiés (pièces jointes) : non faits, hors périmètre V1 (déjà tracé) |
+| Lot 9 : bouton HelloAsso rendu depuis la valeur confirmée du registre (https, nouvel onglet, `rel="noopener"`) ; repli sans lien factice si la clé config est vide et l’info absente | OK par test |
+| Lot 10 : administration existante (connexion, rôles, demandes, audit, CSRF) — inchangée ce lot | Déjà testée le 6 déc. (voir ci-dessus) |
+| Lot 11 : `php tests/run.php` | **67 vérifications OK** |
+| Lot 11 : `php tests/crawl.php` (accueil + 9 départs) | **69 URL explorées, 44 pages HTML, aucun lien cassé** |
+| Lot 11 : navigateur réel — accueil desktop (hero vidéo, chapitres, scène), menu (ouverture/Échap testés au clavier via DOM, console sans erreur) | OK ; **Lighthouse indisponible dans cet environnement** (non bundlé par l’app desktop, comme le 22 déc.) ; émulation mobile 360 px et captures mobile : non obtenues (l’onglet intégré suit la fenêtre du poste) |
+| Charge initiale accueil (mesurée le 22 déc., inchangée en structure) | 227 Ko hors HTML, vidéo différée exclue |
+
+### Point de contrôle intermédiaire (fin du lot 5)
+- **Terminé** : lots 4 (structure/navigation/25 URL + parcours), 5 (séquences narratives §2 bis : chapitres, scène pleine largeur, filet, vidéo différée — sans parallaxe), 6 (helper d’image + pipeline), 7 (SEO structuré), 8 (parcours dédiés), 9 (HelloAsso).
+- **URL concernées** : `/`, `/association{,/histoire,/partenaires}`, `/actions{,/{axe}}`, `/projets{,/{slug}}`, `/evenements{,/{slug}}`, `/galerie{,/{album}}`, `/actualites{,/{slug}}`, `/sengager{,/{6 parcours}}`, `/soutenir`, `/contact`, `/mentions-legales`, `/confidentialite`, `/plan-du-site`, `/sitemap.xml`.
+- **Problèmes ouverts** : (1) navigateur mobile non émulé ici — menu plein écran vérifié par DOM/clavier, pas à l’œil en 360 px ; (2) MySQL local arrêté → `media_integration.php` et import photos en base non rejoués ; (3) divergence de numéros entre le message porteur (`656/696/751`) et le registre commité (`693/95 57`, ★ retenu) — à trancher ; (4) mentions légales encore incomplètes (directeur de publication, hébergeur).
+- **GO/NO-GO** : **GO** pour la recette porteur (lot 11 restant : base de test + mobile à l’œil + Lighthouse externe). Aucun bloquant technique ; les points ci-dessus sont des vérifications, pas des blocages de code.
+
 ### Reste à faire (lots du prompt maître non traités dans cette passe)
 Lot 1 (services de contenu), lot 2 (administration CRUD complète), lot 4 avancé (formulaires spécialisés dédiés — le formulaire de contact unique à 7 types couvre déjà les parcours), lot 5 (seeds + import photos en base), fin du lot 6 (déclaration de don en base + écran de confirmation ; la page `/soutenir` masque le bouton tant que `donate.helloasso_url` est vide), fin du lot 9 (guides ADMIN/DEPLOYMENT/CONTENT), lot 10 (déplacement du reste des restes WordPress vers `legacy/`).

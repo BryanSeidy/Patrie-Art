@@ -15,7 +15,11 @@ final class PageController
     private function base(): array
     {
         $founded = (int) Config::get('app.founded', 2011);
-        return ['founded' => $founded, 'years' => max(0, (int) date('Y') - $founded)];
+        return [
+            'founded' => $founded,
+            'years' => max(0, (int) date('Y') - $founded),
+            'contactInfo' => SiteContent::contactInfo(),
+        ];
     }
 
     private function page(string $tpl, string $title, string $description, string $path, array $extra = []): Response
@@ -68,7 +72,7 @@ final class PageController
     public function partenaires(Request $request): Response
     {
         return $this->page('pages/partenaires', 'Nos partenaires | PATRIE ART',
-            'Institut français du Cameroun et Fondation SGMC : les partenaires confirmés de PATRIE ART.', '/association/partenaires', [
+            'Partenaires cités dans les documents officiels de PATRIE ART : validation des logos en cours.', '/association/partenaires', [
             'partners' => SiteContent::partners(),
         ]);
     }
@@ -182,11 +186,27 @@ final class PageController
             'Participer à un atelier, devenir bénévole, proposer une candidature d’artiste, un partenariat ou une intervention en école.', '/sengager');
     }
 
+    /** Parcours dédiés (lot 8) : pages courtes qui pré-remplissent le formulaire unique existant. */
+    public function sengagerDetail(Request $request, array $p): Response
+    {
+        $journeys = SiteContent::journeys();
+        $slug = $p['slug'];
+        if (!isset($journeys[$slug])) {
+            return self::notFound();
+        }
+        $journey = $journeys[$slug];
+        return $this->page('pages/sengager-detail', $journey['title'] . ' | PATRIE ART', $journey['lead'], '/sengager/' . $slug, [
+            'journey' => $journey, 'ogImage' => $journey['image'],
+        ]);
+    }
+
     public function soutenir(Request $request): Response
     {
+        // Registre §3 (PUBLIÉ, porteur 29 déc. 2026) : HelloAsso est le lien officiel.
+        // La clé de configuration reste prioritaire si une instance la renseigne.
         $helloAsso = trim((string) Config::get('donate.helloasso_url', ''));
         if ($helloAsso === '' || !str_starts_with($helloAsso, 'https://')) {
-            $helloAsso = '';
+            $helloAsso = SiteContent::contactInfo()['helloasso'];
         }
         return $this->page('pages/soutenir', 'Nous soutenir | PATRIE ART',
             'Soutenir les actions culturelles de PATRIE ART : dons via HelloAsso et déclaration de soutien.', '/soutenir', [
@@ -196,7 +216,8 @@ final class PageController
 
     public function mentionsLegales(Request $request): Response
     {
-        return $this->page('pages/mentions-legales', 'Mentions légales | PATRIE ART', '', '/mentions-legales', ['incomplete' => true]);
+        return $this->page('pages/mentions-legales', 'Mentions légales | PATRIE ART',
+            'Éditeur, statut et coordonnées officielles de PATRIE ART, association culturelle fondée à Douala en 2011.', '/mentions-legales', ['incomplete' => true]);
     }
 
     public function confidentialite(Request $request): Response
@@ -207,20 +228,31 @@ final class PageController
 
     public function planDuSite(Request $request): Response
     {
-        return $this->page('pages/plan-du-site', 'Plan du site | PATRIE ART', '', '/plan-du-site');
+        $links = [];
+        foreach (self::publicPaths() as $href) {
+            $links[] = $href;
+        }
+        return $this->page('pages/plan-du-site', 'Plan du site | PATRIE ART',
+            'Toutes les pages publiques de PATRIE ART : association, actions, projets, événements, galerie, actualités.', '/plan-du-site', ['planLinks' => $links]);
+    }
+
+    /** Chemins publics indexés, source unique du sitemap et du plan du site. @return array<int,string> */
+    public static function publicPaths(): array
+    {
+        $paths = ['/', '/association', '/association/histoire', '/association/partenaires', '/actions', '/projets', '/evenements', '/galerie', '/actualites', '/sengager', '/sengager/participer', '/sengager/benevole', '/sengager/artiste', '/sengager/partenaire', '/sengager/ecole', '/sengager/soutenir', '/soutenir', '/contact', '/mentions-legales', '/confidentialite', '/plan-du-site'];
+        foreach (SiteContent::axes() as $a) { $paths[] = '/actions/' . $a['slug']; }
+        foreach (SiteContent::projects() as $project) { $paths[] = '/projets/' . $project['slug']; }
+        foreach (SiteContent::events() as $event) { $paths[] = '/evenements/' . $event['slug']; }
+        foreach (SiteContent::albums() as $album) { $paths[] = '/galerie/' . $album['slug']; }
+        foreach (SiteContent::news() as $article) { $paths[] = '/actualites/' . $article['slug']; }
+        return array_values(array_unique($paths));
     }
 
     public function sitemap(Request $request): Response
     {
         $site = rtrim((string) Config::get('app.url', ''), '/');
-        $paths = ['/', '/association', '/association/histoire', '/association/partenaires', '/actions', '/projets', '/evenements', '/galerie', '/actualites', '/sengager', '/soutenir', '/contact', '/confidentialite', '/plan-du-site'];
-        foreach (SiteContent::axes() as $a) { $paths[] = '/actions/' . $a['slug']; }
-        foreach (SiteContent::projects() as $pr) { $paths[] = '/projets/' . $pr['slug']; }
-        foreach (SiteContent::events() as $ev) { $paths[] = '/evenements/' . $ev['slug']; }
-        foreach (SiteContent::albums() as $al) { $paths[] = '/galerie/' . $al['slug']; }
-        foreach (SiteContent::news() as $n) { $paths[] = '/actualites/' . $n['slug']; }
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
-        foreach (array_unique($paths) as $path) {
+        foreach (self::publicPaths() as $path) {
             $xml .= '  <url><loc>' . htmlspecialchars($site . $path, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc></url>' . "\n";
         }
         $xml .= '</urlset>' . "\n";

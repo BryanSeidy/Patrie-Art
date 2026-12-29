@@ -29,14 +29,35 @@ final class SiteContent
         ]);
     }
 
+    /**
+     * Coordonnées officielles confirmées par le porteur le 29 déc. 2026
+     * (FACT_CHECK_REGISTER §3, statut PUBLIÉ, niveau B).
+     * Le +237 656 855 822 figure sur la page Facebook : non publié tant qu'il
+     * n'est pas confirmé comme contact public (registre, §3).
+     * @return array{tels:array<int,string>,address:string,helloasso:string,facebook:string,linkedin:string,status_note:string,attestation:string}
+     */
+    public static function contactInfo(): array
+    {
+        return [
+            'tels' => ['+237 693 06 08 66', '+33 6 95 57 50 56'],
+            'address' => 'Douala Ange Raphael Fin Goudron après Hôtel Le Select, Cameroun',
+            'helloasso' => 'https://www.helloasso.com/associations/patrie-art',
+            'facebook' => 'https://www.facebook.com/patrieart/',
+            'linkedin' => 'https://cm.linkedin.com/in/patrie-art-cameroun-69bb31215',
+            'status_note' => 'Association culturelle — attestation d’affiliation n° 001/AA/MINAC/DRAC/LT du 7 janvier 2020 (MINAC, DRAC Littoral).',
+            'attestation' => '001/AA/MINAC/DRAC/LT (7 janvier 2020)',
+        ];
+    }
+
     /** @return array<int,array{name:string,logo:string,alt:string,note:string,statut_verification:string}> */
     public static function partners(): array
     {
-        // SGMC : confirmé par le porteur (prompt maître §3) alors que FACT_CHECK_REGISTER le classe À VALIDER.
-        // Écart signalé au porteur (PROJECT_HANDOFF) ; décision porteur conservée en attendant son retour.
+        // 29 déc. 2026 : le porteur indique que tous les logos partenaires sont « en cours » de validation.
+        // Aucun logo n'est donc rendu publiquement pour l'instant (enregistrements conservés, a_valider).
+        // La Fondation SGMC reste nommée en texte — elle figure au rapport NDP de mai 2025 (source A).
         return self::publies([
-            ['name' => 'Institut français du Cameroun', 'logo' => '/images/Logo_IF_Cameroun.webp', 'alt' => 'Logo de l’Institut français du Cameroun', 'note' => 'Partenaire confirmé par plusieurs sources de l’association.', 'statut_verification' => 'publiable'],
-            ['name' => 'Fondation SGMC', 'logo' => '/images/SGMC.png', 'alt' => 'Logo de la Fondation SGMC', 'note' => 'Partenaire confirmé par plusieurs sources de l’association.', 'statut_verification' => 'publie'],
+            ['name' => 'Institut français du Cameroun', 'logo' => '/images/Logo_IF_Cameroun.webp', 'alt' => 'Logo de l’Institut français du Cameroun', 'note' => 'Partenaire confirmé par plusieurs sources de l’association.', 'statut_verification' => 'a_valider'],
+            ['name' => 'Fondation SGMC', 'logo' => '/images/SGMC.png', 'alt' => 'Logo de la Fondation SGMC', 'note' => 'Partenaire confirmé par plusieurs sources de l’association.', 'statut_verification' => 'a_valider'],
         ]);
     }
 
@@ -280,6 +301,8 @@ final class SiteContent
     /** @return array<int,array<string,mixed>> */
     public static function news(): array
     {
+        // Section ouverte : 2 articles sourcés et publiables (rapport NDP mai 2025 ; annonce Dansons l'Opacité).
+        // L'article « Bâtir le Commun » reste a_valider (budget/périmètre non vérifiés) et n'est pas rendu.
         return self::publies([
             [
                 'slug' => 'rapport-ndp-2025',
@@ -326,6 +349,55 @@ final class SiteContent
             ['year' => 'Mai 2025', 'title' => 'Nuit du Patrimoine', 'text' => 'L’édition de mai 2025 (5-10 mai) a rassemblé plus de 4 000 participants sur sept sites autour des chefferies traditionnelles.', 'source' => 'Rapport de la Nuit du Patrimoine', 'date_source' => 'mai 2025', 'statut_verification' => 'publiable'],
             ['year' => '2026', 'title' => 'Dansons l’Opacité (annoncé)', 'text' => 'Projet annoncé comme lauréat AOCA 2026, réunissant 7 artistes du Cameroun, du Sénégal et du Tchad.', 'source' => 'Annonce publique de l’association', 'date_source' => '2026', 'statut_verification' => 'publiable'],
         ]);
+    }
+
+    /** Parcours « S’engager » (lot 8) : pages dédiées qui pré-remplissent le formulaire de contact existant. @return array<string,array{title:string,lead:string,body:string,type:string,cta:string,image:string,alt:string}> */
+    public static function journeys(): array
+    {
+        return [
+            'participer' => [
+                'title' => 'Participer à un atelier',
+                'lead' => 'Rejoindre un atelier de danse traditionnelle ou de percussions, ou un événement de l’association.',
+                'body' => 'Dites-nous l’activité qui vous intéresse et l’âge du participant : l’équipe des inscriptions vous répond par email avec les modalités confirmées.',
+                'type' => 'inscription', 'cta' => 'Demander une inscription',
+                'image' => '/images/Ateliers.jpg', 'alt' => 'Atelier artistique de PATRIE ART',
+            ],
+            'benevole' => [
+                'title' => 'Devenir bénévole',
+                'lead' => 'Accompagner l’organisation des ateliers et des événements de PATRIE ART.',
+                'body' => 'Racontez vos disponibilités et ce que vous aimez faire : accueil du public, logistique, communication ou animation. L’équipe vous répond par email.',
+                'type' => 'benevolat', 'cta' => 'Proposer mon aide',
+                'image' => '/images/Debut.jpg', 'alt' => 'Événement de PATRIE ART en espace public',
+            ],
+            'artiste' => [
+                'title' => 'Artistes et compagnies',
+                'lead' => 'Proposer une candidature, une prestation ou une collaboration artistique.',
+                'body' => 'Présentez votre compagnie, votre discipline et vos documents (dossier, vidéos, affiches). Aucune pièce jointe n’est demandée via ce formulaire : l’équipe vous indiquera comment les transmettre.',
+                'type' => 'artiste', 'cta' => 'Présenter ma candidature',
+                'image' => '/images/Spectacle.jpg', 'alt' => 'Spectacle de danse sur scène',
+            ],
+            'partenaire' => [
+                'title' => 'Devenir partenaire',
+                'lead' => 'Entreprises, institutions et mécènes : construisons un partenariat culturel.',
+                'body' => 'Indiquez la forme de soutien envisagée (mécénat, mise à disposition, communication) : l’équipe des partenariats vous répond et peut vous transmettre le dossier de présentation.',
+                'type' => 'partenariat', 'cta' => 'Proposer un partenariat',
+                'image' => '/images/conference.jpg', 'alt' => 'Événement de PATRIE ART en espace public',
+            ],
+            'ecole' => [
+                'title' => 'Intervention en école',
+                'lead' => 'Demander une intervention culturelle dans votre établissement scolaire.',
+                'body' => 'Précisez l’établissement, le niveau concerné et le projet envisagé (danse, langues, histoire culturelle). L’équipe éducation vous répond par email.',
+                'type' => 'ecole', 'cta' => 'Demander une intervention',
+                'image' => '/images/conference.jpg', 'alt' => 'Événement de PATRIE ART en espace public',
+            ],
+            'soutenir' => [
+                'title' => 'Soutenir l’association',
+                'lead' => 'Aider PATRIE ART à transmettre le patrimoine vivant aux jeunes générations.',
+                'body' => 'Les dons en ligne passent par HelloAsso, notre plateforme de don sécurisée. Pour tout autre mode de soutien, écrivez-nous via le formulaire Partenariat ci-dessous.',
+                'type' => 'partenariat', 'cta' => 'Déclarer mon soutien',
+                'image' => '/images/Patrimoine.jpg', 'alt' => 'Spectacle de danse ou de musique sur scène',
+            ],
+        ];
     }
 
     /** @return array<string,mixed>|null */

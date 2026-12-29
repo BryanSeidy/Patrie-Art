@@ -103,5 +103,28 @@ check('Lot 1 : nouvel indicateur sourcé présent (53 ateliers, dossier)', str_c
 check('Lot 1 : photo d’enfants à consentement inconnu retirée', !str_contains(\App\Core\Kernel::handle($mk('GET', '/galerie/ateliers'))?->body ?? '', 'PA%20NPD%20X%20(1)'));
 check('Lot 1 : aucune parallaxe résiduelle (décision 29 déc.)', !str_contains($home, 'data-parallax'));
 
+// Lots 4-9 (29 déc. 2026)
+foreach (['/sengager/participer', '/sengager/benevole', '/sengager/artiste', '/sengager/partenaire', '/sengager/ecole', '/sengager/soutenir'] as $journeyPath) {
+    $resp = \App\Core\Kernel::handle($mk('GET', $journeyPath));
+    check("Parcours 200 : $journeyPath", $resp->status === 200 && str_contains($resp->body, '/contact?type='));
+}
+check('Lot 4 : slug parcours inconnu → 404', \App\Core\Kernel::handle($mk('GET', '/sengager/inconnu'))?->status === 404);
+$soutenir = \App\Core\Kernel::handle($mk('GET', '/soutenir'))?->body ?? '';
+check('Lot 9 : bouton HelloAsso confirmé rendu (registre §3)', str_contains($soutenir, 'helloasso.com/associations/patrie-art') && str_contains($soutenir, 'target="_blank"'));
+check('Lot 7 : BreadcrumbList présent sur fiche événement', str_contains(\App\Core\Kernel::handle($mk('GET', '/evenements/nuit-du-patrimoine-2025'))?->body ?? '', 'BreadcrumbList'));
+check('Lot 7 : sameAs confirmé dans JSON-LD accueil', str_contains($home, 'facebook.com/patrieart') && str_contains($home, 'linkedin.com/in/patrie-art'));
+check('Lot 4 : coordonnées confirmées (693…, adresse Le Select) dans le pied', str_contains($home, '693 06 08 66') && strContains($home, 'Hôtel Le Select'));
+check('Lot 4 : numéro non confirmé (656…) absent du rendu public', !str_contains($home, '656 855 822') && !str_contains($home, '656855822'));
+check('Lot 4 : chaque page publique testée a un seul h1', (function () use ($mk) {
+    foreach (['/', '/association', '/projets', '/evenements', '/galerie', '/actualites', '/sengager', '/soutenir', '/contact'] as $path) {
+        $body = \App\Core\Kernel::handle($mk('GET', $path))?->body ?? '';
+        if (substr_count($body, '<h1') !== 1) {
+            return false;
+        }
+    }
+    return true;
+})());
+function strContains(string $haystack, string $needle): bool { return str_contains($haystack, $needle); }
+
 echo $fail === 0 ? "OK : $n vérifications réussies.\n" : "$fail échec(s) sur $n.\n";
 exit($fail === 0 ? 0 : 1);

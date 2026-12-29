@@ -6,7 +6,7 @@
       <h1 class="reveal d1">Aider à transmettre <em>le patrimoine vivant</em></h1>
       <p class="lead-dark reveal d2">Votre soutien finance les ateliers, la formation des jeunes et la diffusion des spectacles de PATRIE ART. Ce site ne traite aucune donnée bancaire : les dons en ligne passent par HelloAsso.</p>
       <?php if ($helloAsso !== ''): ?>
-        <p class="actions reveal d3"><a class="btn btn-primary btn-arrow" href="<?= $e($helloAsso) ?>" rel="noopener">Faire un don sur HelloAsso</a></p>
+        <p class="actions reveal d3"><a class="btn btn-primary btn-arrow" href="<?= $e($helloAsso) ?>" target="_blank" rel="noopener">Faire un don sur HelloAsso</a></p>
       <?php else: ?>
         <div class="alert alert-info reveal d3" role="note"><p>Le lien de don HelloAsso est en cours de vérification par l’équipe. En attendant, écrivez-nous : nous vous indiquerons comment soutenir nos actions.</p></div>
         <p class="actions reveal d3"><a class="btn btn-primary btn-arrow" href="<?= $b ?>/contact?type=partenariat">Déclarer mon soutien</a></p>

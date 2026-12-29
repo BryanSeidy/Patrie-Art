@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF — MÉMOIRE OPÉRATIONNELLE DU PROJET PATRIE ART
 
-Mis à jour : 29 décembre 2026 (correction Claude — décompte des contradictions, parallaxe retirée des points en attente, coordonnées officielles du porteur, commit `da7138b`)
+Mis à jour : 29 décembre 2026 (OpenCode — lots 4 à 11 implémentés et testés ; point de contrôle fin de lot 5 : GO. Reste le contrôle visuel mobile à l’œil et la base de test MySQL)
 Rôle de ce fichier : **point d'entrée unique** pour tout agent (Claude, OpenCode, autre) qui reprend le projet. Il ne remplace pas les documents de référence ; il dit où en est le projet, ce qui est fait, ce qui reste, et ce qui bloque.
 Règle : toute affirmation marquée « fait » a une preuve ; « testé » signifie qu'une commande ou un contrôle a réellement été exécuté. Le reste est « envisagé » ou « à faire ».
 
@@ -19,7 +19,7 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 |---|---|---|
 | P0 — Documentation stratégique | 10 documents P0 + 5 documents photo (addendum) | **Rédigés, consolidés et commités** (`ed40015`, 29 déc. 2026) ; correction du 29 déc. 2026 : 14 contradictions = 4 résolues + 10 ouvertes ; coordonnées officielles du porteur enregistrées dans le registre |
 | P1 — Audit du dépôt et du visuel | `AUDIT_INITIAL.md`, `CONTENT_INVENTORY.md`, `PHOTOGRAPHIC_ASSET_CATALOG.md` | Fait |
-| P2 — Implémentation code | Lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` | **Lots 0 à 3 faits** (29 déc. 2026, OpenCode) : contenus sourcés avec statuts du registre, tokens/échelle typo, composants+états documentés, parallaxe retirée (avance lot 5). Tests : 54 vérifications OK. Lots 4 à 11 à faire |
+| P2 — Implémentation code | Lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` | **Lots 0 à 11 implémentés** (29 déc. 2026, OpenCode). Tests : 67 vérifications OK, crawl 69 URL/44 pages sans lien cassé, contrôles navigateur réels (desktop). Reste : recette visuelle mobile porteur + import photos en base (MySQL local à démarrer) |
 | P3 — Recette | Tests + captures | À faire (après implémentation) |
 
 **Session Claude (29 déc.) : aucun code modifié.** Les 16 nouveaux documents Markdown et les 2 fichiers modifiés (`AGENTS.md`, `docs/DECISIONS.md`) ont été commités le 29 déc. 2026 dans `ed40015` sur `feature/site-complet` ; `git status --short` est vide après le commit.
@@ -86,6 +86,7 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 - Lot 3 : `components.css` — menu mobile **plein écran**, état `aria-busy` des boutons, composants pagination et carte personne ajoutés ; états de tous les composants documentés dans `DESIGN_SYSTEM.md` §8. Parallaxe retirée partout (9 attributs démo supprimés des gabarits, bloc JS et règle CSS morte retirés — avance du lot 5, décision porteur du 29 déc.).
 - Tests : `php tests/run.php` → **54 vérifications OK** ; `php -l` OK sur les fichiers modifiés. Crawl/Lighthouse non relancés (voir `TEST_REPORT.md`, section 29 déc.).
 - **Écart signalé** : la Fondation SGMC est classée À VALIDER dans `FACT_CHECK_REGISTER.md` mais confirmée par le porteur dans le prompt maître (§3). Décision porteur conservée (SGMC reste affichée) en attendant sa réponse — question listée §11.
+- **Lots 4 à 11 (29 déc. 2026)** : `/sengager/{participer,benevole,artiste,partenaire,ecole,soutenir}` (pages dédiées → formulaire unique pré-rempli) ; coordonnées du registre commité (`693…`/`95 57…`, adresse « après Hôtel Le Select », attestation MINAC) — le `656…` du message porteur n’est **pas** publié (registre : à confirmer) ; HelloAsso rendu depuis la valeur confirmée ; `BreadcrumbList` JSON-LD + `sameAs` ; sitemap/plan du site sur source unique ; helper `media-img.php` (srcset si variantes `uploads/`). Séquences narratives §2 bis en place (chapitres, scène pleine largeur, filet). Tests : **67 OK**, crawl **69 URL / 44 pages / 0 lien cassé**, navigateur réel OK (vidéo en lecture, scène visible). **Non vérifié** : mobile 360 px à l’œil, Lighthouse (indisponible ici), `media_integration.php` (MySQL local arrêté). Point de contrôle fin de lot 5 = **GO** (détail `TEST_REPORT.md`, section 29 déc.).
 - Fichiers modifiés : `app/Domain/SiteContent.php`, `app/Http/PageController.php`, `app/Core/Request.php` (inchangé ce lot), gabarits `app/Views/pages/{home,association,axe,article,evenement,projet,soutenir,partenaires}.php`, `assets/css/{tokens,components}.css`, `assets/js/site.js`, `tests/run.php`, `docs/{DESIGN_SYSTEM,TEST_REPORT,PROJECT_HANDOFF}.md`.
 
 ### 5.5 Consolidation du 29 déc. 2026
@@ -177,7 +178,7 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 1. **Porteur** : répondre aux validations restantes (`FACT_CHECK_REGISTER.md` §7) — en priorité l'arbitrage unique sur la numérotation NDP, puis le statut juridique/RCCM.
 2. **Porteur** : valider la promesse de marque, la direction par page et les séquences de scrollytelling.
 3. **Claude** : mettre à jour les docs après ces réponses ; aucune nouvelle validation n'est demandée pour la parallaxe ni pour la graphie du nom (tranchées).
-4. **OpenCode** : lots 0 à 3 **faits** (29 déc. 2026). Suite : lot 4 (structure des 25 URL — l'essentiel existe déjà via `SiteContent`, reste à aligner gabarits/états vides), lot 5 (séquences narratives §2 bis — parallaxe déjà retirée), lot 6 (images via `MediaService` + droits/consentement), lot 7 (SEO : sitemap/JSON-LD existent, reste le contrôle `BreadcrumbList`), lots 8-9 (formulaires dédiés, HelloAsso si URL confirmée), lot 10 (administration), lot 11 (recette complète dont crawl + captures). Rendre compte selon le format du §3 du plan ; mettre à jour `TEST_REPORT.md` et ce fichier après chaque lot.
+4. **OpenCode** : lots 0 à 11 **implémentés** (29 déc. 2026). Reste côté recette : démarrer MySQL local et rejouer `tests/media_integration.php` + `database/import-photos.php`, contrôle visuel mobile (360/390 px) et Lighthouse externe, arbitrage des numéros 656/696/751 vs 693/95 57. Revue Claude selon `QUALITY_REVIEW.md` §3.
    - **GO/NO-GO du lot 0 (29 déc. 2026)** : GO — dépôt propre et testé (45→54 vérifications), architecture viable telle quelle, aucun bloquant technique ; seuls blocages = informations métier en attente du porteur (§11), traitées par non-publication.
 5. **Claude** : revue lot par lot avec `QUALITY_REVIEW.md` §3.
 

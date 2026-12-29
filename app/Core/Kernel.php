@@ -29,6 +29,7 @@ final class Kernel
         $r->add('GET', '/actualites', [$p, 'actualites']);
         $r->add('GET', '/actualites/{slug}', [$p, 'article']);
         $r->add('GET', '/sengager', [$p, 'sengager']);
+        $r->add('GET', '/sengager/{slug}', [$p, 'sengagerDetail']);
         $r->add('GET', '/soutenir', [$p, 'soutenir']);
         $r->add('GET', '/mentions-legales', [$p, 'mentionsLegales']);
         $r->add('GET', '/confidentialite', [$p, 'confidentialite']);
