@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF — MÉMOIRE OPÉRATIONNELLE DU PROJET PATRIE ART
 
-Mis à jour : 29 décembre 2026 (correction Claude — décompte des contradictions, parallaxe retirée des points en attente, coordonnées confirmées par le porteur)
+Mis à jour : 29 décembre 2026 (correction Claude — décompte des contradictions, parallaxe retirée des points en attente, coordonnées officielles du porteur, commit `da7138b`)
 Rôle de ce fichier : **point d'entrée unique** pour tout agent (Claude, OpenCode, autre) qui reprend le projet. Il ne remplace pas les documents de référence ; il dit où en est le projet, ce qui est fait, ce qui reste, et ce qui bloque.
 Règle : toute affirmation marquée « fait » a une preuve ; « testé » signifie qu'une commande ou un contrôle a réellement été exécuté. Le reste est « envisagé » ou « à faire ».
 
@@ -27,7 +27,7 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 ## 3. Branche et référence Git
 
 - Branche courante : `feature/site-complet`
-- Dernier commit de référence : `c850ae3` (29 déc. 2026, OpenCode) — lots 0 à 3 : contenus sourcés avec statuts du registre, tokens/échelle typo, composants, parallaxe retirée. Commit doc précédent : `ed40015` (consolidation P0). Correction documentaire en cours : commit suivant ce fichier.
+- Dernier commit de référence : `da7138b` (29 déc. 2026, correction Claude) — décompte des contradictions, parallaxe retirée des points en attente, coordonnées officielles. Commit code précédent : `c850ae3` (OpenCode) — lots 0 à 3. Commit doc précédent : `ed40015` (consolidation P0).
 - Commit de base du code applicatif : `4b607b9` (22 déc. 2026).
 - Branche `main` : **ne jamais pousser ni fusionner sans validation explicite du porteur**.
 - Fichiers non suivis : aucun (`git status --short` ne montre que la correction documentaire en cours : `docs/FACT_CHECK_REGISTER.md` et ce fichier).
