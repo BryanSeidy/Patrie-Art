@@ -22,3 +22,15 @@
 4. Les 14 contradictions de `FACT_CHECK_REGISTER.md` §5 sont classées par priorité (bloquantes / produit / non bloquantes) avec recommandation et statut ; les informations incertaines restent « non confirmées ».
 
 **Conséquence.** `CREATIVE_DIRECTION.md` §4, `IMMERSIVE_EXPERIENCE.md` §1–2 bis, `OPEN_CODE_IMPLEMENTATION_PLAN.md` lot 5, `QUALITY_REVIEW.md` et `PHOTOGRAPHIC_DIRECTION.md` sont alignés. La parallaxe n'est plus un point bloqué pour OpenCode.
+
+## 2026-12-29 — Coordonnées officielles confirmées par le porteur
+**Contexte.** Le porteur a fourni les coordonnées officielles à publier sur le site.
+
+**Décision.**
+1. Adresse : « Douala Ange Raphael Fin Goudron après Hôtel Le Select » (Cameroun).
+2. Téléphones : `+237 693 06 08 66` et `+33 6 95 57 50 56`. Le `+237 6 56 85 58 22` figure sur la page Facebook : à confirmer comme contact public avant affichage. L'e-mail `artpatrie@gmail.com` et le téléphone `+237 699 336 963` de l'affiche ateliers ne sont pas confirmés.
+3. HelloAsso : `https://www.helloasso.com/associations/patrie-art` (lien officiel pour le bouton « Faire un don »).
+4. Facebook : `https://www.facebook.com/patrieart/`. LinkedIn : `https://cm.linkedin.com/in/patrie-art-cameroun-69bb31215` (URL à vérifier avant mise en ligne).
+5. `FACT_CHECK_REGISTER.md` §3 : ces lignes passent au statut PUBLIÉ (niveau B, source porteur, 29 déc. 2026). La parallaxe n'apparaît plus dans les validations en attente (§7) ; elle reste une consigne d'implémentation du lot 5.
+
+**Conséquence.** Le pied de page, la page contact, les mentions légales (adresse) et le bouton HelloAsso du lot 9 peuvent être implémentés avec ces valeurs confirmées.

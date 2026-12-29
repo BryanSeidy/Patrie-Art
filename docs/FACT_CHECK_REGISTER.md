@@ -54,14 +54,14 @@ Règle absolue : **aucune affirmation n'est publiée sans source identifiée**. 
 | Siège en France depuis 2023 | Synthèse web | 2026 | D | À VALIDER | Contradiction 2022 (dossier) vs 2023 (synthèse) ; statut juridique français non vérifié |
 | Contact officiel : contact@patrieart.com | Décision du porteur | 6 déc. 2026 | B | PUBLIÉ | Aucune |
 | Email de l'affiche ateliers : artpatrie@gmail.com ; téléphone affiché : +237 699 336 963 | Affiche « Ateliers de vacances » (bibliothèque Drive) | non daté | B | BLOQUÉ | Ne pas publier tant que non confirmé ; cohérence avec contact@patrieart.com |
-| Téléphones : +237 693 06 08 66 ; +33 6 95 57 50 56 ; +237 656 855 822 | Synthèse web / pages publiques | 2026 | D | À VALIDER | Confirmation par le porteur obligatoire avant affichage |
-| HelloAsso : https://www.helloasso.com/associations/patrie-art | Synthèse web / page HelloAsso | 2026 | D | À VALIDER | Confirmer que la page appartient à l'association et l'autorisation de lien ; aucune campagne active constatée |
-| Réseaux sociaux officiels | Aucun profil officiel vérifié à ce jour | déc. 2026 | D | BLOQUÉ | Ne pas afficher d'URL non confirmée (voir `SOCIAL_MEDIA_ECOSYSTEM.md`) |
-| Profil LinkedIn « Patrie'Art Cameroun » | Synthèse web | 2026 | D | À VALIDER | Identifier l'administration de la page avant de la lier |
+| Téléphones : +237 693 06 08 66 ; +33 6 95 57 50 56 ; +237 656 855 822 | Synthèse web / pages publiques ; porteur | 2026 ; 29 déc. 2026 | B | PUBLIÉ | Confirmé par le porteur (29 déc. 2026) : `+237 693 06 08 66` et `+33 6 95 57 50 56`. `+237 6 56 85 58 22` : figure sur la page Facebook, à confirmer comme contact public avant affichage |
+| HelloAsso : https://www.helloasso.com/associations/patrie-art | Synthèse web / page HelloAsso ; porteur | 2026 ; 29 déc. 2026 | B | PUBLIÉ | Confirmé par le porteur (29 déc. 2026) : lien officiel pour le bouton « Faire un don » ; vérifier l'état de la campagne |
+| Réseaux sociaux officiels | Porteur (29 déc. 2026) | 29 déc. 2026 | B | PUBLIÉ | Facebook : `https://www.facebook.com/patrieart/` ; LinkedIn : `https://cm.linkedin.com/in/patrie-art-cameroun-69bb31215` (vérifier l'URL avant mise en ligne). Aucun autre réseau confirmé (Instagram, TikTok, YouTube, X : non confirmés) |
+| Profil LinkedIn « Patrie'Art Cameroun » | Porteur (29 déc. 2026) | 29 déc. 2026 | B | PUBLIÉ | https://cm.linkedin.com/in/patrie-art-cameroun-69bb31215 — vérifier l'accessibilité de l'URL avant mise en ligne |
 | Témoignages anonymes (3) du site actuel | Site actuel | — | C | BLOQUÉ | Aucun témoignage nominatif signé disponible |
 | Équipe : 10 noms et fonctions (organigramme) | Dossier institutionnel | non daté | A | À VALIDER | Accord individuel de chacun pour nom et photo ; fonctions à reconfirmer |
 | Dénomination RCCM / statut juridique | Non fourni | — | — | BLOQUÉ | Statuts et récépissé à obtenir |
-| Adresse du siège | Non fournie | — | — | BLOQUÉ | À fournir par le porteur |
+| Adresse du siège | Porteur (29 déc. 2026) | 29 déc. 2026 | B | PUBLIÉ | « Douala Ange Raphael Fin Goudron après Hôtel Le Select, Cameroun » — à intégrer aux coordonnées et mentions légales ; statut juridique/RCCM toujours en attente |
 | Noms des danses, lieux et éditions visibles sur les affiches (NDP6, NDP7, NDP8, Womendia, Résidence Pigazzi) | Affiches numérisées (bibliothèque Drive) | selon affiche | B | À VALIDER | Lire les originaux ; plusieurs contradictions relevées (cf. §5) |
 
 ---
@@ -98,13 +98,13 @@ Quand deux valeurs écrites se contredisent, **retenir la plus grande**, à cond
 | 5 | Affiche NDP6 | Yaoundé : « ACTE 6 — FLEUR DE LOTUS — OTHNI — spectacle le 15 à 18 h — pass 1 000 FCFA » / Douala : « 4E ÉDITION — Maison du Pain et de la Culture — pass 3 000 / abonnés 5 000 FCFA » | Moyen — deux lieux, deux tarifs | Recommandation : traiter comme **deux événements distincts** (lieu et date différents), chacun avec sa propre fiche et son affiche ; ne jamais fusionner | **NON CONFIRMÉ** |
 | 6 | Affiche NDP7 | « ÉDITION 7 — 13 au 15 septembre », année illisible sur la miniature | Faible | Lire l'original ; en attendant, légender sans année (« Édition 7 de la Nuit du Patrimoine ») | **NON CONFIRMÉ** |
 
-### 5.2 Décisions produit nécessitant validation
+### 5.2 Décisions produit nécessitant validation (ouvertes)
 
 | # | Sujet | Sources contradictoires | Risque | Recommandation | Statut |
 |---|---|---|---|---|---|
-| 10 | Contact affiche ateliers | Affiche : `artpatrie@gmail.com` / `+237 699 336 963` / décision porteur : `contact@patrieart.com` | Moyen — coordonnées publiques | N'afficher que `contact@patrieart.com` ; retirer le Gmail et le téléphone de l'affiche tant qu'ils ne sont pas confirmés. Recommandation : demander au porteur si l'affiche est encore valide | **NON CONFIRMÉ** |
+| 10 | Contact affiche ateliers | Affiche : `artpatrie@gmail.com` / `+237 699 336 963` ; coordonnées confirmées par le porteur (29 déc. 2026) : `contact@patrieart.com`, `+237 693 06 08 66`, `+33 6 95 57 50 56`, `+237 6 56 85 58 22` | Moyen — coordonnées publiques | N'afficher que les coordonnées confirmées ; ne pas afficher le Gmail et le téléphone de l'affiche tant qu'ils ne sont pas confirmés ; reprendre la décision : l'affiche n'est pas encore validée | **NON CONFIRMÉ** |
 | 11 | Effectif équipe | Ballon « 11 » sur une photo / organigramme : 10 personnes distinctes | Faible — photo non publiée telle quelle | Ne pas publier la photo du ballon comme preuve d'effectif ; utiliser l'organigramme (10 personnes, après accords individuels). Recommandation : demander l'effectif exact au porteur | **NON CONFIRMÉ** |
-| 12 | Siège en France | Dossier : depuis 2022 / synthèse web : depuis 2023 | Moyen — mentions légales | Ne rien affirmer avant réception du statut juridique. Recommandation : mention neutre « présence en France » sans année, en attendant les statuts | **À ARBITRER** (avec statut juridique) |
+| 12 | Siège en France | Dossier : depuis 2022 / synthèse web : depuis 2023 | Moyen — mentions légales | Ne rien affirmer avant réception du statut juridique. Recommandation : mention neutre « présence en France » sans année, en attendant les statuts (adresse du siège fournie par le porteur le 29 déc. 2026, RCCM non fourni) | **À ARBITRER** (avec statut juridique) |
 
 ### 5.3 Points non bloquants, traitables ultérieurement
 
@@ -125,17 +125,17 @@ Quand deux valeurs écrites se contredisent, **retenir la plus grande**, à cond
 
 ---
 
-## 7. Validations encore requises (liste courte, consolidée le 29 déc. 2026)
+## 7. Validations encore requises (liste courte, révisée le 29 déc. 2026)
 
-La parallaxe (ex-§5 #13) et la numérotation globale ne sont plus des questions ouvertes de même nature : la première est tranchée ; la seconde est une **résolution proposée** (§5.1 #3) à confirmer en une fois.
+Points clos (aucune validation en attente) : parallaxe (#13), graphie du nom (#14), création 2011 (#1), participants NDP 4 000 (#2) ; coordonnées confirmées par le porteur le 29 déc. 2026 (adresse, téléphones `+237 693 06 08 66` / `+33 6 95 57 50 56`, HelloAsso, Facebook, LinkedIn).
 
 1. **Arbitrage unique numérotation NDP** : correspondance acte ↔ édition (années, thèmes, lieux).
-2. **Statut juridique, RCCM, adresse du siège** — et, avec eux, l'année du siège en France.
+2. **Statut juridique, RCCM** — et, avec eux, l'année du siège en France.
 3. **Graphie officielle du fondateur** et accord de publication.
-4. **Téléphones** confirmés ; **page HelloAsso** confirmée ; **réseaux sociaux officiels**.
+4. **Téléphone `+237 6 56 85 58 22`** (Facebook) : contact public ou non ?
 5. **Date de mise à jour du dossier institutionnel** ; accord de publication de la devise et des valeurs.
-6. **Accords individuels équipe** (nom + photo).
+6. **Accords individuels équipe** (nom + photo) ; effectif exact (10 ou 11).
 7. **Justificatifs des distinctions** ; accord d'usage des logos de partenaires.
 8. **Autorisations photo** (mineurs, photographes filigranés) ; registre de consentement.
 9. **Date exacte de la publication « Lauréat AOCA 2026 »**.
-10. **Affiche ateliers** : l'adresse Gmail et le téléphone affichés sont-ils encore valides ?
+10. **Affiche ateliers** : l'adresse Gmail et le téléphone `+237 699 336 963` de l'affiche sont-ils encore valides ?

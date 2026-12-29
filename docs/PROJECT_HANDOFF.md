@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF — MÉMOIRE OPÉRATIONNELLE DU PROJET PATRIE ART
 
-Mis à jour : 29 décembre 2026 (session OpenCode — lots 0 à 3 du plan d'implémentation exécutés ; parallaxe retirée)
+Mis à jour : 29 décembre 2026 (correction Claude — décompte des contradictions, parallaxe retirée des points en attente, coordonnées confirmées par le porteur)
 Rôle de ce fichier : **point d'entrée unique** pour tout agent (Claude, OpenCode, autre) qui reprend le projet. Il ne remplace pas les documents de référence ; il dit où en est le projet, ce qui est fait, ce qui reste, et ce qui bloque.
 Règle : toute affirmation marquée « fait » a une preuve ; « testé » signifie qu'une commande ou un contrôle a réellement été exécuté. Le reste est « envisagé » ou « à faire ».
 
@@ -17,19 +17,20 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 
 | Phase | Contenu | État |
 |---|---|---|
-| P0 — Documentation stratégique | 10 documents P0 + 5 documents photo (addendum) | **Rédigés, consolidés et commités** (`ed40015`, 29 déc. 2026) ; relecture porteur partielle : parallaxe et classement des contradictions validés |
+| P0 — Documentation stratégique | 10 documents P0 + 5 documents photo (addendum) | **Rédigés, consolidés et commités** (`ed40015`, 29 déc. 2026) ; correction du 29 déc. 2026 : 14 contradictions = 4 résolues + 10 ouvertes ; coordonnées officielles du porteur enregistrées dans le registre |
 | P1 — Audit du dépôt et du visuel | `AUDIT_INITIAL.md`, `CONTENT_INVENTORY.md`, `PHOTOGRAPHIC_ASSET_CATALOG.md` | Fait |
 | P2 — Implémentation code | Lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` | **Lots 0 à 3 faits** (29 déc. 2026, OpenCode) : contenus sourcés avec statuts du registre, tokens/échelle typo, composants+états documentés, parallaxe retirée (avance lot 5). Tests : 54 vérifications OK. Lots 4 à 11 à faire |
 | P3 — Recette | Tests + captures | À faire (après implémentation) |
 
-**Aucun code n'a été modifié dans cette session.** Les 16 nouveaux documents Markdown et les 2 fichiers modifiés (`AGENTS.md`, `docs/DECISIONS.md`) ont été commités le 29 déc. 2026 dans `ed40015` sur `feature/site-complet` ; `git status --short` est vide après le commit.
+**Session Claude (29 déc.) : aucun code modifié.** Les 16 nouveaux documents Markdown et les 2 fichiers modifiés (`AGENTS.md`, `docs/DECISIONS.md`) ont été commités le 29 déc. 2026 dans `ed40015` sur `feature/site-complet` ; `git status --short` est vide après le commit.
 
 ## 3. Branche et référence Git
 
 - Branche courante : `feature/site-complet`
-- Dernier commit de référence : `ed40015` (29 déc. 2026) — docs: consolidation P0 (10 livrables P0 + 5 documents photo + handoff + AGENTS.md + DECISIONS.md). Commit de base du code applicatif : `4b607b9` (22 déc. 2026).
+- Dernier commit de référence : `c850ae3` (29 déc. 2026, OpenCode) — lots 0 à 3 : contenus sourcés avec statuts du registre, tokens/échelle typo, composants, parallaxe retirée. Commit doc précédent : `ed40015` (consolidation P0). Correction documentaire en cours : commit suivant ce fichier.
+- Commit de base du code applicatif : `4b607b9` (22 déc. 2026).
 - Branche `main` : **ne jamais pousser ni fusionner sans validation explicite du porteur**.
-- Fichiers non suivis : aucun après `ed40015` (`git status --short` vide).
+- Fichiers non suivis : aucun (`git status --short` ne montre que la correction documentaire en cours : `docs/FACT_CHECK_REGISTER.md` et ce fichier).
 - Le handoff est suivi par Git (vérifié : `git ls-files docs/PROJECT_HANDOFF.md` → `docs/PROJECT_HANDOFF.md`) et n'est pas ignoré (`.gitignore` ne contient aucun motif `docs/` ni `*.md`).
 
 ## 4. Fichiers de référence (lire dans cet ordre)
@@ -56,7 +57,7 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 | `docs/IMMERSIVE_EXPERIENCE.md` | Séquence d'accueil, catalogue de mouvements autorisés, vidéo, son, budgets | Rédigé |
 | `docs/CONTENT_COPYWRITING_STRATEGY.md` | Ton, lexique, gabarits, microcopies, interdits | Rédigé |
 | `docs/SEO_STRATEGY.md` | Thèmes de mots-clés, balises, JSON-LD, technique, mesure | Rédigé |
-| `docs/SOCIAL_MEDIA_ECOSYSTEM.md` | Présences constatées (aucune URL confirmée), règles, gouvernance | Rédigé |
+| `docs/SOCIAL_MEDIA_ECOSYSTEM.md` | Présences, règles, gouvernance ; Facebook et LinkedIn confirmés le 29 déc. 2026 | Rédigé |
 | `docs/UX_USER_JOURNEYS.md` | 6 personas-hypothèses, 5 parcours, flux de tâches, décisions issues d'`UX_RESEARCH.md` | Rédigé |
 | `docs/OPEN_CODE_IMPLEMENTATION_PLAN.md` | Lots 0 à 11, critères d'acceptation, interdits | Rédigé |
 | `docs/QUALITY_REVIEW.md` | État des livrables, grille documentaire (D1–D10), grille d'implémentation (3.1–3.10), verdicts | Rédigé |
@@ -89,7 +90,7 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 
 ### 5.5 Consolidation du 29 déc. 2026
 - Décision porteur : **aucune parallaxe continue en V1** ; immersion par storytelling visuel, scrollytelling, séquences narratives, transitions et interactions (`IMMERSIVE_EXPERIENCE.md` §2 bis, `CREATIVE_DIRECTION.md` §4, `DECISIONS.md`).
-- 14 contradictions classées en 3 niveaux dans `FACT_CHECK_REGISTER.md` §5 : bloquantes (7), produit (3), non bloquantes (3) ; la graphie du nom (#14) est résolue.
+- 14 contradictions classées dans `FACT_CHECK_REGISTER.md` §5 : **4 résolues** (§5.0 : #1 création, #2 participants, #13 parallaxe, #14 graphie) et **10 ouvertes** (§5.1 bloquantes ×4 : #3–#6 ; §5.2 produit ×3 : #10–#12 ; §5.3 non bloquantes ×3 : #7–#9). Aucune contradiction ajoutée ni retirée depuis l'audit initial.
 - Commit `ed40015` : 18 fichiers (16 ajoutés, 2 modifiés), 1950 insertions, sur `feature/site-complet` ; `git status --short` vide après commit.
 
 ## 6. Fichiers récemment modifiés / ajoutés
@@ -133,14 +134,15 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 | Photos | Uniquement via `MediaService` ; jamais d'IA/banque d'images ; originaux préservés | Directive + addendum |
 | Photos filigranées / presse / mineurs | Crédit ou exclusion ; plan large ou autorisation | `IMAGE_RIGHTS_AND_CREDITS.md` |
 | Parallaxe | **Aucune parallaxe continue en V1** (décision porteur, 29 déc. 2026) ; immersion par storytelling visuel, scrollytelling, séquences narratives, transitions et interactions (`IMMERSIVE_EXPERIENCE.md` §2 bis) | Porteur, 29 déc. 2026 ; `DECISIONS.md` |
-| Contradictions | 14 contradictions classées : 7 bloquantes (5 résolues, 1 à arbitrer, 2 non confirmées), 3 produit, 3 non bloquantes, 1 résolue | `FACT_CHECK_REGISTER.md` §5 (29 déc. 2026) |
+| Contradictions | 14 lignes : **4 résolues** (#1, #2, #13, #14) et **10 ouvertes** (#3–#6 bloquantes, #10–#12 produit, #7–#9 non bloquantes) | `FACT_CHECK_REGISTER.md` §5 (29 déc. 2026) |
+| Coordonnées officielles | Adresse : « Douala Ange Raphael Fin Goudron après Hôtel Le Select » ; tél. : `+237 693 06 08 66` / `+33 6 95 57 50 56` ; HelloAsso `https://www.helloasso.com/associations/patrie-art` ; Facebook `https://www.facebook.com/patrieart/` ; LinkedIn `https://cm.linkedin.com/in/patrie-art-cameroun-69bb31215` (URL à vérifier avant mise en ligne) | Porteur, 29 déc. 2026 |
 
 ## 8. Problèmes et points bloquants
 
 ### 8.1 Bloquants pour la publication (contenu)
-- Statut juridique, RCCM, adresse du siège : **non fournis** → mentions légales incomplètes.
-- Téléphones : non confirmés → non affichés.
-- Réseaux sociaux : aucune URL confirmée → aucun lien affiché.
+- Statut juridique, RCCM : **non fournis** → mentions légales incomplètes. Adresse, téléphones, HelloAsso, Facebook et LinkedIn sont confirmés par le porteur le 29 déc. 2026 (registre §3).
+- Téléphone `+237 6 56 85 58 22` (page Facebook) et `+237 699 336 963` (affiche ateliers) : à confirmer comme contacts publics.
+- LinkedIn : URL fournie par le porteur, à tester avant mise en ligne.
 - Chronologie acte/édition de la Nuit du Patrimoine : **non tranchée** ; résolution recommandée dans `FACT_CHECK_REGISTER.md` §5.1 (#3) : publier par année + thème + lieu sans numéro tant que le porteur n'a pas fourni la correspondance.
 - Témoignages nominatifs absents → aucun témoignage publié.
 - Articles d'actualité réels absents → section à masquer tant qu'il n'y en a pas deux.
@@ -164,13 +166,15 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 | État Git (après commit) | `git status --short`, `git log -1 --oneline` | `git status --short` vide (arbre propre) ; `git log -1` → `ed40015 docs: consolidation P0…` | 29 déc. 2026 |
 | Vérification handoff suivi | `git ls-files docs/PROJECT_HANDOFF.md` | `docs/PROJECT_HANDOFF.md` suivi ; `git check-ignore` → non ignoré | 29 déc. 2026 |
 | Greps de cohérence docs | voir §5.3 | Conformes (aucun résidu) | 29 déc. 2026 |
-| Greps parallaxe | `grep -n -i parallax` sur les docs | Toutes les mentions alignées sur la décision du 29 déc. 2026 | 29 déc. 2026 |
+| Greps parallaxe | `grep -n -i parallax` sur les docs | Toutes les mentions alignées sur la décision du 29 déc. 2026 ; #13 rangée en §5.0 (résolues) du registre | 29 déc. 2026 |
+| Décompte contradictions | contrôle automatisé sur `FACT_CHECK_REGISTER.md` §5 | 14 lignes (#1 à #14), 0 doublon, 4 résolues + 10 ouvertes (4 + 3 + 3) | 29 déc. 2026 |
+| Registre après `c850ae3` | `git status --short` | Seule la correction documentaire (`docs/FACT_CHECK_REGISTER.md`, `docs/PROJECT_HANDOFF.md`) est modifiée | 29 déc. 2026 |
 | Suite PHP | `php tests/run.php` | **54 vérifications OK** (lots 0-3 : routes, aucun contenu À VALIDER rendu, 404 sur fiche à valider, parallaxe absente, CSP) ; `php -l` OK sur fichiers modifiés ; contrastes 8/8 ≥ 4,5:1 (script temporaire mesurant les paires des jetons) | 29 déc. 2026 |
 | Suite PHP (historique) | `php tests/run.php` | 45 vérifications OK ; `tests/crawl.php` : 69 URL, 40 pages HTML, aucun lien cassé ; Lighthouse accueil : accessibilité 100, bonnes pratiques 100, SEO 100 ; charge initiale 227 Ko hors vidéo (`TEST_REPORT.md`, section du 22 déc. 2026, commit `4b607b9`) | 22 déc. 2026 |
 
 ## 10. Prochaines actions prioritaires (dans l'ordre)
 
-1. **Porteur** : répondre aux validations restantes (`FACT_CHECK_REGISTER.md` §7) — en priorité l'arbitrage unique sur la numérotation NDP, le statut juridique/RCCM/adresse, les téléphones, HelloAsso, les réseaux.
+1. **Porteur** : répondre aux validations restantes (`FACT_CHECK_REGISTER.md` §7) — en priorité l'arbitrage unique sur la numérotation NDP, puis le statut juridique/RCCM.
 2. **Porteur** : valider la promesse de marque, la direction par page et les séquences de scrollytelling.
 3. **Claude** : mettre à jour les docs après ces réponses ; aucune nouvelle validation n'est demandée pour la parallaxe ni pour la graphie du nom (tranchées).
 4. **OpenCode** : lots 0 à 3 **faits** (29 déc. 2026). Suite : lot 4 (structure des 25 URL — l'essentiel existe déjà via `SiteContent`, reste à aligner gabarits/états vides), lot 5 (séquences narratives §2 bis — parallaxe déjà retirée), lot 6 (images via `MediaService` + droits/consentement), lot 7 (SEO : sitemap/JSON-LD existent, reste le contrôle `BreadcrumbList`), lots 8-9 (formulaires dédiés, HelloAsso si URL confirmée), lot 10 (administration), lot 11 (recette complète dont crawl + captures). Rendre compte selon le format du §3 du plan ; mettre à jour `TEST_REPORT.md` et ce fichier après chaque lot.
@@ -180,8 +184,8 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 ## 11. Ce qui reste attendu du porteur (liste courte)
 
 - Arbitrage unique : chronologie Nuit du Patrimoine (acte ↔ édition, années, lieux, chiffres par édition).
-- Statut juridique, RCCM, adresse, hébergeur (et année du siège en France).
-- Téléphones confirmés ; page HelloAsso confirmée ; réseaux sociaux officiels.
+- Statut juridique, RCCM, hébergeur (et année du siège en France).
+- Téléphone `+237 6 56 85 58 22` : contact public ou non ?
 - Date de mise à jour du dossier institutionnel ; accord de publication de la devise et des valeurs.
 - Graphie officielle du fondateur ; accords individuels équipe (nom + photo).
 - Justificatifs des distinctions ; accord d'usage des logos de partenaires.
@@ -191,7 +195,7 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 - Affiche ateliers : le Gmail et le téléphone affichés sont-ils encore valides ?
 - Décision sur les analytics ; participants aux tests utilisateurs.
 
-*La parallaxe et la graphie du nom ne sont plus dans cette liste : tranchées le 29 déc. 2026.*
+*Ne sont plus dans cette liste car tranchés ou confirmés le 29 déc. 2026 : parallaxe, graphie du nom, adresse, téléphones `+237 693 06 08 66` / `+33 6 95 57 50 56`, HelloAsso, Facebook, LinkedIn. La parallaxe n'est pas un point en attente : c'est une consigne d'implémentation (lot 5) déjà partiellement appliquée (`c850ae3`).*
 
 ## 12. Protocole de reprise (obligatoire pour tout nouvel agent)
 

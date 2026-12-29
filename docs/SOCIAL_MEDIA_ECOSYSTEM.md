@@ -10,12 +10,12 @@ Règle absolue : **aucune URL de réseau social n'est publiée ni codée tant qu
 
 | Canal | Présence constatée | Source | Fiabilité | Statut |
 |---|---|---|---|---|
-| Facebook | Page de l'association citée (publications de NDP, Lauréat AOCA 2026 du 16 mars) ; copie de page dans le dépôt (`patrie art donnees web.txt`, 527 lignes) | Dossier, recueil web, `AUDIT_INITIAL.md` | B/D | **À VALIDER** : URL exacte et administrateurs non confirmés |
-| LinkedIn | Profil « Patrie'Art Cameroun » | Synthèse web du 6 déc. 2026 | D | **À VALIDER** : administration non identifiée |
+| Facebook | Page de l'association : `https://www.facebook.com/patrieart/` | Porteur (29 déc. 2026) | B | **CONFIRMÉ** : lien à placer dans le pied de page ; administrateurs à désigner |
+| LinkedIn | Profil « Patrie'Art Cameroun » : `https://cm.linkedin.com/in/patrie-art-cameroun-69bb31215` | Porteur (29 déc. 2026) | B | **CONFIRMÉ** : URL à vérifier avant mise en ligne |
 | Instagram | Aucune présence vérifiée | — | — | **BLOQUÉ** : ne rien afficher |
 | TikTok, YouTube, X | Aucune présence vérifiée | — | — | **BLOQUÉ** |
 | WhatsApp | Groupes et diffusion utilisés (photos d'événements, « WhatsApp » dans les noms de fichiers) | Bibliothèque Drive (4 fichiers WhatsApp) | — | Canal interne ; ne pas publier de numéro |
-| HelloAsso | Page `helloasso.com/associations/patrie-art` ; aucune campagne active constatée | Synthèse web | D | **À VALIDER** |
+| HelloAsso | Page `https://www.helloasso.com/associations/patrie-art` | Porteur (29 déc. 2026) | B | **CONFIRMÉ** : lien du bouton « Faire un don » |
 | Bibliothèque Drive | Lien public (fourni par le porteur) : 370 fichiers, 33 dossiers | Décision porteur, 28 déc. 2026 | B | Source interne ; **ne pas afficher le lien Drive au public** sans décision (photos à droits variables) |
 | E-mail | `contact@patrieart.com` (officiel) ; `associationpatrieart@gmail.com` et `artpatrie@gmail.com` relevés | Décision porteur ; affiche ateliers ; audit | B | Officiel : contact@. Les adresses Gmail sont à **confirmer ou à retirer** |
 
@@ -79,7 +79,9 @@ Règle absolue : **aucune URL de réseau social n'est publiée ni codée tant qu
 5. Tenir un calendrier mensuel dès janvier 2027 (à valider).
 
 ## 9. Décisions attendues du porteur
-1. Liste officielle des réseaux et administrateurs.
-2. Adresse e-mail de contact unique (contact@patrieart.com, ou autre).
-3. Responsable des publications et du délai de réponse.
-4. Autorisation d'afficher ou non le lien de la bibliothèque Drive au public.
+1. Administrateurs des comptes confirmés (Facebook, LinkedIn) ; autres réseaux non confirmés.
+2. Responsable des publications et du délai de réponse.
+3. Autorisation d'afficher ou non le lien de la bibliothèque Drive au public.
+4. Le téléphone `+237 6 56 85 58 22` (Facebook) est-il un contact public ?
+
+*Confirmés le 29 déc. 2026 : Facebook, LinkedIn, HelloAsso, adresse et téléphones (voir `FACT_CHECK_REGISTER.md` §3).*
