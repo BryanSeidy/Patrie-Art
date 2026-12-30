@@ -26,7 +26,10 @@ $v = '20261222';
 <meta name="twitter:image" content="<?= $e($site) ?><?= $e($ogImage ?? '/images/Nuit_du_patrimoine_8.webp') ?>">
 <?php endif; ?>
 <meta name="theme-color" content="#432918">
+<link rel="icon" type="image/svg+xml" href="<?= $b ?>/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="<?= $b ?>/images/brand/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= $b ?>/images/brand/favicon-32.png">
+<link rel="shortcut icon" href="<?= $b ?>/favicon.ico">
 <link rel="apple-touch-icon" href="<?= $b ?>/images/brand/apple-touch-icon.png">
 <link rel="preload" href="<?= $b ?>/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?= $b ?>/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +44,7 @@ $v = '20261222';
       <img src="<?= $b ?>/images/brand/patrieart-symbole-96.png" alt="" width="51" height="48">
       <span class="brand-name">PATRIE ART</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
     <nav id="menu-principal" class="main-nav" aria-label="Navigation principale">
       <ul>
         <?php foreach ($nav as [$href, $label]): ?>
@@ -93,6 +96,7 @@ $v = '20261222';
   </div>
   <div class="container footer-legal"><p>© <?= date('Y') ?> PATRIE ART. Tous droits réservés.</p></div>
 </footer>
+<button type="button" class="back-to-top" id="retour-haut" aria-label="Retour en haut de la page" hidden>&uarr;</button>
 <div class="lightbox" id="visionneuse" role="dialog" aria-modal="true" aria-label="Visionneuse de photographies" hidden>
   <button type="button" class="lb-btn lb-close" aria-label="Fermer la visionneuse">&times;</button>
   <button type="button" class="lb-btn lb-prev" aria-label="Photographie précédente">&#8249;</button>

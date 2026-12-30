@@ -1,5 +1,6 @@
 <?php use App\Core\View; $e = [View::class, 'e']; ?>
 <nav class="container crumbs" aria-label="Fil d’Ariane"><a href="<?= $b ?>/">Accueil</a> <span aria-hidden="true">›</span> <a href="<?= $b ?>/evenements">Événements</a> <span aria-hidden="true">›</span> <span aria-current="page"><?= $e($event['title']) ?></span></nav>
+<div class="container"><a class="return-link" href="<?= $b ?>/evenements">Retour aux événements</a></div>
 <section class="detail-hero">
   <div class="container split">
     <div>

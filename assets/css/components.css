@@ -29,19 +29,39 @@
 .header-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:68px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:var(--s-2);text-decoration:none;color:var(--c-brown-900)}
 .brand-name{font:700 1.15rem/1 var(--font-display);letter-spacing:.04em}
-.nav-toggle{display:none;min-height:var(--tap);padding:0 var(--s-3);border:2px solid var(--c-brown-900);background:transparent;color:var(--c-brown-900);border-radius:999px;font:600 var(--fs-1) var(--font-body);cursor:pointer}
+.nav-toggle{display:none;position:relative;z-index:55;width:var(--tap);height:var(--tap);min-height:var(--tap);padding:0;border:2px solid var(--c-brown-900);background:transparent;border-radius:999px;cursor:pointer;align-items:center;justify-content:center}
+.nav-toggle-icon{position:relative;display:block;width:22px;height:16px}
+.nav-toggle-icon,.nav-toggle-icon::before,.nav-toggle-icon::after{content:"";position:absolute;left:0;width:22px;height:2px;border-radius:2px;background:var(--c-brown-900);transition:transform .32s var(--ease),opacity var(--t-fast) var(--ease),top .32s var(--ease)}
+.nav-toggle-icon{top:7px}
+.nav-toggle-icon::before{top:-7px}
+.nav-toggle-icon::after{top:7px}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon{background:transparent}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after{top:0;transform:rotate(-45deg)}
 .main-nav{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
 .main-nav ul{display:flex;gap:var(--s-4);list-style:none;margin:0;padding:0}
 .main-nav a:not(.btn){display:inline-flex;align-items:center;min-height:var(--tap);color:var(--c-ink);text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
 .main-nav a:not(.btn):hover,.main-nav a[aria-current="page"]{border-bottom-color:var(--action)}
 @media (max-width:760px){
-  .js .nav-toggle{display:inline-flex;align-items:center}
+  .js .nav-toggle{display:inline-flex}
   .js .main-nav{display:none}
-  /* Menu mobile plein écran (lot 3) : sous l'en-tête collant (z 50) pour garder le bouton Fermer accessible */
-  .js .main-nav.is-open{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:var(--s-2);background:var(--c-ivory);padding:5.5rem var(--gutter) var(--s-5);overflow-y:auto}
+  /* Menu mobile plein écran : s’ouvre depuis le bouton ; fermeture plus rapide (état .is-closing) */
+  .js .main-nav.is-open{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:var(--s-2);background:var(--c-ivory);padding:5.5rem var(--gutter) var(--s-5);overflow-y:auto;animation:menu-in .34s var(--ease) both}
+  .js .main-nav.is-closing{animation:menu-out .18s var(--ease) both}
+  @keyframes menu-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @keyframes menu-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px)}}
   .js .main-nav.is-open ul{flex-direction:column;gap:0}
+  .js .main-nav.is-open ul li{animation:menu-item .4s var(--ease) both}
+  .js .main-nav.is-open ul li:nth-child(1){animation-delay:.04s}
+  .js .main-nav.is-open ul li:nth-child(2){animation-delay:.09s}
+  .js .main-nav.is-open ul li:nth-child(3){animation-delay:.14s}
+  .js .main-nav.is-open ul li:nth-child(4){animation-delay:.19s}
+  .js .main-nav.is-open ul li:nth-child(5){animation-delay:.24s}
+  .js .main-nav.is-open ul li:nth-child(6){animation-delay:.29s}
+  @keyframes menu-item{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   .js .main-nav.is-open ul a:not(.btn){font-family:var(--font-display);font-size:var(--fs-3);padding-block:var(--s-2);border-bottom:1px solid var(--border)}
   .js .main-nav.is-open .btn{width:100%;margin-top:auto}
+  body.menu-open{overflow:hidden}
 }
 
 /* Hero */
@@ -337,6 +357,33 @@
 .contact-coords p{margin:0 0 var(--s-1)}
 .contact-coords a{font-weight:700;color:var(--c-green-700);text-decoration:none}
 .contact-coords a:hover{text-decoration:underline}
+
+/* ===== Finition UX/UI : retour, liens contextuels, mobile-first ===== */
+/* Bouton « Retour en haut » : discret, cible tactile 48 px */
+.back-to-top{position:fixed;right:var(--s-3);bottom:var(--s-3);z-index:60;width:48px;height:48px;border-radius:50%;border:2px solid var(--c-brown-900);background:var(--c-ivory);color:var(--c-brown-900);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-2);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--t-med) var(--ease),transform var(--t-med) var(--ease),background var(--t-fast) var(--ease)}
+.back-to-top.is-visible{opacity:1;transform:none;pointer-events:auto}
+.back-to-top:hover{background:var(--c-sand)}
+.back-to-top[hidden]{display:none}
+/* Lien de retour contextuel en tête des pages de détail */
+.return-link{display:inline-flex;align-items:center;gap:.4rem;min-height:var(--tap);font-weight:700;color:var(--c-green-700);text-decoration:none}
+.return-link::before{content:"←";transition:transform var(--t-fast) var(--ease)}
+.return-link:hover::before{transform:translateX(-4px)}
+/* Durcissement mobile : aucun contenu essentiel ne dépend du survol ;
+   les effets de survol n’existent que sur pointeur fin (souris). */
+@media (hover:none){
+  .mosaic-caption{opacity:1;transform:none}
+  .media-arrow{opacity:1;transform:none}
+  .media-frame::after{opacity:1}
+}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-2px)}
+}
+/* Lisibilité mobile : corps de texte jamais sous 16 px, aucun débordement */
+@media (max-width:760px){
+  body{font-size:1rem}
+  .hero h1{max-width:none}
+  .crumbs{font-size:var(--fs-0)}
+}
 
 /* ===== Lot 3 : états et composants complémentaires ===== */
 /* Bouton en chargement : libellé conservé, retour visuel immédiat (DESIGN_SYSTEM §3) */

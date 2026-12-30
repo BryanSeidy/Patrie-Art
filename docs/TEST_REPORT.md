@@ -123,5 +123,19 @@ Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px �
 - **Problèmes ouverts** : (1) navigateur mobile non émulé ici — menu plein écran vérifié par DOM/clavier, pas à l’œil en 360 px ; (2) MySQL local arrêté → `media_integration.php` et import photos en base non rejoués ; (3) divergence de numéros entre le message porteur (`656/696/751`) et le registre commité (`693/95 57`, ★ retenu) — à trancher ; (4) mentions légales encore incomplètes (directeur de publication, hébergeur).
 - **GO/NO-GO** : **GO** pour la recette porteur (lot 11 restant : base de test + mobile à l’œil + Lighthouse externe). Aucun bloquant technique ; les points ci-dessus sont des vérifications, pas des blocages de code.
 
+## Passe de finition UX/UI mobile-first (30 déc. 2026, branche `feature/site-complet`)
+| Test | Résultat |
+|---|---|
+| Menu mobile : icône hamburger à 3 barres (plus de texte « Menu » visible), libellé accessible « Ouvrir/Fermer le menu », transformation en croix, ouverture en cascade des liens, fermeture plus rapide (`.is-closing` 190 ms vs ouverture .34 s), Échap + clic lien, verrouillage du défilement (`body.menu-open`, focus ramené) | Vérifié en navigateur réel par DOM : bouton bascule `aria-expanded`, état `is-closing` après Échap, focus sur le premier lien à l’ouverture ; console sans erreur. Le rendu visuel en émulation 360 px reste à confirmer à l’œil (l’onglet intégré suit la fenêtre du poste, pas d’émulation 360/390 px disponible ici) |
+| View Transitions natives (progressive enhancement) : `@supports` + fondu .22/.32 s, JS `document.startViewTransition` avec repli navigation directe, désactivé en `prefers-reduced-motion` | Présent (`typeof document.startViewTransition === 'function'` dans Chromium intégré) ; aucun SPA/Barba ajouté ; Lenis non retenu (injustifié face au défilement natif) |
+| Retour en haut : bouton discret apparu seulement sur pages longues (>600 px défilés) | Présent dans le DOM (`#retour-haut`) ; seuil testé visuellement au prochain contrôle mobile |
+| Liens de retour contextuels (« Retour aux projets/événements/actualités/galerie », fil d’Ariane conservé, historique natif inchangé) | En place sur projet, événement, article, album, axe, parcours |
+| Hover-only : légendes mosaïque et flèches cartes toujours visibles sur tactile (`@media (hover:none)`) ; effets hover réservés à `(hover:hover) and (pointer:fine)` | CSS en place |
+| Favicon : symbole seul sans fond blanc — `favicon.svg` (transparent), `favicon-48/32.png`, `favicon.ico` multi-résolution 16/32/48 (4,2 Ko), `apple-touch-icon.png` 180 | Générés depuis `images/brand/patrieart-symbole.png` (pad carré + marge 12 %) ; liens déclarés dans le layout ; rendu onglet à confirmer à l’œil |
+| `php tests/run.php` | **67 vérifications OK** (inchangé : aucune route modifiée) |
+| `php tests/crawl.php` | **72 URL explorées, 44 pages HTML, aucun lien cassé** |
+| Navigateur réel : hero vidéo en lecture, aucun débordement horizontal, aucune erreur console | OK |
+| Lighthouse / émulation 360-390 px | **Non exécutés** (Lighthouse non bundlé dans l’app desktop ; pas d’émulation viewport ici) — à faire en externe/WAMP |
+
 ### Reste à faire (lots du prompt maître non traités dans cette passe)
 Lot 1 (services de contenu), lot 2 (administration CRUD complète), lot 4 avancé (formulaires spécialisés dédiés — le formulaire de contact unique à 7 types couvre déjà les parcours), lot 5 (seeds + import photos en base), fin du lot 6 (déclaration de don en base + écran de confirmation ; la page `/soutenir` masque le bouton tant que `donate.helloasso_url` est vide), fin du lot 9 (guides ADMIN/DEPLOYMENT/CONTENT), lot 10 (déplacement du reste des restes WordPress vers `legacy/`).

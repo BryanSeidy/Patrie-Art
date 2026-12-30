@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF — MÉMOIRE OPÉRATIONNELLE DU PROJET PATRIE ART
 
-Mis à jour : 29 décembre 2026 (OpenCode — lots 4 à 11 implémentés et testés ; point de contrôle fin de lot 5 : GO. Reste le contrôle visuel mobile à l’œil et la base de test MySQL)
+Mis à jour : 30 décembre 2026 (OpenCode — passe de finition UX/UI mobile-first : hamburger animé, View Transitions natives, retour en haut, liens de retour, favicons transparents ; tests 67 OK, crawl 72 URL propre. Reste : contrôle visuel token mobile à l’œil + Lighthouse externe + arbitrage numéros 656/693)
 Rôle de ce fichier : **point d'entrée unique** pour tout agent (Claude, OpenCode, autre) qui reprend le projet. Il ne remplace pas les documents de référence ; il dit où en est le projet, ce qui est fait, ce qui reste, et ce qui bloque.
 Règle : toute affirmation marquée « fait » a une preuve ; « testé » signifie qu'une commande ou un contrôle a réellement été exécuté. Le reste est « envisagé » ou « à faire ».
 
@@ -19,7 +19,7 @@ Règle : toute affirmation marquée « fait » a une preuve ; « testé » signi
 |---|---|---|
 | P0 — Documentation stratégique | 10 documents P0 + 5 documents photo (addendum) | **Rédigés, consolidés et commités** (`ed40015`, 29 déc. 2026) ; correction du 29 déc. 2026 : 14 contradictions = 4 résolues + 10 ouvertes ; coordonnées officielles du porteur enregistrées dans le registre |
 | P1 — Audit du dépôt et du visuel | `AUDIT_INITIAL.md`, `CONTENT_INVENTORY.md`, `PHOTOGRAPHIC_ASSET_CATALOG.md` | Fait |
-| P2 — Implémentation code | Lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` | **Lots 0 à 11 implémentés** (29 déc. 2026, OpenCode). Tests : 67 vérifications OK, crawl 69 URL/44 pages sans lien cassé, contrôles navigateur réels (desktop). Reste : recette visuelle mobile porteur + import photos en base (MySQL local à démarrer) |
+| P2 — Implémentation code | Lots 0 à 11 de `OPEN_CODE_IMPLEMENTATION_PLAN.md` | **Lots 0 à 11 implémentés + passe de finition UX/UI mobile-first** (30 déc. 2026, OpenCode) : hamburger animé, View Transitions natives, retour en haut/contextuel, favicons transparents multi-tailles. Tests : 67 OK, crawl 72 URL/44 pages sans lien cassé, navigateur réel OK. Reste : recette visuelle mobile porteur (360/390 px), Lighthouse externe, import photos en base (MySQL local à démarrer) |
 | P3 — Recette | Tests + captures | À faire (après implémentation) |
 
 **Session Claude (29 déc.) : aucun code modifié.** Les 16 nouveaux documents Markdown et les 2 fichiers modifiés (`AGENTS.md`, `docs/DECISIONS.md`) ont été commités le 29 déc. 2026 dans `ed40015` sur `feature/site-complet` ; `git status --short` est vide après le commit.
@@ -178,7 +178,8 @@ Modifiés dans le même commit : `AGENTS.md` (pointe vers le handoff), `docs/DEC
 1. **Porteur** : répondre aux validations restantes (`FACT_CHECK_REGISTER.md` §7) — en priorité l'arbitrage unique sur la numérotation NDP, puis le statut juridique/RCCM.
 2. **Porteur** : valider la promesse de marque, la direction par page et les séquences de scrollytelling.
 3. **Claude** : mettre à jour les docs après ces réponses ; aucune nouvelle validation n'est demandée pour la parallaxe ni pour la graphie du nom (tranchées).
-4. **OpenCode** : lots 0 à 11 **implémentés** (29 déc. 2026). Reste côté recette : démarrer MySQL local et rejouer `tests/media_integration.php` + `database/import-photos.php`, contrôle visuel mobile (360/390 px) et Lighthouse externe, arbitrage des numéros 656/696/751 vs 693/95 57. Revue Claude selon `QUALITY_REVIEW.md` §3.
+4. **OpenCode** : lots 0 à 11 **implémentés** + finition UX/UI mobile-first **faite** (30 déc. 2026). Reste côté recette : démarrer MySQL local et rejouer `tests/media_integration.php` + `database/import-photos.php`, contrôle visuel mobile (360/375/390 px) à l’œil et Lighthouse externe, arbitrage des numéros 656/696/751 vs 693/95 57. Revue Claude selon `QUALITY_REVIEW.md` §3.
+   - **Passe de finition (30 déc.)** : menu hamburger 3 barres → croix, cascade des liens, fermeture plus rapide, verrouillage du scroll ; View Transitions natives (repli naturel, reduced-motion coupé) — ni Barba ni Lenis ; bouton « Retour en haut » + liens « Retour aux … » sur les détails (historique/filtres natifs conservés) ; hover-only neutralisé sur tactile ; favicons SVG/PNG/ICO transparents depuis le symbole officiel. Preuves : `TEST_REPORT.md` (section 30 déc.), crawl 72 URL propre, navigateur réel sans erreur console. Non vérifié : émulation 360 px à l’œil, Lighthouse.
    - **GO/NO-GO du lot 0 (29 déc. 2026)** : GO — dépôt propre et testé (45→54 vérifications), architecture viable telle quelle, aucun bloquant technique ; seuls blocages = informations métier en attente du porteur (§11), traitées par non-publication.
 5. **Claude** : revue lot par lot avec `QUALITY_REVIEW.md` §3.
 

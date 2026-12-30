@@ -3,6 +3,7 @@
   <div class="container split">
     <div>
       <nav class="crumbs" aria-label="Fil d’Ariane"><a href="<?= $b ?>/">Accueil</a> <span aria-hidden="true">›</span> <a href="<?= $b ?>/sengager">S’engager</a> <span aria-hidden="true">›</span> <span aria-current="page"><?= $e($journey['title']) ?></span></nav>
+      <p><a class="return-link" href="<?= $b ?>/sengager">Retour à S’engager</a></p>
       <p class="eyebrow reveal">S’engager</p>
       <h1 class="reveal d1"><?= $e($journey['title']) ?></h1>
       <p class="lead-dark reveal d2"><?= $e($journey['lead']) ?></p>

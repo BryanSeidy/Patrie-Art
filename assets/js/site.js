@@ -7,17 +7,81 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
 
-  /* Menu mobile */
+  /* Menu mobile : ouverture animée depuis le bouton, fermeture plus rapide,
+     verrouillage du défilement de fond, focus restauré au bouton. */
   var btn = document.querySelector('.nav-toggle');
   var nav = document.getElementById('menu-principal');
   if (btn && nav) {
+    var closeTimer = null;
     function setMenu(open) {
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      nav.classList.toggle('is-open', open);
+      if (open) {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        nav.classList.remove('is-closing');
+        nav.classList.add('is-open');
+        document.body.classList.add('menu-open');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', 'Fermer le menu');
+        var first = nav.querySelector('a');
+        if (first) first.focus();
+      } else {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Ouvrir le menu');
+        document.body.classList.remove('menu-open');
+        if (reduced) {
+          nav.classList.remove('is-open');
+        } else {
+          nav.classList.add('is-closing');
+          closeTimer = setTimeout(function () {
+            nav.classList.remove('is-open', 'is-closing');
+            closeTimer = null;
+          }, 190);
+        }
+      }
     }
     btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setMenu(false);
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); btn.focus(); }
+    });
+  }
+
+  /* Transitions entre pages (View Transitions natives, progressive) :
+     fondu léger, aucun SPA, repli naturel si non supporté / reduced-motion. */
+  if (!reduced && document.startViewTransition) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (a.target === '_blank' || a.hasAttribute('download')) return;
+      if (href.charAt(0) === '#') return;
+      if (/^(mailto:|tel:|https?:\/\/)/i.test(href) && a.host && a.host !== location.host) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var go = function () { location.href = a.href; };
+      if (document.startViewTransition) {
+        var t = document.startViewTransition(go);
+        if (t && t.finished && t.finished.catch) t.finished.catch(function () {});
+      } else {
+        go();
+      }
+    });
+  }
+
+  /* Bouton « Retour en haut » : visible seulement sur les pages longues */
+  var toTop = document.getElementById('retour-haut');
+  if (toTop) {
+    var onScrollTop = function () {
+      var long = document.documentElement.scrollHeight > window.innerHeight * 1.6;
+      var past = window.scrollY > 600;
+      if (long && past) { toTop.hidden = false; toTop.classList.add('is-visible'); }
+      else { toTop.classList.remove('is-visible'); if (!past) toTop.hidden = true; }
+    };
+    window.addEventListener('scroll', onScrollTop, { passive: true });
+    onScrollTop();
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
   }
 
