@@ -153,5 +153,19 @@ Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px �
 
 **Défauts constatés** : aucun défaut bloquant corrigé pendant cette recette (aucun changement de code applicatif, seuls les tests ont été ajoutés). Limites d’environnement documentées ci-dessus (pas d’émulation viewport/Lighthouse/MySQL ici).
 
+## Correction ciblée mobile — composition et hiérarchie (30 déc. 2026)
+| Point | Résultat (navigateur réel) |
+|---|---|
+| 1. Hamburger sans cercle | `.nav-toggle` : `border:0`, fond transparent, 48×48 px (zone tactile conservée), croix à l’ouverture inchangée. Vérifié : `borderTopWidth = 0px`, capture avant/après |
+| 2. Hero mobile hiérarchisé | Surtitre compact (`.hero-eyebrow`) → titre dominant (`clamp(2.4rem,9vw,3.1rem)`, max 13ch) → description courte → **un seul CTA primaire pleine largeur** (52 px mesurés) + lien secondaire discret « Voir la galerie » (souligné, 48 px). Capture avant/après |
+| 3. Indicateur « DÉCOUVRIR » | Supprimé du DOM accueil (`cue: false` en navigateur) et masqué sur mobile (`.hero-cue{display:none}`) — plus de superposition ni de redondance avec « Découvrir nos projets » |
+| 4. Boutons uniformes | `.btn` : `min-height:52px`, rayon 14 px, typo 1 rem/600, padding .8rem 1.5rem, flèche alignée (`gap`), enfoncement au clic `scale(.985)` — appliqué partout (primary/secondary/light/ghost) |
+| 5. Cadrage hero | `object-position: center 38%` (desktop), `center 32%` (mobile) sur poster + vidéo ; dégradé existant conservé |
+| 6. Liens de retour | Libellés « Tous les projets / Toutes les actualités / Tous les événements / Retour à la galerie… », bloc `.detail-return` 48 px avec filet, au-dessus du titre (`aboveTitle: true` mesuré) ; fil d’Ariane et filtre `?axe=` inchangés |
+| 7. Densité | Suppression du cercle hamburger et de la cue ; aucun badge ajouté ; espacements hero resserrés par la hiérarchie, pas par réduction arbitraire des tailles |
+| 8. Validation | Captures navigateur réel (hero + fiche projet) ; `php tests/run.php` → **76 OK** (dont nouveau test cercle/cue) ; crawl **72 URL / 44 pages / aucun lien cassé** ; console sans erreur ; overflow : aucun |
+| Défaut constaté et corrigé | Double flèche « ← ← » sur les liens de retour (texte + CSS) — corrigé le même jour (flèche uniquement en CSS) |
+| Non vérifié | Émulation exacte 360×800 / 390×844 (l’onglet intégré suit la fenêtre du poste, ~783 px) : contrôles par DOM + règles media queries ; Lighthouse/MySQL/import photos toujours restants |
+
 ### Reste à faire (lots du prompt maître non traités dans cette passe)
 Lot 1 (services de contenu), lot 2 (administration CRUD complète), lot 4 avancé (formulaires spécialisés dédiés — le formulaire de contact unique à 7 types couvre déjà les parcours), lot 5 (seeds + import photos en base), fin du lot 6 (déclaration de don en base + écran de confirmation ; la page `/soutenir` masque le bouton tant que `donate.helloasso_url` est vide), fin du lot 9 (guides ADMIN/DEPLOYMENT/CONTENT), lot 10 (déplacement du reste des restes WordPress vers `legacy/`).

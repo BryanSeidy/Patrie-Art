@@ -135,7 +135,8 @@ check('Recette : hover neutralisé sur tactile', str_contains($layoutComponents,
 check('Recette : favicon SVG + ICO déclarés dans le layout', str_contains($home, 'favicon.svg') && str_contains($home, 'favicon.ico'));
 check('Recette : bouton retour en haut présent', str_contains($home, 'id="retour-haut"'));
 $detailBody = \App\Core\Kernel::handle($mk('GET', '/projets/nuit-du-patrimoine'))?->body ?? '';
-check('Recette : lien de retour contextuel + fil d’Ariane sur fiche', str_contains($detailBody, 'Retour aux projets') && str_contains($detailBody, 'crumbs'));
+check('Recette : lien de retour contextuel + fil d’Ariane sur fiche', str_contains($detailBody, 'Tous les projets') && str_contains($detailBody, 'crumbs'));
+check('Correction mobile : aucun cercle sur le hamburger + cue mobile supprimée', str_contains($layoutComponents, '.nav-toggle{') && str_contains($layoutComponents, 'border:0') && str_contains($layoutComponents, '.hero-cue{display:none}'));
 $filteredBody = \App\Core\Kernel::handle(new Request('GET', '/projets', ['axe' => 'creation-diffusion'], [], []))?->body ?? '';
 check('Recette : filtre axe conservé (option sélectionnée)', str_contains($filteredBody, 'value="creation-diffusion" selected') || str_contains($filteredBody, 'Creation') || str_contains($filteredBody, 'Création et diffusion'));
 check('Recette : hover-only absent des légendes mobiles (règle hover:none)', str_contains($layoutComponents, '.mosaic-caption{opacity:1'));

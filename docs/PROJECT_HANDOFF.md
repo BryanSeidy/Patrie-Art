@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF — MÉMOIRE OPÉRATIONNELLE DU PROJET PATRIE ART
 
-Mis à jour : 30 décembre 2026 (OpenCode — recette finale réalisée : 75 tests OK, crawl 72 URL propre, favicon mesuré transparent, parcours de retour/filtres vérifiés en navigateur. Restent : inspection visuelle 360/390 px à l’œil, Lighthouse externe, base MySQL/import photos, arbitrage numéros 656/693)
+Mis à jour : 30 décembre 2026 (OpenCode — correction ciblée mobile appliquée : hamburger sans cercle, hero hiérarchisé (1 CTA + lien discret, cue supprimée), boutons uniformes 52 px, retours « Tous les … » au-dessus du titre ; 76 tests OK, crawl propre, captures navigateur réel. Restent : émulation exacte 360 px à l’œil, Lighthouse externe, base MySQL/import photos, arbitrage numéros 656/693)
 Rôle de ce fichier : **point d'entrée unique** pour tout agent (Claude, OpenCode, autre) qui reprend le projet. Il ne remplace pas les documents de référence ; il dit où en est le projet, ce qui est fait, ce qui reste, et ce qui bloque.
 Règle : toute affirmation marquée « fait » a une preuve ; « testé » signifie qu'une commande ou un contrôle a réellement été exécuté. Le reste est « envisagé » ou « à faire ».
 

@@ -8,15 +8,14 @@ $e = [View::class, 'e'];
     <video class="hero-video" muted loop playsinline preload="none" data-src="<?= $b ?>/videos/background_dance1.mp4" poster="<?= $b ?>/images/Spectacle.jpg" tabindex="-1"></video>
   </div>
   <div class="container hero-inner">
-    <p class="eyebrow reveal">Douala, Cameroun · Depuis <?= $e($founded) ?></p>
+    <p class="eyebrow hero-eyebrow reveal">Douala, Cameroun · Depuis <?= $e($founded) ?></p>
     <h1 class="reveal d1">Faire vivre l’<em>âme culturelle</em> du Cameroun</h1>
     <p class="lead reveal d2">PATRIE ART transmet le patrimoine camerounais par la danse, l’éducation et la création — avec les jeunes, les artistes et les institutions.</p>
-    <div class="actions reveal d3">
+    <div class="actions hero-actions reveal d3">
       <a class="btn btn-primary btn-arrow" href="<?= $b ?>/projets">Découvrir nos projets</a>
-      <a class="btn btn-light btn-arrow" href="<?= $b ?>/galerie">Voir la galerie</a>
+      <a class="hero-secondary btn-arrow" href="<?= $b ?>/galerie">Voir la galerie</a>
     </div>
   </div>
-  <p class="hero-cue" aria-hidden="true"><span>Découvrir</span><span class="hero-cue-line"></span></p>
 </section>
 
 <div class="marquee" aria-hidden="true">

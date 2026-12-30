@@ -1,7 +1,7 @@
 <?php use App\Core\View; $e = [View::class, 'e']; ?>
 <article>
   <nav class="container crumbs" aria-label="Fil d’Ariane"><a href="<?= $b ?>/">Accueil</a> <span aria-hidden="true">›</span> <a href="<?= $b ?>/actualites">Actualités</a> <span aria-hidden="true">›</span> <span aria-current="page"><?= $e($article['title']) ?></span></nav>
-  <div class="container"><a class="return-link" href="<?= $b ?>/actualites">Retour aux actualités</a></div>
+  <div class="container detail-return"><a class="return-link" href="<?= $b ?>/actualites">Toutes les actualités</a></div>
   <section class="detail-hero">
     <div class="container narrow">
       <p class="eyebrow reveal"><?= $e($article['date']) ?></p>
