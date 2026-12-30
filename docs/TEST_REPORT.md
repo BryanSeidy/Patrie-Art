@@ -167,5 +167,15 @@ Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px �
 | Défaut constaté et corrigé | Double flèche « ← ← » sur les liens de retour (texte + CSS) — corrigé le même jour (flèche uniquement en CSS) |
 | Non vérifié | Émulation exacte 360×800 / 390×844 (l’onglet intégré suit la fenêtre du poste, ~783 px) : contrôles par DOM + règles media queries ; Lighthouse/MySQL/import photos toujours restants |
 
+## Mission senior UX/UI — audit et validation (30 déc. 2026)
+| Contrôle | Résultat |
+|---|---|
+| Audit réel navigateur (accueil, liste filtrée, fiche projet/article/événement/album/axe, contact) | Voir `docs/UX_UI_AUDIT.md` (UX-01→06) ; retours mesurés visibles 49 px au-dessus du titre sur les 5 familles ; filtre `?axe=creation-diffusion` restauré (2 cartes) ; ouverture directe fiche OK ; formulaire CSRF/honeypot présent (aucun envoi) |
+| Captures avant/après | Hero mobile et fiche projet capturés dans le navigateur intégré (fenêtre ~443 px — pas d’émulation 320/360/375/390 px disponible ; limite documentée dans l’audit) |
+| `php tests/run.php` | **76 vérifications OK** |
+| `php tests/crawl.php` | **72 URL, 44 pages HTML, aucun lien cassé** |
+| Console navigateur | Aucune erreur pendant les parcours |
+| Reste à effectuer | Émulation exacte 360/390 px à l’œil (WAMP/appareil), Lighthouse, MySQL/import photos, arbitrage numéros 656/693 |
+
 ### Reste à faire (lots du prompt maître non traités dans cette passe)
 Lot 1 (services de contenu), lot 2 (administration CRUD complète), lot 4 avancé (formulaires spécialisés dédiés — le formulaire de contact unique à 7 types couvre déjà les parcours), lot 5 (seeds + import photos en base), fin du lot 6 (déclaration de don en base + écran de confirmation ; la page `/soutenir` masque le bouton tant que `donate.helloasso_url` est vide), fin du lot 9 (guides ADMIN/DEPLOYMENT/CONTENT), lot 10 (déplacement du reste des restes WordPress vers `legacy/`).

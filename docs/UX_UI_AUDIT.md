@@ -1,0 +1,17 @@
+# AUDIT UX/UI — PATRIE ART (mission senior, 30 déc. 2026)
+
+**Méthode.** Inspection réelle dans le navigateur intégré (fenêtre ~443 px de large au moment des captures — pas d’émulation 320/360/375/390 px disponible dans les outils : seuls `screenshot`/`lighthouse`/`tabs.open` existent). Parcours testés : accueil → liste filtrée → fiche → retour ; ouverture directe d’une fiche ; article, événement, album, axe ; formulaire de contact (sans envoi). Aucun défaut inventé : seuls les constats mesurés sont consignés.
+
+| ID | Page / composant | Viewport | Observation | Impact | Gravité | Proposition / statut | Justification | Vérification |
+|---|---|---|---|---|---|---|---|---|
+| UX-01 | Bouton hamburger (header) | petit écran | Cercle bordé autour des 3 barres (`border:2px`, `border-radius:999px`) ; surcharge visuelle sans fonction | En-tête chargé, hiérarchie brouillée | P1 | **Corrigé** (`be50fe4`) : bordure supprimée, icône seule 48 px, croix conservée | Aesthetic & Minimalist (NNG) ; directive porteur | Capture navigateur : `borderTopWidth = 0px` |
+| UX-02 | Hero accueil | petit écran | Surtitre, titre, description, deux boutons d’égale importance + pastille « DÉCOUVRIR » superposée aux CTA | Le visiteur ne sait pas où regarder ni quoi cliquer en premier | P1 | **Corrigé** (`be50fe4`) : cue supprimée (DOM absent), 1 CTA primaire pleine largeur 52 px + lien secondaire discret, cadrage `object-position` | Recognition Rather Than Recall ; Visibility of System Status (NNG) ; directive porteur | Capture navigateur ; bouton mesuré 52 px |
+| UX-03 | Boutons (système) | tous | Hauteurs, rayons et flèches incohérents entre pages | Impression d’assemblage, apprentissage répété | P1 | **Corrigé** : `.btn` uniforme (52 px, rayon 14 px, typo 1 rem/600, flèche en `gap`) | Consistency and Standards (NNG) | Lecture CSS + mesures navigateur |
+| UX-04 | Liens de retour (fiches) | tous | Double flèche « ← ← » (texte + CSS) après la passe précédente ; lien discret sous le fil d’Ariane | Retour peu identifiable, effet amateur visible | P0 | **Corrigé** : flèche uniquement en CSS, libellés « Tous les projets / Toutes les actualités / Tous les événements / Retour à la galerie », bloc 48 px avec filet au-dessus du titre | User Control and Freedom ; GOV.UK Back Link (fonction distincte du fil d’Ariane) | Mesuré : retour au-dessus du `h1` sur projet + familles article/événement/album/axe (visible, hauteur 49 px) |
+| UX-05 | Filtres / retour liste | tous | Le retour depuis une fiche doit conserver le filtre actif | Perte de contexte au retour | P1 | **Vérifié** : filtre porté par l’URL (`?axe=…`), restauré à la sélection (`creation-diffusion`, 2 cartes) ; historique natif inchangé | Recognition Rather Than Recall | Test navigateur + test automatisé |
+| UX-06 | Éléments déjà réussis (conservés) | tous | Révélations sobres, vidéo différée (poster d’abord), visionneuse accessible, compteurs sourcés dans le HTML, sitemap/JSON-LD | — | — | **Conservés** tels quels | — | Tests 22–30 déc. |
+
+## Limites de l’audit (honnêtes)
+- Pas d’émulation viewport exacte 320/360/375/390 px dans cet environnement : observations visuelles faites à ~443 px + mesures DOM. Contrôle à l’œil recommandé sous WAMP.
+- Lighthouse indisponible dans l’app desktop ; MySQL local arrêté (import photos/media_integration non rejoués).
+- `prefers-reduced-motion` : règles CSS/JS en place, émulation du réglage système non forcée ici.
