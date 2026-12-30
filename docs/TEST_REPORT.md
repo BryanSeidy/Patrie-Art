@@ -137,5 +137,21 @@ Rendu visuel navigateur et responsive (aucun test sur 360/390/768/1024/1440 px �
 | Navigateur réel : hero vidéo en lecture, aucun débordement horizontal, aucune erreur console | OK |
 | Lighthouse / émulation 360-390 px | **Non exécutés** (Lighthouse non bundlé dans l’app desktop ; pas d’émulation viewport ici) — à faire en externe/WAMP |
 
+## Recette finale (30 déc. 2026, branche `feature/site-complet`) — contrôles réalisés vs restants
+| # | Contrôle | Réalisé ? | Preuve / résultat |
+|---|---|---|---|
+| 1 | Responsive 360/390 px (inspection visuelle) | **Partiel** | Fenêtre intégrée = 783 px (pas d’émulation viewport disponible dans les outils navigateur : seuls `screenshot`/`lighthouse`/`tabs.open` existent). Vérifié par DOM : aucun débordement (`scrollWidth ≤ clientWidth`), corps 16 px, menu mobile présent avec `aria-expanded`, ouverture/Échap/verrouillage fonctionnels, légendes visibles sur tactile (`@media (hover:none)` en place). **Reste** : capture à l’œil en 360×800 / 375×812 / 390×844 (WAMP ou téléphone). |
+| 2 | Favicon (transparence, proportions, lisibilité) | **Réalisé (mesuré)** | `favicon.ico` servi (HTTP 200) ; `favicon-48.png` lu en navigateur : 48×48, 1 670 px transparents / 397 opaques sur 2 304 — symbole seul, aucun fond blanc. Proportions : pad carré + marge 12 % dans le générateur. **Reste** : coup d’œil dans l’onglet réel (rendu navigateur). |
+| 3 | Parcours de retour + filtres + accès direct fiche | **Réalisé** | Fiche ouverte directement (`/projets/nuit-du-patrimoine`) : lien « Retour aux projets » présent, fil d’Ariane « Accueil › Projets › … » ; retour liste avec `?axe=creation-diffusion` : option sélectionnée, 2 cartes. Historique natif inchangé. |
+| 4 | Menu, transitions, formulaires avec `prefers-reduced-motion` | **Partiel** | Règles CSS présentes (feuille lue en navigateur), garde JS (`reduced`) en place, View Transitions coupées en reduced-motion par CSS. Menu testé au clavier (Échap → `is-closing`, déverrouillage). Formulaire `/contact` vérifié (POST, CSRF, honeypot, champs) — aucun envoi réel. **Reste** : émulation `prefers-reduced-motion` dans un vrai navigateur (DevTools/Windows) — l’environnement ne la force pas (`matchMedia` = false ici). |
+| 5 | Tests de régression ciblés | **Réalisé** | 8 vérifications ajoutées dans `tests/run.php` (hamburger sans texte, View Transitions + repli, hover:none, favicon SVG/ICO, retour en haut, retour contextuel, filtre conservé, légendes mobiles). Suite : **75 OK**. |
+| 6 | Lighthouse + MySQL/import photos | **Restant à effectuer** | Lighthouse indisponible dans l’app desktop (déjà signalé les 22/29 déc.) ; MySQL local arrêté (connexion refusée) → `tests/media_integration.php` et `database/import-photos.php` non rejoués. À lancer : base de test démarrée, puis recette Lighthouse mobile/desktop. |
+| — | Suite PHP complète | Réalisé | `php tests/run.php` → **75 vérifications OK** |
+| — | Crawl | Réalisé | `php tests/crawl.php` → **72 URL, 44 pages HTML, aucun lien cassé** |
+| — | Console navigateur | Réalisé | Aucune erreur console pendant les contrôles |
+| — | Hero vidéo | Réalisé | `playing: true` après chargement différé (poster d’abord) |
+
+**Défauts constatés** : aucun défaut bloquant corrigé pendant cette recette (aucun changement de code applicatif, seuls les tests ont été ajoutés). Limites d’environnement documentées ci-dessus (pas d’émulation viewport/Lighthouse/MySQL ici).
+
 ### Reste à faire (lots du prompt maître non traités dans cette passe)
 Lot 1 (services de contenu), lot 2 (administration CRUD complète), lot 4 avancé (formulaires spécialisés dédiés — le formulaire de contact unique à 7 types couvre déjà les parcours), lot 5 (seeds + import photos en base), fin du lot 6 (déclaration de don en base + écran de confirmation ; la page `/soutenir` masque le bouton tant que `donate.helloasso_url` est vide), fin du lot 9 (guides ADMIN/DEPLOYMENT/CONTENT), lot 10 (déplacement du reste des restes WordPress vers `legacy/`).

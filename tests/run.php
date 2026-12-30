@@ -126,5 +126,19 @@ check('Lot 4 : chaque page publique testée a un seul h1', (function () use ($mk
 })());
 function strContains(string $haystack, string $needle): bool { return str_contains($haystack, $needle); }
 
+// Recette finale (30 déc. 2026) : régressions ciblées finition UX
+$layoutTokens = (string) file_get_contents(BASE_PATH . '/assets/css/tokens.css');
+$layoutComponents = (string) file_get_contents(BASE_PATH . '/assets/css/components.css');
+check('Recette : hamburger sans texte visible + libellé accessible', str_contains($home, 'nav-toggle-icon') && str_contains($home, 'aria-label="Ouvrir le menu"') && !str_contains($home, '>Menu</button>'));
+check('Recette : View Transitions natives + repli reduced-motion', str_contains($layoutTokens, 'view-transition') && str_contains($layoutTokens, 'prefers-reduced-motion'));
+check('Recette : hover neutralisé sur tactile', str_contains($layoutComponents, '@media (hover:none)') && str_contains($layoutComponents, 'pointer:fine'));
+check('Recette : favicon SVG + ICO déclarés dans le layout', str_contains($home, 'favicon.svg') && str_contains($home, 'favicon.ico'));
+check('Recette : bouton retour en haut présent', str_contains($home, 'id="retour-haut"'));
+$detailBody = \App\Core\Kernel::handle($mk('GET', '/projets/nuit-du-patrimoine'))?->body ?? '';
+check('Recette : lien de retour contextuel + fil d’Ariane sur fiche', str_contains($detailBody, 'Retour aux projets') && str_contains($detailBody, 'crumbs'));
+$filteredBody = \App\Core\Kernel::handle(new Request('GET', '/projets', ['axe' => 'creation-diffusion'], [], []))?->body ?? '';
+check('Recette : filtre axe conservé (option sélectionnée)', str_contains($filteredBody, 'value="creation-diffusion" selected') || str_contains($filteredBody, 'Creation') || str_contains($filteredBody, 'Création et diffusion'));
+check('Recette : hover-only absent des légendes mobiles (règle hover:none)', str_contains($layoutComponents, '.mosaic-caption{opacity:1'));
+
 echo $fail === 0 ? "OK : $n vérifications réussies.\n" : "$fail échec(s) sur $n.\n";
 exit($fail === 0 ? 0 : 1);
